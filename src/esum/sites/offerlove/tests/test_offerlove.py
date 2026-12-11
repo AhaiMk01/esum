@@ -418,13 +418,13 @@ def test_my_offers_says_login_needed_only_when_the_page_shows_its_sign_in_button
     # a page showing neither button (a check page, a redesign) is not a sign-out
     with pytest.raises(PageChanged, match="neither its sign-in nor its sign-out"):
         my_offers(action_runner, offerlove, Browser(dict(out, signed_out=False)))
-    with pytest.raises(PageChanged, match="no offersData"):
+    with pytest.raises(PageChanged, match="has no offers"):
         my_offers(action_runner, offerlove, Browser(dict(out, signed_in=True, signed_out=False)))
 
 
 def test_my_offers_notes_an_unsynced_page(action_runner, offerlove, frozen):
     page = dict(json.loads(text("my_offers.json")), synced=False)
-    assert "had not said 'Offers synced'" in my_offers(action_runner, offerlove, Browser(page))["note"]
+    assert "had not said its offers were ready" in my_offers(action_runner, offerlove, Browser(page))["note"]
 
 
 # --- the merchant directory ------------------------------------------------------------------------

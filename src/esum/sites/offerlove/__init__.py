@@ -418,13 +418,14 @@ def my_offers(ctx, query: str | None = None, bank: Bank | None = None, card: str
         raise PageChanged(f"the My Offers page showed neither its sign-in nor its sign-out button "
                           f"within {MY_OFFERS_WAIT} s")
     if page.get("offers") is None:
-        raise PageChanged("the My Offers page has no offersData in its OFFER_LOVE_DB store")
+        raise PageChanged("the My Offers page has no offers (library:<uid> or offersData) in its "
+                          "OFFER_LOVE_DB store")
     rows, expired = my_offer_rows(page)
     about: dict = {"url": MY_OFFERS}
     if page.get("header"):
         about["site_total"] = page["header"]
     if not page.get("synced"):
-        about["note"] = (f"the page had not said 'Offers synced' after {MY_OFFERS_WAIT} s; "
+        about["note"] = (f"the page had not said its offers were ready after {MY_OFFERS_WAIT} s; "
                          "these are the offers it had stored, which may be out of date")
     if page.get("updated"):
         about["updated"] = page["updated"]

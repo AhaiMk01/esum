@@ -1,0 +1,42 @@
+{
+  "_note": "The My Offers page's OFFER_LOVE_DB / OFFER_LOVE_OFFERS_DATA_PERSONAL store as myoffers.js finds it, shaped after a live read on 2026-12-11: the current offers under library:<uid>, and the offersData / offersDataUpdatedAt keys the page stopped updating. The account, cards, tokens and offers are made up.",
+  "body_ready": "My Offers\nYour offers are ready — search below\nSigned in as user@example.com\n3 offers from 2 merchants",
+  "body_synced": "My Offers\nOffers synced\n1 offer from 1 merchant",
+  "store": {
+    "library:user@example.com": {
+      "uid": "user@example.com",
+      "version": "2026-12-11T04:09:30.934Z",
+      "digest": {"count": 3},
+      "data": {
+        "calvinklein": [
+          {"_kw": "calvin klein", "bank": "Chase", "merchantName": "Calvin Klein", "domainSld": "calvinklein",
+           "title": "15% cash back Spend $75 or more", "details": "Earn 15% cash back with a $15 cash back maximum.",
+           "expiresAt": "2027-01-01T04:59:59.000Z", "startedAt": "2026-11-30T05:00:00.000Z", "cardNumber": "1111",
+           "accountLabel": "Freedom Flex", "accountId": "900001", "offerStatus": "ACTIVE", "activationRequired": true,
+           "isActivated": false, "offerId": "c-1", "sessionToken": "scrubbed", "impressionToken": "scrubbed"},
+          {"_kw": "calvin klein", "bank": "Chase", "merchantName": "Calvin Klein", "domainSld": "calvinklein",
+           "title": "15% cash back Spend $75 or more", "details": "Earn 15% cash back with a $15 cash back maximum.",
+           "expiresAt": "2027-01-01T04:59:59.000Z", "startedAt": "2026-11-30T05:00:00.000Z", "cardNumber": "2222",
+           "accountLabel": "Sapphire Preferred", "accountId": "900002", "offerStatus": "ACTIVE",
+           "activationRequired": true, "isActivated": true, "offerId": "c-2", "sessionToken": "scrubbed"}
+        ],
+        "chewy": [
+          {"_kw": "chewy", "bank": "Amex", "merchantName": "Chewy", "domainSld": "chewy",
+           "title": "Spend $75 or more, earn $15 back", "details": "<p>Earn a one-time $15 statement credit.</p>",
+           "expiresAt": "2027-01-06T04:59:59.000Z", "cardNumber": "33333", "enrollmentStatus": "NOT_ENROLLED",
+           "offerId": "a-1", "imgSrc": "https://example.com/chewy.png"}
+        ]
+      }
+    },
+    "offersData": {
+      "oldshop": [
+        {"bank": "Amex", "merchantName": "Old Shop", "domainSld": "oldshop", "title": "Spend $50 or more, earn $10 back",
+         "details": "<p>Stale.</p>", "expiresAt": "2026-12-08T04:59:59.000Z", "cardNumber": "33333",
+         "enrollmentStatus": "ENROLLED", "offerId": "o-1"}
+      ]
+    },
+    "offersDataUpdatedAt": "Sun Dec 06 2026 22:56:41 GMT-0500 (Eastern Standard Time)",
+    "usedOffers": [],
+    "usedOffers:user@example.com": []
+  }
+}
