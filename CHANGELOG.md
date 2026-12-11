@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.3
+
+- Fixed: `offerlove my-offers` kept returning the list from the last time Offer.love's My Offers
+  page synced the old way, and noted that the page had not said "Offers synced". The page now says
+  "Your offers are ready" and keeps your offers in a new place in its store; ESUM reads them from
+  there, so the list and its `updated` time are current again.
+
 ## 0.2.2
 
 - Fixed: T2 sites that borrow the browser's login (`curl_cffi` with your browser's cookies) sent
