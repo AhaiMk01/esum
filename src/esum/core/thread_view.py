@@ -8,7 +8,7 @@ from typing import Iterable
 
 from .output import Next, Result
 from .paging import RANGE_CHUNK, RANGE_RESET, to_spans
-from .posts import Gap, Post, render_thread
+from .posts import Gap, Post, post_link, render_thread
 
 
 @dataclass
@@ -50,8 +50,9 @@ class ThreadView:
         """Use the same posts and count for text, JSON and the spill summary. `next` is usually
         `range_steps()`, plus any site-specific steps."""
         shown = sum(isinstance(p, Post) for p in self.items)
-        summary = "\n".join([title, *([url] if url else []), *(notes or []),
-                             f"{shown} of {self.count} posts shown"])
+        link = post_link(self.items)
+        summary = "\n".join([title, *([url] if url else []), *([f"Post #N: {link}"] if link else []),
+                             *(notes or []), f"{shown} of {self.count} posts shown"])
         return Result(data={**(data or {}), "posts": self.items},
                       text=render_thread(title, self.items, url=url, total=self.count, notes=notes) + suffix,
                       summary=summary, next=next or [])

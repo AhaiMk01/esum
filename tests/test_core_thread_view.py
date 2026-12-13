@@ -26,6 +26,9 @@ def test_zero_post_count_header_summary_and_json_share_one_view():
     assert data["id"] == 7
     assert data["posts"] == [post(0).to_dict(), post(1).to_dict(),
                              Gap(2, 3, "not read").to_dict(), post(4).to_dict()]
+    linked = [Post(n, "u", "x", url=f"https://example.test/t/7/{n}") for n in (1, 4)]
+    assert thread_view(linked, read_spans({1, 4}, 4)).result("Title").summary.splitlines()[1] == \
+        "Post #N: https://example.test/t/7/<N>"
     omitted_op = thread_view([post(3)], read_spans({3}, 4), count=5)
     assert omitted_op.items == [Gap(1, 2, "not read"), post(3), Gap(4, 4, "not read")]
     assert "1 of 5 posts shown" in omitted_op.result("Title").text

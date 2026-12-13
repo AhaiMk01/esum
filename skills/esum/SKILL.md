@@ -138,13 +138,17 @@ network's own message: read it and decide what to do.
   is still one JSON document: `{"spilled": true, "path": …}`, and the file holds the full JSON. Add
   `--no-spill` when a script reads stdout.
 - **Scripts and batches:** use `--json`. A thread's `data.posts` lists posts (`number`, `user`,
-  `date`, `likes`, `reply_to`, `reply_to_id`, `text`) and, where posts were left out, gap markers
+  `date`, `likes`, `reply_to`, `reply_to_id`, `text`, `url`) and, where posts were left out, gap markers
   (`{"gap": true, "start", "end", "count", "reason"}`, no `date`): skip those when you process posts. For many calls to one site, add
   `--min-interval <seconds> --max-retries <n>` (or set `ESUM_MIN_INTERVAL` / `ESUM_MAX_RETRIES`):
   a rate limit then pauses every parallel call together instead of failing them.
 - **Calls are safe to run in parallel**, including from sub-agents (one tab per call).
-- **Cite.** A thread's header carries its URL and each post its `#N`; cite them as
-  `<thread URL> #N` in answers.
+- **Cite.** Link each post you cite: `[#N](<post URL>)`. A thread's header line
+  `Post #N: <URL with <N>>` gives the URL of each post that output shows (put the number in for
+  `<N>`; on some sites it holds only for that page, so take it from the output that showed the
+  post); without that line, use the post's `url` from `--json`. Never write a bare `#N`: chat
+  apps link it to issue N of the current GitHub repo. With no post URL at all, write
+  `<thread URL>, post N`.
 - **Thread format:** `[user #N] (date · 👍likes · OP · ↩#M): text`, or `↩post N` when the site
   gives only the id of a post that wasn't read; continuation lines are
   indented four spaces (`    more text`), and `[... omitted …]` marks gaps.

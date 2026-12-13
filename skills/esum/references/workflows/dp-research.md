@@ -45,7 +45,7 @@ When the tail alone doesn't answer the question, read more with `--from/--to` or
 
 ## 4. Answer
 
-- Lead with the answer, then the supporting DPs, each dated and cited as `<thread URL> #N`.
+- Lead with the answer, then the supporting DPs, each dated and cited as a link to its post, `[#N](<post URL>)` (the SKILL.md **Cite** rule).
 - **Newest data wins on conflicts.** Note when policies changed ("before March: yes; since
   April: several DPs of denials").
 - Separate DPs (someone's own result) from opinions and rumours, and say how many DPs you saw.

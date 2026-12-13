@@ -45,6 +45,25 @@ def test_render_thread():
     assert render_posts([]) == ""
 
 
+def test_render_thread_gives_a_post_link_template_when_urls_follow_the_number():
+    url = "https://f.invalid/t/s/12/{}"
+    items = with_gaps([Post(1, "a", "x", url=url.format(1)), Post(12, "b", "y", url=url.format(12))])
+    assert render_thread("T", items, url="https://f.invalid/t/s/12").splitlines()[2] == \
+        "Post #N: https://f.invalid/t/s/12/<N>"
+    # a page or post id in the URL, or one post alone, gives no template
+    paged = [Post(1, "a", "x", url="https://f.invalid/t?page=1#1"), Post(31, "b", "y", url="https://f.invalid/t?page=2#31")]
+    alone = [Post(1, "a", "x", url="https://f.invalid/item?id=41")]
+    # an id that happens to contain the number, or a post without a URL, gives none either
+    ids = [Post(1, "a", "x", url="https://f.invalid/p#comment-1001"), Post(2, "b", "y", url="https://f.invalid/p#comment-1002")]
+    tens = [Post(1, "a", "x", url="https://f.invalid/item?id=10"), Post(2, "b", "y", url="https://f.invalid/item?id=20")]
+    unlinked = [Post(0, "a", "x"), Post(1, "b", "y", url=url.format(1)), Post(2, "c", "z", url=url.format(2))]
+    for posts in (paged, alone, ids, tens, unlinked, [Post(1, "a", "x"), Post(2, "b", "y")]):
+        assert "Post #N" not in render_thread("T", with_gaps(posts))
+    # the number is found where it stands alone, even with the topic id after it
+    later = [Post(12, "a", "x", url="https://f.invalid/p/12/t/12"), Post(13, "b", "y", url="https://f.invalid/p/13/t/12")]
+    assert "Post #N: https://f.invalid/p/<N>/t/12" in render_thread("T", with_gaps(later))
+
+
 def test_select_numbers_refuses_negative_post_numbers():
     with pytest.raises(ArgumentError, match="--from -3 is negative"):
         select_numbers(100, from_=-3)

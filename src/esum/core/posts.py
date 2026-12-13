@@ -216,13 +216,36 @@ def render_posts(items: Iterable[Post | Gap]) -> str:
     return "\n".join(format_gap(i) if isinstance(i, Gap) else format_post(i) for i in items)
 
 
+def post_link(items: Iterable[Post | Gap]) -> str | None:
+    """The URL of any post as one template, `<prefix><N><suffix>`, when every shown post's `url`
+    is its number between the same two strings (a Discourse topic's `/t/slug/123/<N>`), so the
+    header can give each post's link in one line. None when a site's post URLs carry something
+    else (a page, a post id), a shown post has no URL, or fewer than two posts are shown to confirm
+    it. The number must stand alone: `#comment-1001`/`1002` for posts 1/2 is an id, not a number."""
+    posts = [i for i in items if isinstance(i, Post)]
+    if any(not p.url for p in posts) or len({p.number for p in posts}) < 2:
+        return None
+    first, number = posts[0].url or "", str(posts[0].number)
+    at = first.rfind(number)
+    while at >= 0:
+        prefix, suffix = first[:at], first[at + len(number):]
+        if not (prefix[-1:].isdigit() or suffix[:1].isdigit()) \
+                and all(p.url == f"{prefix}{p.number}{suffix}" for p in posts):
+            return _one_line(f"{prefix}<N>{suffix}")
+        at = first.rfind(number, 0, at)
+    return None
+
+
 def render_thread(title: str, items: list[Post | Gap], *, url: str | None = None,
                   total: int | None = None, notes: list[str] | None = None) -> str:
-    """A thread header (title, url, how many posts are shown) followed by the posts."""
+    """A thread header (title, url, how many posts are shown, the post link template when there
+    is one) followed by the posts."""
     shown = sum(1 for i in items if isinstance(i, Post))
     head = [f"# {_one_line(title)}"]
     info = [_one_line(url)] if url else []
     info.append(f"{shown} of {total} posts shown" if total is not None else f"{shown} posts shown")
     head.append(" · ".join(info))
+    if link := post_link(items):
+        head.append(f"Post #N: {link}")
     head.extend(sanitize_text(note).replace("\n", " ") for note in notes or [])
     return "\n".join(head) + "\n\n" + render_posts(items)

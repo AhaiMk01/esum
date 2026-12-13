@@ -296,6 +296,9 @@ required.
   `view.result` adds `posts` to the supplied JSON metadata and uses the same count in text and
   summary. `notes` precede the posts; `suffix` follows them (for site-specific linked sources or
   recommended posts). The summary contains the title, URL, notes, and `N of M posts shown`.
+  When every shown post's `url` is its number between the same two strings, the text header and
+  the summary add `Post #N: <prefix><N><suffix>`, so agents can link each post they cite. Set
+  `Post.url` to the post's own address (with its number in it when the site allows that).
 - The FORMAT 1 helpers `with_gaps(posts, total, reason="")` and
   `render_thread(title, items, url=, total=, notes=)` remain supported for custom sites.
   `with_gaps.total` is the highest post number; `render_thread.total` is the actual post count.

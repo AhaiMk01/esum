@@ -184,7 +184,8 @@ def test_thread_medium_reads_head_and_tail(cli, backend):
     assert code == EXIT_OK
     assert "· 60 of 100 posts shown" in out and "Read: first 30 and last 30 of 100 visible posts" in out
     assert "not read …]" in out and "deleted or hidden …]" in out
-    assert "[user1 #1] (2026-02-06" in out and "OP" in out.splitlines()[5]
+    assert "[user1 #1] (2026-02-06" in out and "OP" in out.splitlines()[6]
+    assert re.search(rf"^Post #N: {re.escape(BASE)}/t/[^/]+/{TOPIC}/<N>$", out, re.M)
     by_ids = [r for r in backend.requests if "post_ids" in r.url]
     assert len(by_ids) == 1, "head posts come inline; the tail is one batch"
 
