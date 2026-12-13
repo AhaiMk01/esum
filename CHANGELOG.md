@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4
+
+- Thread output gives each post's link: when a site's post URLs follow the post number (Discourse
+  forums such as USCardForum and linux.do), the header adds `Post #N: <URL with <N>>`. The `esum`
+  skill now has agents cite each post as a link, `[#N](<post URL>)`, instead of a bare `#N`, which
+  chat apps such as Orca turn into a link to issue N of the current GitHub repo.
+
 ## 0.2.3
 
 - Fixed: `offerlove my-offers` kept returning the list from the last time Offer.love's My Offers
