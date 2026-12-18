@@ -80,7 +80,7 @@ npx -y skills add AhaiMk01/esum -g -y
 `esum` skill 会告诉它该运行哪些命令。ESUM 没有的站点，见[添加自己的站点](#添加自己的站点)。
 
 <details>
-<summary><b>浏览器类站点（FlyerTalk、Reddit、LINUX DO、NodeSeek、NGA、看雪、吾爱破解、一亩三分地、CardCenter、Aligned Incentives、Discourse 收藏）</b></summary>
+<summary><b>浏览器类站点（FlyerTalk、Reddit、LINUX DO、NodeSeek、NGA、看雪、吾爱破解、一亩三分地、CardCenter、Aligned Incentives、Hyatt、Hilton、Marriott、Discourse 收藏）</b></summary>
 
 这些站点要经过 Chrome，需要 patchright-cli 0.15.1 或更新版本
 （`uv tool install -U patchright-cli`）。更旧的 daemon 会在启动 Chrome 前被 ESUM 拒绝。
@@ -89,7 +89,7 @@ npx -y skills add AhaiMk01/esum -g -y
 uv tool run --from patchright-cli patchright install chrome   # 只在没有 Chrome 时需要
 ```
 
-Doctor of Credit、美国信用卡指南、Miles Earn and Burn、Savewise、Wings of the Points、Hacker News、V2EX、Substack、ITA Matrix 和 AeroLOPA 从不启动浏览器。Google Flights 只在 `fares` 和 `search --all` 时启动，Offer.love 在 `my-offers`（从 My Offers 页读你自己的 offer）时启动。Offer.love 和 USCardForum 只在读取被 Cloudflare 拦下时（USCardForum 还有一种情况：已保存的 key 做不了收藏时）、FlightConnections 只在被 AWS WAF 拦下时才启动浏览器（从 T2 退到 T3）。
+Doctor of Credit、美国信用卡指南、Miles Earn and Burn、Savewise、Wings of the Points、IHG、Hacker News、V2EX、Substack、ITA Matrix 和 AeroLOPA 从不启动浏览器。Google Flights 只在 `fares` 和 `search --all` 时启动，Offer.love 在 `my-offers`（从 My Offers 页读你自己的 offer）时启动。Offer.love 和 USCardForum 只在读取被 Cloudflare 拦下时（USCardForum 还有一种情况：已保存的 key 做不了收藏时）、FlightConnections 只在被 AWS WAF 拦下时才启动浏览器（从 T2 退到 T3）。
 
 </details>
 
@@ -153,6 +153,11 @@ ESUM 按 `~/.esum/sites/` 下的文件夹发现站点，自定义代码只在你
 | [Google Flights](https://www.google.com/travel/flights) | `gflights` | 按日期查航班与价格、往返回程、Google 价格洞察、最低价日期、预订链接；`fares` 列出航司在指定航班上的各档票价，`search --all` 列出“查看更多航班”后面的行 | T2 |
 | [FlightConnections](https://www.flightconnections.com) | `flightconnections` | 航线有哪些航司直飞、班次与机型；时刻表；一次中转方案；机场的全部航点；航司航线网络 | T2→T3 |
 | [AeroLOPA](https://www.aerolopa.com) | `aerolopa` | 飞机座位图：航司的客舱配置、各舱排数与座位、某航线或航班用哪种配置、同一航线各航司的舱位对比、最好和最差的座位（AeroLOPA 的评价与说明） | T1 |
+| **酒店与积分房** | | | |
+| [IHG One Rewards](https://www.ihg.com) | `ihg` | 按城市/酒店名查代码、同城实时积分与现金对比（含美元 `cpp`）、单店各房型积分/现金/余房数（`qty`）、多日期积分房扫描（免登录，无需浏览器） | T2 |
+| [World of Hyatt](https://www.hyatt.com) | `hyatt` | 全球酒店目录及等级（Cat 1–8）、同城实时积分与现金对比（含美元 `cpp`）、单店各房型积分/现金/余房数（`qty`）、原生多档位积分日历最长 92 天（免登录） | T3 |
+| [Hilton Honors](https://www.hilton.com) | `hilton` | 按城市搜酒店 `ctyhocn` 与参考积分区间、同城实时积分与美元现金对比、单店各房型积分/现金/余房数（`qty`）、多日期积分房扫描（免登录） | T3 |
+| [Marriott Bonvoy](https://www.marriott.com) | `marriott` | 按城市搜 MARSHA 代码、自动翻页对比同城实时积分与现金价（含美元 `cpp`）、单店各房型积分/升房积分/美元现金（5 晚自动含住五免一）、多日期积分房扫描（免登录） | T3 |
 | **技术与安全** | | | |
 | [Hacker News](https://news.ycombinator.com) | `hn` | 新闻和完整评论树 | T1 |
 | [V2EX](https://www.v2ex.com) | `v2ex` | 中文开发者社区；通过 sov2ex 搜索全部历史 | T1 |

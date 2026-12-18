@@ -1,0 +1,477 @@
+{
+  "data": {
+    "hotel": {
+      "ctyhocn": "TYOHITW",
+      "roomTypes": [],
+      "shopAvailOptions": {
+        "maxNumChildren": 4,
+        "altCorporateAccount": null,
+        "contentOffer": null
+      },
+      "shopAvail": {
+        "currentlySelectedRoom": [],
+        "statusCode": 0,
+        "summary": {
+          "specialRates": [
+            {
+              "specialRateType": "hhonors",
+              "roomCount": 43
+            }
+          ],
+          "requestedRates": []
+        },
+        "notifications": [],
+        "addOnsAvailable": true,
+        "currencyCode": "JPY",
+        "roomTypes": [
+          {
+            "roomTypeCode": "T2",
+            "adaAccessibleRoom": false,
+            "numBeds": 2,
+            "roomTypeName": "Twin Hilton",
+            "roomTypeDesc": "<p>28 - 30 sq. m./301 - 323 sq. ft., City and park views, WiFi, 55-inch Smart TV, work desk</p>\n<p>Bed size 110cm X 205cm (43 in X 81 in) / 2 beds</p>\n<p>The guest room, designed with soft off-white tones and the warmth of natural wood, features shoji screens and fusuma doors, creating a bright and inviting atmosphere. The room features twin beds, WiFi, a glass work desk, and a combined bath and shower. Special touches include deluxe toiletries for an added sense of comfort.</p>\n<p>Accommodating up to three adults, the room includes a rollaway bed for the third guest when three people (ages six and above) stay together.</p>",
+            "roomTypeOffers": [],
+            "roomOccupancy": 3,
+            "executive": false,
+            "suite": false,
+            "code": "T2",
+            "name": "Twin Hilton",
+            "adjoiningRoom": false,
+            "quickBookRate": {
+              "cashRatePlan": null,
+              "roomTypeCode": "T2",
+              "rateAmount": 77970,
+              "rateAmountUSD": 481.92,
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "ratePlanCode": "LV0",
+              "rateAmountFmt": "¥77,970",
+              "amountAfterTaxFmt": "¥85,967",
+              "fullAmountAfterTax": "¥85,967.00",
+              "ratePlan": {
+                "commissionable": true,
+                "confidentialRates": false,
+                "ratePlanName": "Flexible Rate",
+                "specialRateType": null,
+                "hhonorsMembershipRequired": false,
+                "redemptionType": null,
+                "serviceChargesAndTaxesIncluded": false
+              },
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "pointDetails": []
+            },
+            "moreRatesFromRate": {
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "roomTypeCode": "T2",
+              "rateAmount": 58478,
+              "rateAmountFmt": "¥58,478",
+              "rateAmountUSD": 361.45,
+              "amountAfterTaxFmt": "¥64,526",
+              "fullAmountAfterTax": "¥64,526.00",
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "ratePlanCode": "RPAPHH",
+              "ratePlan": {
+                "confidentialRates": false,
+                "serviceChargesAndTaxesIncluded": false
+              }
+            },
+            "bookNowRate": null,
+            "redemptionRoomRates": [
+              {
+                "rateChangeIndicator": false,
+                "pointDetails": [
+                  {
+                    "pointsRate": 85000,
+                    "pointsRateFmt": "85,000"
+                  }
+                ],
+                "sufficientPoints": false,
+                "pamEligibleRoomRate": {
+                  "ratePlan": {
+                    "ratePlanCode": "HPPRP1",
+                    "rateCategoryToken": "DGRO",
+                    "redemptionType": null
+                  },
+                  "roomTypeCode": "T2",
+                  "sufficientPoints": null
+                }
+              }
+            ]
+          },
+          {
+            "roomTypeCode": "K1T",
+            "adaAccessibleRoom": false,
+            "numBeds": 1,
+            "roomTypeName": "King Premium",
+            "roomTypeDesc": "<p>28 - 30 sq. m./301 - 323 sq. ft., City and park views, WiFi, 55-inch Smart TV, work desk</p>\n<p>Enjoy impressive views of the Shinjuku skyline from the large windows of this stylish deluxe room. The contemporary design is complemented by subtle Japanese touches throughout.</p>\n<p>The spacious bathroom features a deep soaking tub and a separate shower. The room includes one king bed, an espresso coffee machine, WiFi, and a glass work desk.</p>\n<p>Accommodating up to two adults.</p>",
+            "roomTypeOffers": [],
+            "roomOccupancy": 2,
+            "executive": false,
+            "suite": false,
+            "code": "K1T",
+            "name": "King Premium",
+            "adjoiningRoom": false,
+            "quickBookRate": {
+              "cashRatePlan": null,
+              "roomTypeCode": "K1T",
+              "rateAmount": 81360,
+              "rateAmountUSD": 502.88,
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "ratePlanCode": "LV0",
+              "rateAmountFmt": "¥81,360",
+              "amountAfterTaxFmt": "¥89,696",
+              "fullAmountAfterTax": "¥89,696.00",
+              "ratePlan": {
+                "commissionable": true,
+                "confidentialRates": false,
+                "ratePlanName": "Flexible Rate",
+                "specialRateType": null,
+                "hhonorsMembershipRequired": false,
+                "redemptionType": null,
+                "serviceChargesAndTaxesIncluded": false
+              },
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "pointDetails": []
+            },
+            "moreRatesFromRate": {
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "roomTypeCode": "K1T",
+              "rateAmount": 61020,
+              "rateAmountFmt": "¥61,020",
+              "rateAmountUSD": 377.16,
+              "amountAfterTaxFmt": "¥67,322",
+              "fullAmountAfterTax": "¥67,322.00",
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "ratePlanCode": "RPAPHH",
+              "ratePlan": {
+                "confidentialRates": false,
+                "serviceChargesAndTaxesIncluded": false
+              }
+            },
+            "bookNowRate": null,
+            "redemptionRoomRates": [
+              {
+                "rateChangeIndicator": false,
+                "pointDetails": [
+                  {
+                    "pointsRate": 123000,
+                    "pointsRateFmt": "123,000"
+                  }
+                ],
+                "sufficientPoints": false,
+                "pamEligibleRoomRate": {
+                  "ratePlan": {
+                    "ratePlanCode": "HPPRP1",
+                    "rateCategoryToken": "DGRO",
+                    "redemptionType": null
+                  },
+                  "roomTypeCode": "K1T",
+                  "sufficientPoints": null
+                }
+              }
+            ]
+          },
+          {
+            "roomTypeCode": "T2T",
+            "adaAccessibleRoom": false,
+            "numBeds": 2,
+            "roomTypeName": "Twin Premium",
+            "roomTypeDesc": "<p>28 - 30 sq. m./301 - 323 sq. ft., City and park views, WiFi, 55-inch Smart TV, work desk</p>\n<p>Bed size 110cm X 205cm (43 in X 81 in) / 2 beds</p>\n<p>Enjoy impressive views of the Shinjuku skyline from the large windows of this stylish deluxe room. The contemporary design is complemented by subtle Japanese touches throughout.</p>\n<p>The spacious bathroom features a deep soaking tub and a separate shower. The room includes twin beds, an espresso coffee machine, WiFi, and a glass work desk.</p>\n<p>Accommodating up to two adults.</p>",
+            "roomTypeOffers": [],
+            "roomOccupancy": 2,
+            "executive": false,
+            "suite": false,
+            "code": "T2T",
+            "name": "Twin Premium",
+            "adjoiningRoom": false,
+            "quickBookRate": {
+              "cashRatePlan": null,
+              "roomTypeCode": "T2T",
+              "rateAmount": 81360,
+              "rateAmountUSD": 502.88,
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "ratePlanCode": "LV0",
+              "rateAmountFmt": "¥81,360",
+              "amountAfterTaxFmt": "¥89,696",
+              "fullAmountAfterTax": "¥89,696.00",
+              "ratePlan": {
+                "commissionable": true,
+                "confidentialRates": false,
+                "ratePlanName": "Flexible Rate",
+                "specialRateType": null,
+                "hhonorsMembershipRequired": false,
+                "redemptionType": null,
+                "serviceChargesAndTaxesIncluded": false
+              },
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "pointDetails": []
+            },
+            "moreRatesFromRate": {
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "roomTypeCode": "T2T",
+              "rateAmount": 61020,
+              "rateAmountFmt": "¥61,020",
+              "rateAmountUSD": 377.16,
+              "amountAfterTaxFmt": "¥67,322",
+              "fullAmountAfterTax": "¥67,322.00",
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "ratePlanCode": "RPAPHH",
+              "ratePlan": {
+                "confidentialRates": false,
+                "serviceChargesAndTaxesIncluded": false
+              }
+            },
+            "bookNowRate": null,
+            "redemptionRoomRates": [
+              {
+                "rateChangeIndicator": false,
+                "pointDetails": [
+                  {
+                    "pointsRate": 123000,
+                    "pointsRateFmt": "123,000"
+                  }
+                ],
+                "sufficientPoints": false,
+                "pamEligibleRoomRate": {
+                  "ratePlan": {
+                    "ratePlanCode": "HPPRP1",
+                    "rateCategoryToken": "DGRO",
+                    "redemptionType": null
+                  },
+                  "roomTypeCode": "T2T",
+                  "sufficientPoints": null
+                }
+              }
+            ]
+          },
+          {
+            "roomTypeCode": "K1S",
+            "adaAccessibleRoom": false,
+            "numBeds": 1,
+            "roomTypeName": "King Studio",
+            "roomTypeDesc": "<p>28 - 30 sq. m. / 301 - 323 sq. ft., city and park views, WiFi, 55-inch Smart TV, desk</p>\n\n<p>Bed size: 180 cm x 200 cm (70 in x 78 in) / 1 bed</p>\n\n<p>Designed with the warmth of wood, soft beige tones, and calming charcoal-gray accents, this guest room draws inspiration from the vibrant energy of Shinjuku and the beauty of traditional Japanese aesthetics. Shoji and fusuma elements inherited from the opening of Hilton Tokyo are accented with artwork inspired by the bold brushstrokes of Japanese calligraphy, creating a distinctive and sophisticated atmosphere.</p>\n\n<p>The room features a king bed, a pod coffee machine, WiFi, a round wooden desk, and a walk-in shower. Accommodating up to two adults, all rooms are non-smoking.</p>\n\n<p>*The guest room images are for illustrative purposes only.</p>",
+            "roomTypeOffers": [],
+            "roomOccupancy": 2,
+            "executive": false,
+            "suite": false,
+            "code": "K1S",
+            "name": "King Studio",
+            "adjoiningRoom": false,
+            "quickBookRate": {
+              "cashRatePlan": null,
+              "roomTypeCode": "K1S",
+              "rateAmount": 91530,
+              "rateAmountUSD": 565.74,
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "ratePlanCode": "LV0",
+              "rateAmountFmt": "¥91,530",
+              "amountAfterTaxFmt": "¥100,883",
+              "fullAmountAfterTax": "¥100,883.00",
+              "ratePlan": {
+                "commissionable": true,
+                "confidentialRates": false,
+                "ratePlanName": "Flexible Rate",
+                "specialRateType": null,
+                "hhonorsMembershipRequired": false,
+                "redemptionType": null,
+                "serviceChargesAndTaxesIncluded": false
+              },
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "pointDetails": []
+            },
+            "moreRatesFromRate": {
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "roomTypeCode": "K1S",
+              "rateAmount": 68648,
+              "rateAmountFmt": "¥68,648",
+              "rateAmountUSD": 424.31,
+              "amountAfterTaxFmt": "¥75,713",
+              "fullAmountAfterTax": "¥75,713.00",
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "ratePlanCode": "RPAPHH",
+              "ratePlan": {
+                "confidentialRates": false,
+                "serviceChargesAndTaxesIncluded": false
+              }
+            },
+            "bookNowRate": null,
+            "redemptionRoomRates": [
+              {
+                "rateChangeIndicator": false,
+                "pointDetails": [
+                  {
+                    "pointsRate": 138000,
+                    "pointsRateFmt": "138,000"
+                  }
+                ],
+                "sufficientPoints": false,
+                "pamEligibleRoomRate": {
+                  "ratePlan": {
+                    "ratePlanCode": "HPPRP1",
+                    "rateCategoryToken": "DGRO",
+                    "redemptionType": null
+                  },
+                  "roomTypeCode": "K1S",
+                  "sufficientPoints": null
+                }
+              }
+            ]
+          },
+          {
+            "roomTypeCode": "T2S",
+            "adaAccessibleRoom": false,
+            "numBeds": 2,
+            "roomTypeName": "Twin Studio",
+            "roomTypeDesc": "<p>28 - 30 sq. m. / 301 - 323 sq. ft., city and park views, WiFi, 55-inch Smart TV, desk</p>\n\n<p>Bed size: 120 cm x 200 cm (47 in x 78 in) / 2 beds</p>\n\n<p>Designed with the warmth of wood, soft beige tones, and calming charcoal-gray accents, this guest room draws inspiration from the vibrant energy of Shinjuku and the beauty of traditional Japanese aesthetics. Shoji and fusuma elements inherited from the opening of Hilton Tokyo are accented with artwork inspired by the bold brushstrokes of Japanese calligraphy, creating a distinctive and sophisticated atmosphere.</p>\n\n<p>The room features twin beds, a pod coffee machine, WiFi, a round wooden desk, and a walk-in shower. Accommodating up to two adults, all rooms are non-smoking.</p>\n\n<p>*The guest room images are for illustrative purposes only.</p>",
+            "roomTypeOffers": [],
+            "roomOccupancy": 2,
+            "executive": false,
+            "suite": false,
+            "code": "T2S",
+            "name": "Twin Studio",
+            "adjoiningRoom": false,
+            "quickBookRate": {
+              "cashRatePlan": null,
+              "roomTypeCode": "T2S",
+              "rateAmount": 91530,
+              "rateAmountUSD": 565.74,
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "ratePlanCode": "LV0",
+              "rateAmountFmt": "¥91,530",
+              "amountAfterTaxFmt": "¥100,883",
+              "fullAmountAfterTax": "¥100,883.00",
+              "ratePlan": {
+                "commissionable": true,
+                "confidentialRates": false,
+                "ratePlanName": "Flexible Rate",
+                "specialRateType": null,
+                "hhonorsMembershipRequired": false,
+                "redemptionType": null,
+                "serviceChargesAndTaxesIncluded": false
+              },
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "pointDetails": []
+            },
+            "moreRatesFromRate": {
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "roomTypeCode": "T2S",
+              "rateAmount": 68648,
+              "rateAmountFmt": "¥68,648",
+              "rateAmountUSD": 424.31,
+              "amountAfterTaxFmt": "¥75,713",
+              "fullAmountAfterTax": "¥75,713.00",
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "ratePlanCode": "RPAPHH",
+              "ratePlan": {
+                "confidentialRates": false,
+                "serviceChargesAndTaxesIncluded": false
+              }
+            },
+            "bookNowRate": null,
+            "redemptionRoomRates": [
+              {
+                "rateChangeIndicator": false,
+                "pointDetails": [
+                  {
+                    "pointsRate": 138000,
+                    "pointsRateFmt": "138,000"
+                  }
+                ],
+                "sufficientPoints": false,
+                "pamEligibleRoomRate": {
+                  "ratePlan": {
+                    "ratePlanCode": "HPPRP1",
+                    "rateCategoryToken": "DGRO",
+                    "redemptionType": null
+                  },
+                  "roomTypeCode": "T2S",
+                  "sufficientPoints": null
+                }
+              }
+            ]
+          },
+          {
+            "roomTypeCode": "T2TRQ",
+            "adaAccessibleRoom": false,
+            "numBeds": 2,
+            "roomTypeName": "Twin Premium with Sofa Bed",
+            "roomTypeDesc": "<p>35 sq. m./377 sq. ft., City and park views, WiFi, 55-inch Smart TV, work desk</p>\n<p>Bed size 110cm X 205cm (43 in X 81 in)/ 2 beds</p>\n<p>Take in a breathtaking view of the Shinjuku skyline through large windows in this stylish Premium Room. Designed with contemporary elegance and subtle Japanese touches, it offers twin beds and sofa bed, comfortably accommodating up to three adults. The spacious bathroom features a deep soaking tub and a separate shower. Additional amenities include an espresso coffee machine, WiFi, and a sleek glass work desk for added convenience. Sofa bed will be set up upon booking for three adults.</p>",
+            "roomTypeOffers": [],
+            "roomOccupancy": 3,
+            "executive": false,
+            "suite": false,
+            "code": "T2TRQ",
+            "name": "Twin Premium with Sofa Bed",
+            "adjoiningRoom": false,
+            "quickBookRate": {
+              "cashRatePlan": null,
+              "roomTypeCode": "T2TRQ",
+              "rateAmount": 92660,
+              "rateAmountUSD": 572.72,
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "ratePlanCode": "LV0",
+              "rateAmountFmt": "¥92,660",
+              "amountAfterTaxFmt": "¥102,126",
+              "fullAmountAfterTax": "¥102,126.00",
+              "ratePlan": {
+                "commissionable": true,
+                "confidentialRates": false,
+                "ratePlanName": "Flexible Rate",
+                "specialRateType": null,
+                "hhonorsMembershipRequired": false,
+                "redemptionType": null,
+                "serviceChargesAndTaxesIncluded": false
+              },
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "pointDetails": []
+            },
+            "moreRatesFromRate": {
+              "rateChangeIndicator": false,
+              "feeTransparencyIndicator": true,
+              "cmaTotalPriceIndicator": false,
+              "roomTypeCode": "T2TRQ",
+              "rateAmount": 69495,
+              "rateAmountFmt": "¥69,495",
+              "rateAmountUSD": 429.54,
+              "amountAfterTaxFmt": "¥76,645",
+              "fullAmountAfterTax": "¥76,645.00",
+              "serviceChargeDetails": "<b>Price includes 13.00</b>% service charge per stay, but excludes taxes and government charges",
+              "ratePlanCode": "RPAPHH",
+              "ratePlan": {
+                "confidentialRates": false,
+                "serviceChargesAndTaxesIncluded": false
+              }
+            },
+            "bookNowRate": null,
+            "redemptionRoomRates": []
+          }
+        ],
+        "lowestPointsInc": 5000
+      }
+    }
+  },
+  "extensions": {
+    "logSearch": "mdc.client_message_id=a86e9612-45c0-40e3-ba0a-a67555558bef-ixyu0fswtf3ovicavweoa4blbc296emq"
+  }
+}

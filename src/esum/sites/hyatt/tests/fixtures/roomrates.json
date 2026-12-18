@@ -1,0 +1,88 @@
+{
+  "roomRates": {
+    "1VWK": {
+      "roomTypeCode": "1VWK",
+      "roomCategory": "PREMIUM",
+      "lowestPointValue": null,
+      "lowestCashRate": 159152,
+      "lowestPublicRate": 162400,
+      "currencyCode": "JPY",
+      "roomQuantity": 62,
+      "lowestPointRatePlanCode": null,
+      "lowestCashRatePlanCode": "MYHIAP",
+      "roomType": {
+        "title": "1 King Bed, City View"
+      }
+    },
+    "1VWT": {
+      "roomTypeCode": "1VWT",
+      "roomCategory": "PREMIUM",
+      "lowestPointValue": null,
+      "lowestCashRate": 111622,
+      "lowestPublicRate": 113900,
+      "currencyCode": "JPY",
+      "roomQuantity": 23,
+      "lowestPointRatePlanCode": null,
+      "lowestCashRatePlanCode": "MYHIAP",
+      "roomType": {
+        "title": "2 Twin Beds, City View"
+      }
+    },
+    "SSTW": {
+      "roomTypeCode": "SSTW",
+      "roomCategory": "PREMIUM",
+      "lowestPointValue": null,
+      "lowestCashRate": 138768,
+      "lowestPublicRate": 141600,
+      "currencyCode": "JPY",
+      "roomQuantity": 8,
+      "lowestPointRatePlanCode": null,
+      "lowestCashRatePlanCode": "MYHIAP",
+      "roomType": {
+        "title": "2 Twin Beds, Deluxe"
+      }
+    },
+    "SSTK": {
+      "roomTypeCode": "SSTK",
+      "roomCategory": "PREMIUM",
+      "lowestPointValue": null,
+      "lowestCashRate": 211680,
+      "lowestPublicRate": 216000,
+      "currencyCode": "JPY",
+      "roomQuantity": 3,
+      "lowestPointRatePlanCode": null,
+      "lowestCashRatePlanCode": "MYHIAP",
+      "roomType": {
+        "title": "1 King Bed, Deluxe"
+      }
+    },
+    "CLGK": {
+      "roomTypeCode": "CLGK",
+      "roomCategory": "PREMIUM",
+      "lowestPointValue": 55000,
+      "lowestCashRate": 153174,
+      "lowestPublicRate": 156300,
+      "currencyCode": "JPY",
+      "roomQuantity": 29,
+      "lowestPointRatePlanCode": "LPCL",
+      "lowestCashRatePlanCode": "MYHIAP",
+      "roomType": {
+        "title": "1 King Bed, Club Access"
+      }
+    },
+    "CLGT": {
+      "roomTypeCode": "CLGT",
+      "roomCategory": "PREMIUM",
+      "lowestPointValue": 55000,
+      "lowestCashRate": 110544,
+      "lowestPublicRate": 112800,
+      "currencyCode": "JPY",
+      "roomQuantity": 17,
+      "lowestPointRatePlanCode": "LPCL",
+      "lowestCashRatePlanCode": "MYHIAP",
+      "roomType": {
+        "title": "2 Twin Beds, Club Access"
+      }
+    }
+  }
+}

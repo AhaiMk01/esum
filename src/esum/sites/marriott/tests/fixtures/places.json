@@ -1,0 +1,30 @@
+{
+  "data": {
+    "suggestedPlaces": {
+      "__typename": "SuggestedPlaceConnection",
+      "edges": [
+        {
+          "__typename": "SuggestedPlaceEdge",
+          "node": {
+            "__typename": "SuggestedPlace",
+            "description": "Tokyo, Japan",
+            "placeId": "ChIJ51cu8IcbXWARiRtXIothAS4",
+            "primaryDescription": "Tokyo",
+            "secondaryDescription": "Japan"
+          }
+        },
+        {
+          "__typename": "SuggestedPlaceEdge",
+          "node": {
+            "__typename": "SuggestedPlace",
+            "description": "LaLaport TOKYO-BAY, 2 Chome-1-1 浜町 Funabashi, Chiba, Japan",
+            "placeId": "ChIJ54V0X9p_GGARx8Hgn6bvftc",
+            "primaryDescription": "LaLaport TOKYO-BAY",
+            "secondaryDescription": "2 Chome-1-1 浜町 Funabashi, Chiba, Japan"
+          }
+        }
+      ],
+      "total": 5
+    }
+  }
+}

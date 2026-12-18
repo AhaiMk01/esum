@@ -1,0 +1,176 @@
+{
+  "data": {
+    "getHotels": {
+      "hotelInfo": [
+        {
+          "hotelCode": "TYOHC",
+          "address": {
+            "street1": "1-12-33 Akasaka",
+            "city": "Tokyo",
+            "state": {
+              "name": "Tokyo"
+            },
+            "country": {
+              "name": "Japan",
+              "code": "JP"
+            }
+          },
+          "distanceFrom": {
+            "kilometers": 2.58,
+            "miles": 1.6
+          },
+          "brandInfo": {
+            "brandCode": "ICAN",
+            "brandName": "ANA InterContinental",
+            "chainCode": "IC"
+          },
+          "profile": {
+            "name": "Tokyo",
+            "averageReview": 4.328446771378709,
+            "totalReviews": 2865
+          }
+        },
+        {
+          "hotelCode": "TYOHB",
+          "address": {
+            "street1": "1-16-2 Kaigan",
+            "city": "Tokyo",
+            "state": {
+              "name": "Tokyo"
+            },
+            "country": {
+              "name": "Japan",
+              "code": "JP"
+            }
+          },
+          "distanceFrom": {
+            "kilometers": 3.82,
+            "miles": 2.37
+          },
+          "brandInfo": {
+            "brandCode": "ICON",
+            "brandName": "InterContinental",
+            "chainCode": "IC"
+          },
+          "profile": {
+            "name": "Tokyo Bay",
+            "averageReview": 4.534387642515631,
+            "totalReviews": 2719
+          }
+        },
+        {
+          "hotelCode": "TYOSJ",
+          "address": {
+            "street1": "3 Chome-4-7 Nishishinjuku",
+            "city": "Tokyo",
+            "state": {
+              "name": "Tokyo"
+            },
+            "country": {
+              "name": "Japan",
+              "code": "JP"
+            }
+          },
+          "distanceFrom": {
+            "kilometers": 5.88,
+            "miles": 3.65
+          },
+          "brandInfo": {
+            "brandCode": "KIKI",
+            "brandName": "Kimpton",
+            "chainCode": "KI"
+          },
+          "profile": {
+            "name": "Shinjuku Tokyo",
+            "averageReview": 4.484076433121019,
+            "totalReviews": 157
+          }
+        },
+        {
+          "hotelCode": "HNDSH",
+          "address": {
+            "street1": "2-25-12 Dogenzaka",
+            "city": "Tokyo",
+            "state": {
+              "name": "Tokyo"
+            },
+            "country": {
+              "name": "Japan",
+              "code": "JP"
+            }
+          },
+          "distanceFrom": {
+            "kilometers": 6.22,
+            "miles": 3.86
+          },
+          "brandInfo": {
+            "brandCode": "INDG",
+            "brandName": "Hotel Indigo",
+            "chainCode": "IN"
+          },
+          "profile": {
+            "name": "Tokyo Shibuya",
+            "averageReview": 4.6152173913043475,
+            "totalReviews": 460
+          }
+        },
+        {
+          "hotelCode": "TYOSE",
+          "address": {
+            "street1": "26-32/F Shinagawa East One Tower",
+            "city": "Tokyo",
+            "state": {
+              "name": "Tokyo"
+            },
+            "country": {
+              "name": "Japan",
+              "code": "JP"
+            }
+          },
+          "distanceFrom": {
+            "kilometers": 6.76,
+            "miles": 4.2
+          },
+          "brandInfo": {
+            "brandCode": "ICON",
+            "brandName": "InterContinental",
+            "chainCode": "IC"
+          },
+          "profile": {
+            "name": "Tokyo Shinagawa",
+            "averageReview": 4.582751540041068,
+            "totalReviews": 2435
+          }
+        },
+        {
+          "hotelCode": "TYOTS",
+          "address": {
+            "street1": "2-3-15 Higashi Shinagawa",
+            "city": "Tokyo",
+            "state": {
+              "name": "Tokyo"
+            },
+            "country": {
+              "name": "Japan",
+              "code": "JP"
+            }
+          },
+          "distanceFrom": {
+            "kilometers": 7,
+            "miles": 4.35
+          },
+          "brandInfo": {
+            "brandCode": "HIAN",
+            "brandName": "ANA Holiday Inn",
+            "chainCode": "HI"
+          },
+          "profile": {
+            "name": "Tokyo Bay",
+            "averageReview": 4.2303030303030305,
+            "totalReviews": 165
+          }
+        }
+      ]
+    }
+  }
+}

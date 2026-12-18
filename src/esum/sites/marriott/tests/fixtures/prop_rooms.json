@@ -1,0 +1,1598 @@
+{
+  "data": {
+    "property": {
+      "__typename": "Hotel",
+      "basicInformation": {
+        "__typename": "HotelBasicInformation",
+        "descriptions": [],
+        "isAdultsOnly": false,
+        "resort": false
+      }
+    },
+    "searchProductsByProperty": {
+      "__typename": "ProductSearchConnection",
+      "edges": [
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Superior King",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Redemption",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": null,
+                  "points": 119500,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-unit",
+                    "description": "Redemption rate, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 97,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 15770,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "total-guest-non-viewable-rate-per-unit",
+                    "description": "one unit, all nights, total dollar amount not viewable to guest",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": null,
+                "subtotalPerUnit": null
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 119500,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Deluxe Twin",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Redemption",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": null,
+                  "points": 119500,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-unit",
+                    "description": "Redemption rate, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 97,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 15770,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "total-guest-non-viewable-rate-per-unit",
+                    "description": "one unit, all nights, total dollar amount not viewable to guest",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": null,
+                "subtotalPerUnit": null
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 119500,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Club Deluxe King",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Redemption with Points Upgrade",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": null,
+                  "points": 173100,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-unit",
+                    "description": "Redemption rate, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 268,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 43500,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "total-guest-non-viewable-rate-per-unit",
+                    "description": "one unit, all nights, total dollar amount not viewable to guest",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": null,
+                "subtotalPerUnit": null
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 173100,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Club Deluxe Twin",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Redemption with Points Upgrade",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": null,
+                  "points": 173100,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-unit",
+                    "description": "Redemption rate, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 268,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 43500,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "total-guest-non-viewable-rate-per-unit",
+                    "description": "one unit, all nights, total dollar amount not viewable to guest",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": null,
+                "subtotalPerUnit": null
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 173100,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Grand Deluxe Corner King",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Redemption with Points Upgrade",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": null,
+                  "points": 211900,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-unit",
+                    "description": "Redemption rate, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 462,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 75000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "total-guest-non-viewable-rate-per-unit",
+                    "description": "one unit, all nights, total dollar amount not viewable to guest",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": null,
+                "subtotalPerUnit": null
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 211900,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Superior King",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Member Rate Flexible",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 580,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 94050,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "first-night-per-unit",
+                    "description": "Rate of first night of stay per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 580,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 94050,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 580,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 94050,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 610,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 99000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "non-member-rate-per-unit",
+                    "description": "Prevailing comparative non-member rate, one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 580,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 94050,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  }
+                },
+                "subtotalPerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 580,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 94050,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  }
+                }
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 0,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Deluxe King",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Member Rate Flexible",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "first-night-per-unit",
+                    "description": "Rate of first night of stay per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 617,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 100000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "non-member-rate-per-unit",
+                    "description": "Prevailing comparative non-member rate, one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  }
+                },
+                "subtotalPerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  }
+                }
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 0,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Deluxe Twin",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Member Rate Flexible",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "first-night-per-unit",
+                    "description": "Rate of first night of stay per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 617,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 100000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "non-member-rate-per-unit",
+                    "description": "Prevailing comparative non-member rate, one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  }
+                },
+                "subtotalPerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 586,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 95000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  }
+                }
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 0,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Superior King",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": "includes breakfast at OASIS GARDEN, WiFi, see Rate details",
+              "name": "Member Rate Member Stay for Breakfast Rate",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 608,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 98556,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "first-night-per-unit",
+                    "description": "Rate of first night of stay per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 608,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 98556,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 608,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 98556,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 640,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 103743,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "non-member-rate-per-unit",
+                    "description": "Prevailing comparative non-member rate, one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 608,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 98556,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  }
+                },
+                "subtotalPerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 608,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 98556,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  }
+                }
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 0,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "__typename": "ProductSearchEdge",
+          "node": {
+            "__typename": "HotelRoom",
+            "basicInformation": {
+              "__typename": "HotelRoomBasicInformation",
+              "endDate": "2027-03-11",
+              "name": "Superior King",
+              "startDate": "2027-03-10"
+            },
+            "rates": {
+              "__typename": "HotelRoomRate",
+              "description": null,
+              "name": "Flexible Rate",
+              "rateAmounts": [
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 610,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 99000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "first-night-per-unit",
+                    "description": "Rate of first night of stay per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 610,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 99000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-night",
+                    "description": "Rate is per night",
+                    "label": null
+                  }
+                },
+                {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 610,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 99000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "points": null,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  },
+                  "rateUnit": {
+                    "__typename": "Lookup",
+                    "code": "per-stay",
+                    "description": "rate is packaged for the full stay",
+                    "label": null
+                  }
+                }
+              ],
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomRateAmountsByMode",
+                "averageNightlyRatePerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 610,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 99000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "average-nightly-rate-per-unit",
+                    "description": "Average nightly rate across stay, per unit",
+                    "label": null
+                  }
+                },
+                "subtotalPerUnit": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "locale": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 610,
+                      "currency": "USD",
+                      "valueDecimalPoint": 0
+                    },
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 99000,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  },
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "subtotal-per-unit",
+                    "description": "one unit, all nights, no add-ons, taxes, or fees",
+                    "label": null
+                  }
+                }
+              }
+            },
+            "totalPricing": {
+              "__typename": "HotelRoomTotalPricing",
+              "rateAmountsByMode": {
+                "__typename": "HotelRoomTotalPricingRateAmountsByMode",
+                "pointsPerQuantity": {
+                  "__typename": "RateAmount",
+                  "points": 0,
+                  "pointsSaved": 0,
+                  "rateMode": {
+                    "__typename": "Lookup",
+                    "code": "points-per-quantity",
+                    "label": null
+                  }
+                },
+                "totalMandatoryFeesPerQuantity": {
+                  "__typename": "RateAmount",
+                  "amount": {
+                    "__typename": "MonetaryAmountValues",
+                    "origin": {
+                      "__typename": "MonetaryAmount",
+                      "amount": 0,
+                      "currency": "JPY",
+                      "valueDecimalPoint": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": 34
+    }
+  }
+}

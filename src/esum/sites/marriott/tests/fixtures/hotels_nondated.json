@@ -1,0 +1,631 @@
+{
+  "data": {
+    "search": {
+      "__typename": "SearchQuery",
+      "properties": {
+        "__typename": "SearchPropertiesQuery",
+        "searchByGeolocation": {
+          "__typename": "SearchPropertiesByGeolocationConnection",
+          "edges": [
+            {
+              "__typename": "SearchPropertiesEdge",
+              "distance": 4217.1987,
+              "node": {
+                "__typename": "Hotel",
+                "basicInformation": {
+                  "__typename": "HotelBasicInformation",
+                  "bookable": true,
+                  "brand": {
+                    "__typename": "Brand",
+                    "id": "XF",
+                    "name": "Four Points Flex by Sheraton",
+                    "photos": [],
+                    "type": "Marriott"
+                  },
+                  "currency": "JPY",
+                  "hasRenovatedRooms": false,
+                  "hasUniquePropertyLogo": false,
+                  "isAdultsOnly": false,
+                  "isFullyRenovated": false,
+                  "isMax": false,
+                  "isRecentlyRenovated": false,
+                  "latitude": 35.6518148,
+                  "legalName": "Four Points Flex by Sheraton™ Tokyo Shibuya West",
+                  "longitude": 139.6863235,
+                  "name": "Four Points Flex by Sheraton Tokyo Shibuya West",
+                  "nameInDefaultLanguage": "Four Points Flex by Sheraton Tokyo Shibuya West",
+                  "newProperty": false,
+                  "openingDate": "2025-12-01",
+                  "resort": false,
+                  "descriptions": [
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Four Points Flex by Sheraton Tokyo Shibuya West welcomes you to one of Tokyo’s most dynamic neighborhoods. Ideally located near Shibuya, our hotel offers convenient access to Narita and Haneda airports. Guests enjoy our central setting at a modern Shibuya hotel close to shops, dining, and iconic local sights. Travelers appreciate our inviting atmosphere as a convenient Tokyo hotel for business trips and exploring creative districts like Harajuku and Daikanyama. Visitors seeking vibrant urban energy value our location as a hotel near Shibuya, Tokyo, just moments from the famous Scramble Crossing and Hachiko Statue. After a day of discovery, relax in one of our 92 non‑smoking rooms featuring free Wi‑Fi, climate control, a mini fridge, electric kettle, and workspace. Enjoy practical amenities including self‑service laundry, vending machines, and ice and water dispensers. Find comfort, value, and convenience at Four Points Flex by Sheraton Tokyo Shibuya West.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "DESCRIPTION",
+                        "description": null,
+                        "enumCode": "DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Discover Four Points Flex by Sheraton Tokyo Shibuya West in Japan. Our hotel near Harajuku, Tokyo, caters to business and leisure travelers and enjoys a central location in the city, close to excellent transport options.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY DESCRIPTION",
+                        "description": null,
+                        "enumCode": "SHORT_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Discover Four Points Flex by Sheraton Tokyo Shibuya West in Japan. Our hotel near Harajuku, Tokyo, caters to business and leisure travelers and enjoys a central location in the city, close to excellent transport options.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY LONG DESCRIPTION",
+                        "description": null,
+                        "enumCode": "LONG_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "With our central location near the station and Shibuya within walking distance, staying at Four Points Flex by Sheraton Tokyo Shibuya West ensures effortless exploration of Tokyo's attractions, ideal for both leisure and business travelers.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "LOCATION",
+                        "description": null,
+                        "enumCode": "LOCATION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "With our central location near the station and Shibuya within walking distance, staying at Four Points Flex by Sheraton Tokyo Shibuya West ensures effortless exploration of Tokyo's attractions, ideal for both leisure and business travelers.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "SALES MESSAGE",
+                        "description": null,
+                        "enumCode": "SALES_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Convenient Hotel Near Harajuku & Daikanyama Districts",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HEADER MESSAGE",
+                        "description": null,
+                        "enumCode": "HEADER_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Welcoming Rooms Designed to Help You Rest and Recharge",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "ROOM HEADER CAPTION",
+                        "description": null,
+                        "enumCode": "ROOM_HEADER_CAPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience Tokyo from Our Perfectly Located Hotel near Shibuya, Tokyo",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HOTEL MARKETING CAPTION",
+                        "description": null,
+                        "enumCode": "HOTEL_MARKETING_CAPTION",
+                        "label": null
+                      }
+                    }
+                  ],
+                  "newLobby": false
+                },
+                "id": "TYOSW",
+                "reviews": {
+                  "__typename": "Reviews",
+                  "numberOfReviews": {
+                    "__typename": "ReviewContent",
+                    "count": 41
+                  },
+                  "stars": {
+                    "__typename": "starsContent",
+                    "count": 3.6
+                  }
+                },
+                "seoNickname": "tyosw-four-points-flex-tokyo-shibuya-west"
+              }
+            },
+            {
+              "__typename": "SearchPropertiesEdge",
+              "distance": 4239.622,
+              "node": {
+                "__typename": "Hotel",
+                "basicInformation": {
+                  "__typename": "HotelBasicInformation",
+                  "bookable": true,
+                  "brand": {
+                    "__typename": "Brand",
+                    "id": "LC",
+                    "name": "Luxury Collection",
+                    "photos": [
+                      {
+                        "__typename": "BrandPhoto",
+                        "content": [
+                          {
+                            "__typename": "BrandPhotoContent",
+                            "alternateText": "The Luxury Collection photography",
+                            "index": 1,
+                            "name": "lc_main01",
+                            "url": "https://cache.marriott.com/marriottassets/marriott/LC/lc-main-001-hor-feat.jpg"
+                          },
+                          {
+                            "__typename": "BrandPhotoContent",
+                            "alternateText": "The Luxury Collection photography",
+                            "index": 2,
+                            "name": "lc_main02",
+                            "url": "https://cache.marriott.com/marriottassets/marriott/LC/lc-main-002-hor-feat.jpg"
+                          },
+                          {
+                            "__typename": "BrandPhotoContent",
+                            "alternateText": "The Luxury Collection photography",
+                            "index": 3,
+                            "name": "lc_main03",
+                            "url": "https://cache.marriott.com/marriottassets/marriott/LC/lc-main-003-hor-feat.jpg"
+                          }
+                        ],
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "primary"
+                        }
+                      }
+                    ],
+                    "type": "SPG"
+                  },
+                  "currency": "JPY",
+                  "hasRenovatedRooms": false,
+                  "hasUniquePropertyLogo": false,
+                  "isAdultsOnly": false,
+                  "isFullyRenovated": false,
+                  "isMax": false,
+                  "isRecentlyRenovated": false,
+                  "latitude": 35.680139,
+                  "legalName": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel",
+                  "longitude": 139.737215,
+                  "name": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel",
+                  "nameInDefaultLanguage": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel",
+                  "newProperty": false,
+                  "openingDate": "2016-07-27",
+                  "resort": false,
+                  "descriptions": [
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "A five-star travel experience with an unrivaled view awaits at The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel. Let us welcome you with a seamless blend of historic elegance, modern style, and exquisite service. Our luxury hotel in downtown Tokyo is superbly located just steps from the iconic Akasaka Prince Classic House, directly connected to the subway station, and a short distance from the city's main train station. The moment you step into our soaring Sky Lobby, with its abundant natural light, you'll know you've arrived somewhere special. Immaculately designed suites and luxury hotel rooms in Tokyo city center feature unparalleled views and modern technology such as free Wi-Fi, DVD players, and tablet controls; Luxury Collection amenities in the bathroom elevate your stay. Our spa, indoor pool, and heated public bath offer a restorative retreat, while our restaurants and bars serve a range of unique and flavorful options.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "DESCRIPTION",
+                        "description": null,
+                        "enumCode": "DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel benefits from a prime location and features 5-star accommodation with modern design and a splendid view. Our luxury hotel in Tokyo city center also offers a spa, a pool, and delicious dining.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY DESCRIPTION",
+                        "description": null,
+                        "enumCode": "SHORT_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel benefits from a prime location and features 5-star accommodation with modern design and a splendid view. Our luxury hotel in Tokyo city center also offers a spa, a pool, and delicious dining.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY LONG DESCRIPTION",
+                        "description": null,
+                        "enumCode": "LONG_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel, offers access to five lines on Tokyo's subway. This luxury hotel in Japan's capital, Tokyo, is steps from Akasaka Prince Classic House, the Hie Shrine, and Imperial Palace.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "LOCATION",
+                        "description": null,
+                        "enumCode": "LOCATION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel, offers access to five lines on Tokyo's subway. This luxury hotel in Japan's capital, Tokyo, is steps from Akasaka Prince Classic House, the Hie Shrine, and Imperial Palace.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "SALES MESSAGE",
+                        "description": null,
+                        "enumCode": "SALES_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience 5-star luxury at our hotel in Tokyo, Japan",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HEADER MESSAGE",
+                        "description": null,
+                        "enumCode": "HEADER_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Luxury accommodation in downtown Tokyo",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "ROOM HEADER CAPTION",
+                        "description": null,
+                        "enumCode": "ROOM_HEADER_CAPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Luxury hotel in downtown Tokyo with views, superb dining, an indoor pool, and an exquisite spa.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HOTEL MARKETING CAPTION",
+                        "description": null,
+                        "enumCode": "HOTEL_MARKETING_CAPTION",
+                        "label": null
+                      }
+                    }
+                  ],
+                  "newLobby": false
+                },
+                "id": "TYOLC",
+                "reviews": {
+                  "__typename": "Reviews",
+                  "numberOfReviews": {
+                    "__typename": "ReviewContent",
+                    "count": 659
+                  },
+                  "stars": {
+                    "__typename": "starsContent",
+                    "count": 4.6
+                  }
+                },
+                "seoNickname": "tyolc-the-prince-gallery-tokyo-kioicho-a-luxury-collection-hotel"
+              }
+            },
+            {
+              "__typename": "SearchPropertiesEdge",
+              "distance": 4416.749,
+              "node": {
+                "__typename": "Hotel",
+                "basicInformation": {
+                  "__typename": "HotelBasicInformation",
+                  "bookable": true,
+                  "brand": {
+                    "__typename": "Brand",
+                    "id": "RZ",
+                    "name": "The Ritz-Carlton",
+                    "photos": [
+                      {
+                        "__typename": "BrandPhoto",
+                        "content": [
+                          {
+                            "__typename": "BrandPhotoContent",
+                            "alternateText": "Ritz-Carlton Hotel",
+                            "index": 1,
+                            "name": "rz_main01",
+                            "url": "https://cache.marriott.com/marriottassets/marriott/RZ/rz-main01-0001-hor-feat.jpg"
+                          }
+                        ],
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "primary"
+                        }
+                      }
+                    ],
+                    "type": "Marriott"
+                  },
+                  "currency": "JPY",
+                  "hasRenovatedRooms": false,
+                  "hasUniquePropertyLogo": false,
+                  "isAdultsOnly": false,
+                  "isFullyRenovated": false,
+                  "isMax": false,
+                  "isRecentlyRenovated": false,
+                  "latitude": 35.665981,
+                  "legalName": "",
+                  "longitude": 139.731122,
+                  "name": "The Ritz-Carlton, Tokyo",
+                  "nameInDefaultLanguage": "The Ritz-Carlton, Tokyo",
+                  "newProperty": false,
+                  "openingDate": "2007-03-30",
+                  "resort": false,
+                  "descriptions": [
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Occupying the top nine floors of the 53-story Midtown Tower in the Roppongi District, the capital’s entertainment and design-related business hub, The Ritz-Carlton, Tokyo features 245 elegantly appointed guest rooms. Our luxury hotel in central Tokyo features a Club Lounge and fine dining with views of the Shinjuku area, the Imperial Palace, or Mount Fuji. Guests at our luxury hotel can enjoy an indoor pool, a soothing spa, and a floor dedicated to health and wellness in downtown Tokyo. With reimagined meeting spaces, this business hotel also features free Wi-Fi throughout the property. Whether you are traveling in Tokyo's city center for business or leisure, a luxurious welcome awaits at The Ritz-Carlton, Tokyo.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "DESCRIPTION",
+                        "description": null,
+                        "enumCode": "DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience one of the premier luxury hotels in Tokyo  – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury Tokyo hotel's accommodations offer the ultimate retreat.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY DESCRIPTION",
+                        "description": null,
+                        "enumCode": "SHORT_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience one of the premier luxury hotels in Tokyo  – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury Tokyo hotel's accommodations offer the ultimate retreat.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY LONG DESCRIPTION",
+                        "description": null,
+                        "enumCode": "LONG_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience one of the premier luxury hotels in Tokyo city center – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury hotel's accommodations offer the ultimate retreat.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "LOCATION",
+                        "description": null,
+                        "enumCode": "LOCATION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience one of the premier luxury hotels in Tokyo city center – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury hotel's accommodations offer the ultimate retreat.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "SALES MESSAGE",
+                        "description": null,
+                        "enumCode": "SALES_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience true luxury",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HEADER MESSAGE",
+                        "description": null,
+                        "enumCode": "HEADER_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Luxury Tokyo accommodations overlooking the city skyline",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "ROOM HEADER CAPTION",
+                        "description": null,
+                        "enumCode": "ROOM_HEADER_CAPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience elegant guest rooms, a Club Lounge and fine dining at our luxury hotel in downtown Tokyo.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HOTEL MARKETING CAPTION",
+                        "description": null,
+                        "enumCode": "HOTEL_MARKETING_CAPTION",
+                        "label": null
+                      }
+                    }
+                  ],
+                  "newLobby": false
+                },
+                "id": "TYORZ",
+                "reviews": {
+                  "__typename": "Reviews",
+                  "numberOfReviews": {
+                    "__typename": "ReviewContent",
+                    "count": 2488
+                  },
+                  "stars": {
+                    "__typename": "starsContent",
+                    "count": 4.5
+                  }
+                },
+                "seoNickname": "tyorz-the-ritz-carlton-tokyo"
+              }
+            },
+            {
+              "__typename": "SearchPropertiesEdge",
+              "distance": 5544.9536,
+              "node": {
+                "__typename": "Hotel",
+                "basicInformation": {
+                  "__typename": "HotelBasicInformation",
+                  "bookable": true,
+                  "brand": {
+                    "__typename": "Brand",
+                    "id": "EB",
+                    "name": "EDITION",
+                    "photos": [],
+                    "type": "Marriott"
+                  },
+                  "currency": "JPY",
+                  "hasRenovatedRooms": false,
+                  "hasUniquePropertyLogo": false,
+                  "isAdultsOnly": false,
+                  "isFullyRenovated": false,
+                  "isMax": false,
+                  "isRecentlyRenovated": false,
+                  "latitude": 35.665191,
+                  "legalName": "The Tokyo EDITION(SM), Toranomon",
+                  "longitude": 139.745315,
+                  "name": "The Tokyo EDITION, Toranomon",
+                  "nameInDefaultLanguage": "The Tokyo EDITION, Toranomon",
+                  "newProperty": false,
+                  "openingDate": "2020-09-16",
+                  "resort": false,
+                  "descriptions": [
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Experience the unparalleled comfort of a luxury lifestyle at The Tokyo EDITION, Toranomon. With a downtown location offering a privileged view of Tokyo Tower and Tokyo Bay, our luxury hotel in Tokyo signals a new generation of laid-back sophistication. Discover an unprecedented intersection of tasteful design, innovation and elevated service, steps from the city’s renowned art galleries, cultural landmarks, nightlife and restaurants. Showcasing premier dining, entertainment and amenities under one roof, our luxury hotel in Tokyo offers an oasis of sophistication. Our hotel strikes the perfect balance of comfort and style, from a specialty restaurant and signature cocktail bar to a 24-hour gym and custom-designed spa with 5 treatment rooms. Our hotel in downtown Tokyo features 206 hotel rooms and suites with iconic skyline views, including 15 rooms with outdoor terraces.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "DESCRIPTION",
+                        "description": null,
+                        "enumCode": "DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "An oasis of comfort and sophistication in the heart of downtown, our Tokyo hotel, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants, and cocktail bars overlooking Tokyo Tower.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY DESCRIPTION",
+                        "description": null,
+                        "enumCode": "SHORT_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "An oasis of comfort and sophistication in the heart of downtown, our Tokyo hotel, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants, and cocktail bars overlooking Tokyo Tower.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "PROPERTY LONG DESCRIPTION",
+                        "description": null,
+                        "enumCode": "LONG_DESCRIPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "An oasis of comfort and sophistication, our hotel in downtown Tokyo, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants and cocktail bars overlooking Tokyo Tower.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "LOCATION",
+                        "description": null,
+                        "enumCode": "LOCATION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "An oasis of comfort and sophistication, our hotel in downtown Tokyo, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants and cocktail bars overlooking Tokyo Tower.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "SALES MESSAGE",
+                        "description": null,
+                        "enumCode": "SALES_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "EXPERIENCE THE NEW GENERATION OF LUXURY AT OUR TOKYO HOTEL",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HEADER MESSAGE",
+                        "description": null,
+                        "enumCode": "HEADER_MESSAGE",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Laid-back luxury in downtown Tokyo",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "ROOM HEADER CAPTION",
+                        "description": null,
+                        "enumCode": "ROOM_HEADER_CAPTION",
+                        "label": null
+                      }
+                    },
+                    {
+                      "__typename": "PropertyDescription",
+                      "text": "Discover the sophisticated suites and rooms at our luxury hotel in Toranomon, Tokyo, Japan.",
+                      "type": {
+                        "__typename": "Lookup",
+                        "code": "HOTEL MARKETING CAPTION",
+                        "description": null,
+                        "enumCode": "HOTEL_MARKETING_CAPTION",
+                        "label": null
+                      }
+                    }
+                  ],
+                  "newLobby": false
+                },
+                "id": "TYOET",
+                "reviews": {
+                  "__typename": "Reviews",
+                  "numberOfReviews": {
+                    "__typename": "ReviewContent",
+                    "count": 973
+                  },
+                  "stars": {
+                    "__typename": "starsContent",
+                    "count": 4.3
+                  }
+                },
+                "seoNickname": "tyoet-the-tokyo-edition-toranomon"
+              }
+            }
+          ],
+          "facets": [],
+          "pageInfo": {
+            "__typename": "PageInfo",
+            "currentOffset": 0,
+            "hasNextPage": true,
+            "hasPreviousPage": false,
+            "nextOffset": 10,
+            "previousOffset": null
+          },
+          "searchQueryId": "9IiUCaPrdN",
+          "status": [
+            {
+              "__typename": "ResponseSuccess",
+              "code": "SUCCESS",
+              "errors": [],
+              "httpStatus": 200,
+              "warnings": []
+            }
+          ],
+          "total": 24
+        }
+      }
+    }
+  }
+}

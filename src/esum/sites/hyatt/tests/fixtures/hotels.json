@@ -1,0 +1,255 @@
+{
+  "ctsct": {
+    "spiritCode": "ctsct",
+    "name": "Hyatt Centric Sapporo",
+    "brand": {
+      "key": "CENTRIC",
+      "label": "Hyatt Centric",
+      "bellhopRoute": "centric"
+    },
+    "awardCategory": {
+      "key": "3",
+      "label": "3"
+    },
+    "location": {
+      "addressLine1": "Kita 1-jo Nishi 5-chome 1-4, Chuo-ku, Sapporo",
+      "addressLine2": null,
+      "city": "Hokkaido",
+      "zipcode": "060-0001",
+      "stateProvince": null,
+      "subRegion": null,
+      "country": {
+        "key": "JP",
+        "label": "Japan",
+        "displayName": "Japan"
+      },
+      "region": {
+        "key": "ASIA",
+        "label": "Asia"
+      },
+      "geolocation": {
+        "latitude": 43.062601,
+        "longitude": 141.349036
+      },
+      "timezone": "Asia/Tokyo"
+    },
+    "rating": null,
+    "openStatus": "FULLY_BOOKABLE",
+    "url": "https://www.hyatt.com/hyatt-centric/en-US/ctsct-hyatt-centric-sapporo"
+  },
+  "ctsph": {
+    "spiritCode": "ctsph",
+    "name": "Park Hyatt Niseko Hanazono",
+    "brand": {
+      "key": "PARK",
+      "label": "Park Hyatt",
+      "bellhopRoute": "park"
+    },
+    "awardCategory": {
+      "key": "8",
+      "label": "8"
+    },
+    "location": {
+      "addressLine1": "328-47 Iwaobetsu, Kutchan-cho, Abuta-gun",
+      "addressLine2": null,
+      "city": "Hokkaido",
+      "zipcode": "044-0082",
+      "stateProvince": null,
+      "subRegion": null,
+      "country": {
+        "key": "JP",
+        "label": "Japan",
+        "displayName": "Japan"
+      },
+      "region": {
+        "key": "ASIA",
+        "label": "Asia"
+      },
+      "geolocation": {
+        "latitude": 42.894225,
+        "longitude": 140.698166
+      },
+      "timezone": "Asia/Tokyo"
+    },
+    "rating": {
+      "numReviews": 764,
+      "rating": 4.4,
+      "verifiedNumReviews": 597,
+      "verifiedRating": 4.5
+    },
+    "openStatus": "FULLY_BOOKABLE",
+    "url": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono"
+  },
+  "fswub": {
+    "spiritCode": "fswub",
+    "name": "Fuji Speedway Hotel",
+    "brand": {
+      "key": "UNBOUND",
+      "label": "The Unbound Collection by Hyatt",
+      "bellhopRoute": "unbound"
+    },
+    "awardCategory": {
+      "key": "6",
+      "label": "6"
+    },
+    "location": {
+      "addressLine1": "645 Omika, Oyama-cho, Sunto-gun",
+      "addressLine2": null,
+      "city": "Shizuoka",
+      "zipcode": "410-1308",
+      "stateProvince": null,
+      "subRegion": null,
+      "country": {
+        "key": "JP",
+        "label": "Japan",
+        "displayName": "Japan"
+      },
+      "region": {
+        "key": "ASIA",
+        "label": "Asia"
+      },
+      "geolocation": {
+        "latitude": 35.36675,
+        "longitude": 138.9173
+      },
+      "timezone": "Asia/Tokyo"
+    },
+    "rating": {
+      "numReviews": 676,
+      "rating": 4.7,
+      "verifiedNumReviews": 616,
+      "verifiedRating": 4.5
+    },
+    "openStatus": "FULLY_BOOKABLE",
+    "url": "https://www.hyatt.com/unbound-collection/en-US/fswub-fuji-speedway-hotel"
+  },
+  "fukgh": {
+    "spiritCode": "fukgh",
+    "name": "Grand Hyatt Fukuoka",
+    "brand": {
+      "key": "GRAND",
+      "label": "Grand Hyatt",
+      "bellhopRoute": "grand"
+    },
+    "awardCategory": {
+      "key": "4",
+      "label": "4"
+    },
+    "location": {
+      "addressLine1": "1-2-82 Sumiyoshi, Hakata-ku",
+      "addressLine2": null,
+      "city": "Fukuoka",
+      "zipcode": "812-0018",
+      "stateProvince": null,
+      "subRegion": null,
+      "country": {
+        "key": "JP",
+        "label": "Japan",
+        "displayName": "Japan"
+      },
+      "region": {
+        "key": "ASIA",
+        "label": "Asia"
+      },
+      "geolocation": {
+        "latitude": 33.589806,
+        "longitude": 130.410582
+      },
+      "timezone": "Asia/Tokyo"
+    },
+    "rating": {
+      "numReviews": 2615,
+      "rating": 4.2,
+      "verifiedNumReviews": 1419,
+      "verifiedRating": 4.5
+    },
+    "openStatus": "FULLY_BOOKABLE",
+    "url": "https://www.hyatt.com/grand-hyatt/en-US/fukgh-grand-hyatt-fukuoka"
+  },
+  "hakhr": {
+    "spiritCode": "hakhr",
+    "name": "Hyatt Regency Hakone Resort and Spa",
+    "brand": {
+      "key": "REGENCY",
+      "label": "Hyatt Regency",
+      "bellhopRoute": "regency"
+    },
+    "awardCategory": {
+      "key": "6",
+      "label": "6"
+    },
+    "location": {
+      "addressLine1": "1320 Gora",
+      "addressLine2": null,
+      "city": "Hakone",
+      "zipcode": "250-0408",
+      "stateProvince": null,
+      "subRegion": null,
+      "country": {
+        "key": "JP",
+        "label": "Japan",
+        "displayName": "Japan"
+      },
+      "region": {
+        "key": "ASIA",
+        "label": "Asia"
+      },
+      "geolocation": {
+        "latitude": 35.250105,
+        "longitude": 139.037359
+      },
+      "timezone": "Asia/Tokyo"
+    },
+    "rating": {
+      "numReviews": 2136,
+      "rating": 4.5,
+      "verifiedNumReviews": 852,
+      "verifiedRating": 4.5
+    },
+    "openStatus": "FULLY_BOOKABLE",
+    "url": "https://www.hyatt.com/hyatt-regency/en-US/hakhr-hyatt-regency-hakone-resort-and-spa"
+  },
+  "hndry": {
+    "spiritCode": "hndry",
+    "name": "Hyatt Regency Yokohama",
+    "brand": {
+      "key": "REGENCY",
+      "label": "Hyatt Regency",
+      "bellhopRoute": "regency"
+    },
+    "awardCategory": {
+      "key": "3",
+      "label": "3"
+    },
+    "location": {
+      "addressLine1": "280-2, Yamashita-cho, Naka-ku",
+      "addressLine2": null,
+      "city": "Yokohama",
+      "zipcode": "231-8340",
+      "stateProvince": null,
+      "subRegion": null,
+      "country": {
+        "key": "JP",
+        "label": "Japan",
+        "displayName": "Japan"
+      },
+      "region": {
+        "key": "ASIA",
+        "label": "Asia"
+      },
+      "geolocation": {
+        "latitude": 35.445638,
+        "longitude": 139.645293
+      },
+      "timezone": "Asia/Tokyo"
+    },
+    "rating": {
+      "numReviews": 1578,
+      "rating": 4.5,
+      "verifiedNumReviews": 1347,
+      "verifiedRating": 4.5
+    },
+    "openStatus": "FULLY_BOOKABLE",
+    "url": "https://www.hyatt.com/hyatt-regency/en-US/hndry-hyatt-regency-yokohama"
+  }
+}

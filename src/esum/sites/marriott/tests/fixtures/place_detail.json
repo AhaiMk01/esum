@@ -1,0 +1,25 @@
+{
+  "data": {
+    "suggestedPlaceDetails": {
+      "__typename": "SuggestedPlaceDetails",
+      "description": null,
+      "destinationType": "State_Province_Region",
+      "distance": 80467.2,
+      "location": {
+        "__typename": "SuggestedPlaceLocation",
+        "address": "Tokyo, Japan",
+        "city": null,
+        "country": "JP",
+        "countryName": "Japan",
+        "latitude": 35.6894875,
+        "longitude": 139.6917064,
+        "state": "Tokyo"
+      },
+      "placeId": "ChIJ51cu8IcbXWARiRtXIothAS4",
+      "types": [
+        "administrative_area_level_1",
+        "political"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "latitude": 35.687168,
+    "longitude": 139.757412,
+    "clarifiedLocation": "Tokyo, Japan",
+    "type": "B",
+    "source": "state.csv",
+    "searchContext": {
+      "destinationsIndexVersion": "v1",
+      "searchType": "STATE",
+      "country": "Japan",
+      "state": "Tokyo",
+      "area": null,
+      "latitude": 35.687168,
+      "longitude": 139.757412,
+      "searchRadius": {
+        "distance": 70,
+        "unit": "km"
+      }
+    },
+    "searchRadius": {
+      "distance": 70,
+      "unit": "km"
+    },
+    "documentId": "tokyo_0490",
+    "score": 100002664
+  },
+  {
+    "latitude": 35.6586,
+    "longitude": 139.7456,
+    "clarifiedLocation": "Tokyo Tower",
+    "type": "C",
+    "source": "poprank",
+    "searchContext": {
+      "destinationsIndexVersion": "v1",
+      "searchType": "DEFAULT",
+      "country": "Japan",
+      "state": "Tokyo",
+      "area": null,
+      "latitude": 35.6586,
+      "longitude": 139.7456,
+      "searchRadius": {
+        "distance": null,
+        "unit": null
+      }
+    },
+    "searchRadius": {
+      "distance": null,
+      "unit": null
+    },
+    "documentId": "poprank-56f9c72ac67f",
+    "score": 100001500
+  }
+]

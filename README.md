@@ -83,7 +83,7 @@ The `esum` skill tells it which commands to run. For a site ESUM doesn't have, s
 [Add your own site](#add-your-own-site).
 
 <details>
-<summary><b>Browser sites (FlyerTalk, Reddit, LINUX DO, NodeSeek, NGA, Kanxue, 52pojie, 1point3acres, CardCenter, Aligned Incentives, Discourse bookmarks)</b></summary>
+<summary><b>Browser sites (FlyerTalk, Reddit, LINUX DO, NodeSeek, NGA, Kanxue, 52pojie, 1point3acres, CardCenter, Aligned Incentives, Hyatt, Hilton, Marriott, Discourse bookmarks)</b></summary>
 
 These go through Chrome, which needs patchright-cli 0.15.1 or newer
 (`uv tool install -U patchright-cli`). ESUM rejects an older daemon before opening Chrome.
@@ -92,7 +92,7 @@ These go through Chrome, which needs patchright-cli 0.15.1 or newer
 uv tool run --from patchright-cli patchright install chrome   # only if Chrome is missing
 ```
 
-Doctor of Credit, 美国信用卡指南, Miles Earn and Burn, Savewise, Wings of the Points, Hacker News, V2EX, Substack, ITA Matrix and AeroLOPA never start a browser. Google Flights starts one only for `fares` and `search --all`. Offer.love starts one for `my-offers` (your own offers, read from its My Offers page). Offer.love and USCardForum
+Doctor of Credit, 美国信用卡指南, Miles Earn and Burn, Savewise, Wings of the Points, IHG, Hacker News, V2EX, Substack, ITA Matrix and AeroLOPA never start a browser. Google Flights starts one only for `fares` and `search --all`. Offer.love starts one for `my-offers` (your own offers, read from its My Offers page). Offer.love and USCardForum
 start one only when Cloudflare challenges a read (USCardForum also for a bookmark its saved key can't make), and FlightConnections only when its AWS WAF does (falling back to T3).
 
 </details>
@@ -170,6 +170,11 @@ and [module-format.md](skills/esum-site-author/references/module-format.md) is t
 | [Google Flights](https://www.google.com/travel/flights) | `gflights` | Flights and prices for a date, round-trip returns, Google's price insight, cheapest dates, booking links; `fares` lists the airline's fare brands on the flights you name, `search --all` the rows behind "View more flights" | T2 |
 | [FlightConnections](https://www.flightconnections.com) | `flightconnections` | Who flies a route nonstop, how often and on which aircraft; timetables; one-stop connections; an airport's destinations; an airline's network | T2→T3 |
 | [AeroLOPA](https://www.aerolopa.com) | `aerolopa` | Aircraft seat maps: an airline's configurations, cabins and rows, which configuration flies a route or flight, a cabin compared across airlines on a route, the best and worst seats with AeroLOPA's ratings and notes | T1 |
+| **Hotels** | | | |
+| [IHG One Rewards](https://www.ihg.com) | `ihg` | Hotel codes, dated city award/cash comparison with USD `cpp`, room-by-room points/cash/inventory (`qty`), and multi-date availability scan (anonymous, no browser) | T2 |
+| [World of Hyatt](https://www.hyatt.com) | `hyatt` | Global hotel directory with Award Categories 1–8, dated city award/cash comparison with USD `cpp`, room-by-room rates & inventory (`qty`), and native multi-tier points calendar up to 92 days (anonymous) | T3 |
+| [Hilton Honors](https://www.hilton.com) | `hilton` | Hotel `ctyhocn` lookup with indicative points ranges, dated city award/USD cash comparison, room-by-room rates & inventory (`qty`), and multi-date availability scan (anonymous) | T3 |
+| [Marriott Bonvoy](https://www.marriott.com) | `marriott` | MARSHA code lookup, paginated dated city award/cash comparison with USD `cpp`, room-by-room redemption/upgrade/cash pricing (5th Night Free on 5-night stays), and multi-date availability scan (anonymous) | T3 |
 | **Tech and security** | | | |
 | [Hacker News](https://news.ycombinator.com) | `hn` | Stories and full comment trees | T1 |
 | [V2EX](https://www.v2ex.com) | `v2ex` | Chinese developer community; full-history search via sov2ex | T1 |

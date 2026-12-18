@@ -1,0 +1,4549 @@
+{
+  "hotels": [
+    {
+      "hotelMnemonic": "TYOHC",
+      "productDefinitions": [
+        {
+          "productCode": "SR",
+          "inventoryTypeCode": "CSTG",
+          "otaCode": "GRI42",
+          "pacCode": "VDVR",
+          "productName": "Sleeping Room",
+          "inventoryTypeName": "Classic Room ",
+          "description": "When you arrive at the hotel we will do our best to meet your room type preference. This is subject to availability and cannot be guaranteed",
+          "providerDescription": "When you arrive at the hotel we will do our best to meet your room type preference. This is subject to availability and cannot be guaranteed",
+          "maximumNumberParticipant": 2,
+          "isFlowThrough": true,
+          "isDisplayable": true,
+          "isPremium": false,
+          "isAvailable": true,
+          "maxAdultOcc": 2,
+          "maxChildOcc": 1
+        },
+        {
+          "productCode": "SR",
+          "inventoryTypeCode": "KAEN",
+          "otaCode": "GRI42",
+          "pacCode": "ESMC",
+          "attributeCodes": [
+            "AB010",
+            "CD010",
+            "GA190",
+            "HA060",
+            "LA020",
+            "NA040",
+            "NSMK"
+          ],
+          "productName": "Sleeping Room",
+          "inventoryTypeName": "1 King Premium Club Lounge Access",
+          "description": "32 sqm Walk in shower. Located on floors 32 to 35. Interiors inspired by the Japanese art of Kintsugi. Club InterContinental Lounge access is only available to guests booked under eligible Club InterContinental rates.",
+          "providerDescription": "32 sqm Walk in shower. Located on floors 32 to 35. Interiors inspired by the Japanese art of Kintsugi. Club InterContinental Lounge access is only available to guests booked under eligible Club InterContinental rates.",
+          "maximumNumberParticipant": 2,
+          "isFlowThrough": false,
+          "isDisplayable": true,
+          "isPremium": false,
+          "isAvailable": true,
+          "synthInventoryTypeName": "",
+          "maxAdultOcc": 2,
+          "maxChildOcc": 1
+        },
+        {
+          "productCode": "SR",
+          "inventoryTypeCode": "TAVN",
+          "otaCode": "GRI42",
+          "pacCode": "4H09",
+          "attributeCodes": [
+            "AC060",
+            "CD010",
+            "GA140",
+            "HA050",
+            "HA060",
+            "NSMK"
+          ],
+          "productName": "Sleeping Room",
+          "inventoryTypeName": "2 Single Premium ",
+          "description": "32 sqm room with Tokyo skyline views. Features latest technology, a minifridge, and stocked minibar with origami inspired decor. Bathroom includes a rain shower and Japanese style bathtub designed for relaxation.",
+          "providerDescription": "32 sqm room with Tokyo skyline views. Features latest technology, a minifridge, and stocked minibar with origami inspired decor. Bathroom includes a rain shower and Japanese style bathtub designed for relaxation.",
+          "maximumNumberParticipant": 3,
+          "isFlowThrough": false,
+          "isDisplayable": true,
+          "isPremium": false,
+          "isAvailable": true,
+          "synthInventoryTypeName": "",
+          "maxAdultOcc": 3,
+          "maxChildOcc": 2
+        }
+      ],
+      "rateDetails": {
+        "offers": [
+          {
+            "ratePlanCode": "IVANI",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "CSTG",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "4198"
+                      }
+                    ],
+                    "average": "4198",
+                    "checkin": "4198"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "INCLUDED",
+                  "totalRate": {
+                    "amountBeforeTax": "4198",
+                    "baseAmount": "4198",
+                    "amountAfterTax": "4198",
+                    "feeTaxTotal": "0",
+                    "average": {
+                      "baseAmount": "4198",
+                      "amountAfterTax": "4198"
+                    },
+                    "checkin": {
+                      "baseAmount": "4198"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "0",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "0",
+                            "feeTaxDefIds": [
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "4198",
+                    "baseAmount": "4198",
+                    "amountAfterTax": "4198",
+                    "feeTaxTotal": "0",
+                    "average": {
+                      "baseAmount": "4198",
+                      "amountAfterTax": "4198"
+                    },
+                    "checkin": {
+                      "baseAmount": "4198"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "0",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "0",
+                            "feeTaxDefIds": [
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "4198",
+                        "baseAmount": "4198",
+                        "amountAfterTax": "4198",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "0",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "0",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "0",
+                                "feeTaxDefIds": [
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n Points + Cash bookings are charged immediately in USD, and cancellations are refunded in points only.",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "4198",
+              "baseAmount": "4198",
+              "amountAfterTax": "4198",
+              "feeTaxTotal": "0",
+              "average": {
+                "baseAmount": "4198",
+                "amountAfterTax": "4198"
+              },
+              "checkin": {
+                "baseAmount": "4198"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "0",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "0",
+                      "feeTaxDefIds": [
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "4198",
+              "baseAmount": "4198",
+              "amountAfterTax": "4198",
+              "feeTaxTotal": "0",
+              "average": {
+                "baseAmount": "4198",
+                "amountAfterTax": "4198"
+              },
+              "checkin": {
+                "baseAmount": "4198"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "0",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "0",
+                      "feeTaxDefIds": [
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": false,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "rewardNights": {
+              "pointsOnly": {
+                "totalPoints": 95000,
+                "averageDailyPoints": 95000,
+                "originalAverageDailyPoints": 95000,
+                "originalTotalPoints": 95000,
+                "daily": [
+                  {
+                    "stayDate": "2027-03-10",
+                    "points": 95000,
+                    "originalPoints": 95000
+                  }
+                ]
+              },
+              "pointsCash": {
+                "options": [
+                  {
+                    "totalPoints": 85000,
+                    "totalCash": 79,
+                    "currency": "USD",
+                    "depositId": "PCVR10",
+                    "averageDailyPoints": 85000,
+                    "averageDailyCash": 79,
+                    "originalAverageDailyCash": 79,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 85000
+                      }
+                    ],
+                    "originalTotalCash": 79,
+                    "originalTotalPoints": 85000,
+                    "originalAverageDailyPoints": 85000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 10000,
+                    "consent": "I authorize a total fee in the amount of USD $79.00 to be charged to my specified payment method for the immediate purchase of 10,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 75000,
+                    "totalCash": 149,
+                    "currency": "USD",
+                    "depositId": "PCVR20",
+                    "averageDailyPoints": 75000,
+                    "averageDailyCash": 149,
+                    "originalAverageDailyCash": 149,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 75000
+                      }
+                    ],
+                    "originalTotalCash": 149,
+                    "originalTotalPoints": 75000,
+                    "originalAverageDailyPoints": 75000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 20000,
+                    "consent": "I authorize a total fee in the amount of USD $149.00 to be charged to my specified payment method for the immediate purchase of 20,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 55000,
+                    "totalCash": 289,
+                    "currency": "USD",
+                    "depositId": "PCVR40",
+                    "averageDailyPoints": 55000,
+                    "averageDailyCash": 289,
+                    "originalAverageDailyCash": 289,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 55000
+                      }
+                    ],
+                    "originalTotalCash": 289,
+                    "originalTotalPoints": 55000,
+                    "originalAverageDailyPoints": 55000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 40000,
+                    "consent": "I authorize a total fee in the amount of USD $289.00 to be charged to my specified payment method for the immediate purchase of 40,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 35000,
+                    "totalCash": 399,
+                    "currency": "USD",
+                    "depositId": "PCVR60",
+                    "averageDailyPoints": 35000,
+                    "averageDailyCash": 399,
+                    "originalAverageDailyCash": 399,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 35000
+                      }
+                    ],
+                    "originalTotalCash": 399,
+                    "originalTotalPoints": 35000,
+                    "originalAverageDailyPoints": 35000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 60000,
+                    "consent": "I authorize a total fee in the amount of USD $399.00 to be charged to my specified payment method for the immediate purchase of 60,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 15000,
+                    "totalCash": 499,
+                    "currency": "USD",
+                    "depositId": "PCVR80",
+                    "averageDailyPoints": 15000,
+                    "averageDailyCash": 499,
+                    "originalAverageDailyCash": 499,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 15000
+                      }
+                    ],
+                    "originalTotalCash": 499,
+                    "originalTotalPoints": 15000,
+                    "originalAverageDailyPoints": 15000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 80000,
+                    "consent": "I authorize a total fee in the amount of USD $499.00 to be charged to my specified payment method for the immediate purchase of 80,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  }
+                ],
+                "nonRefundable": "This point purchase fee is non-refundable, even if the reservation is cancelled. In the event of reservation cancellation, you will keep all points associated with the transaction."
+              }
+            }
+          },
+          {
+            "ratePlanCode": "IVANI",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "KAEN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 7,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "30798"
+                      }
+                    ],
+                    "average": "30798",
+                    "checkin": "30798"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "INCLUDED",
+                  "totalRate": {
+                    "amountBeforeTax": "30798",
+                    "baseAmount": "30798",
+                    "amountAfterTax": "30998",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "30798",
+                      "amountAfterTax": "30998",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "30798",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "30798",
+                    "baseAmount": "30798",
+                    "amountAfterTax": "30998",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "30798",
+                      "amountAfterTax": "30998",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "30798",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "30798",
+                        "baseAmount": "30798",
+                        "amountAfterTax": "30998",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n Points + Cash bookings are charged immediately in USD, and cancellations are refunded in points only.",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "30798",
+              "baseAmount": "30798",
+              "amountAfterTax": "30998",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "30798",
+                "amountAfterTax": "30998",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "30798",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "30798",
+              "baseAmount": "30798",
+              "amountAfterTax": "30998",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "30798",
+                "amountAfterTax": "30998",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "30798",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": false,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "rewardNights": {
+              "pointsOnly": {
+                "totalPoints": 160000,
+                "averageDailyPoints": 160000,
+                "originalAverageDailyPoints": 160000,
+                "originalTotalPoints": 160000,
+                "daily": [
+                  {
+                    "stayDate": "2027-03-10",
+                    "points": 160000,
+                    "originalPoints": 160000
+                  }
+                ]
+              },
+              "pointsCash": {
+                "options": [
+                  {
+                    "totalPoints": 150000,
+                    "totalCash": 79,
+                    "currency": "USD",
+                    "depositId": "PCVR10",
+                    "averageDailyPoints": 150000,
+                    "averageDailyCash": 79,
+                    "originalAverageDailyCash": 79,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 150000
+                      }
+                    ],
+                    "originalTotalCash": 79,
+                    "originalTotalPoints": 150000,
+                    "originalAverageDailyPoints": 150000,
+                    "totalPointsRedeemed": 160000,
+                    "totalPointsPurchased": 10000,
+                    "consent": "I authorize a total fee in the amount of USD $79.00 to be charged to my specified payment method for the immediate purchase of 10,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 140000,
+                    "totalCash": 149,
+                    "currency": "USD",
+                    "depositId": "PCVR20",
+                    "averageDailyPoints": 140000,
+                    "averageDailyCash": 149,
+                    "originalAverageDailyCash": 149,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 140000
+                      }
+                    ],
+                    "originalTotalCash": 149,
+                    "originalTotalPoints": 140000,
+                    "originalAverageDailyPoints": 140000,
+                    "totalPointsRedeemed": 160000,
+                    "totalPointsPurchased": 20000,
+                    "consent": "I authorize a total fee in the amount of USD $149.00 to be charged to my specified payment method for the immediate purchase of 20,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 120000,
+                    "totalCash": 289,
+                    "currency": "USD",
+                    "depositId": "PCVR40",
+                    "averageDailyPoints": 120000,
+                    "averageDailyCash": 289,
+                    "originalAverageDailyCash": 289,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 120000
+                      }
+                    ],
+                    "originalTotalCash": 289,
+                    "originalTotalPoints": 120000,
+                    "originalAverageDailyPoints": 120000,
+                    "totalPointsRedeemed": 160000,
+                    "totalPointsPurchased": 40000,
+                    "consent": "I authorize a total fee in the amount of USD $289.00 to be charged to my specified payment method for the immediate purchase of 40,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 100000,
+                    "totalCash": 419,
+                    "currency": "USD",
+                    "depositId": "PCVR60",
+                    "averageDailyPoints": 100000,
+                    "averageDailyCash": 419,
+                    "originalAverageDailyCash": 419,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 100000
+                      }
+                    ],
+                    "originalTotalCash": 419,
+                    "originalTotalPoints": 100000,
+                    "originalAverageDailyPoints": 100000,
+                    "totalPointsRedeemed": 160000,
+                    "totalPointsPurchased": 60000,
+                    "consent": "I authorize a total fee in the amount of USD $419.00 to be charged to my specified payment method for the immediate purchase of 60,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 80000,
+                    "totalCash": 519,
+                    "currency": "USD",
+                    "depositId": "PCVR80",
+                    "averageDailyPoints": 80000,
+                    "averageDailyCash": 519,
+                    "originalAverageDailyCash": 519,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 80000
+                      }
+                    ],
+                    "originalTotalCash": 519,
+                    "originalTotalPoints": 80000,
+                    "originalAverageDailyPoints": 80000,
+                    "totalPointsRedeemed": 160000,
+                    "totalPointsPurchased": 80000,
+                    "consent": "I authorize a total fee in the amount of USD $519.00 to be charged to my specified payment method for the immediate purchase of 80,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 60000,
+                    "totalCash": 599,
+                    "currency": "USD",
+                    "depositId": "PCVR100",
+                    "averageDailyPoints": 60000,
+                    "averageDailyCash": 599,
+                    "originalAverageDailyCash": 599,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 60000
+                      }
+                    ],
+                    "originalTotalCash": 599,
+                    "originalTotalPoints": 60000,
+                    "originalAverageDailyPoints": 60000,
+                    "totalPointsRedeemed": 160000,
+                    "totalPointsPurchased": 100000,
+                    "consent": "I authorize a total fee in the amount of USD $599.00 to be charged to my specified payment method for the immediate purchase of 100,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  }
+                ],
+                "nonRefundable": "This point purchase fee is non-refundable, even if the reservation is cancelled. In the event of reservation cancellation, you will keep all points associated with the transaction."
+              }
+            }
+          },
+          {
+            "ratePlanCode": "IVANI",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "TAVN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "4198"
+                      }
+                    ],
+                    "average": "4198",
+                    "checkin": "4198"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "INCLUDED",
+                  "totalRate": {
+                    "amountBeforeTax": "4198",
+                    "baseAmount": "4198",
+                    "amountAfterTax": "4198",
+                    "feeTaxTotal": "0",
+                    "average": {
+                      "baseAmount": "4198",
+                      "amountAfterTax": "4198"
+                    },
+                    "checkin": {
+                      "baseAmount": "4198"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "0",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "0",
+                            "feeTaxDefIds": [
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "4198",
+                    "baseAmount": "4198",
+                    "amountAfterTax": "4198",
+                    "feeTaxTotal": "0",
+                    "average": {
+                      "baseAmount": "4198",
+                      "amountAfterTax": "4198"
+                    },
+                    "checkin": {
+                      "baseAmount": "4198"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "0",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "0",
+                            "feeTaxDefIds": [
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "4198",
+                        "baseAmount": "4198",
+                        "amountAfterTax": "4198",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "0",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "0",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "0",
+                                "feeTaxDefIds": [
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n Points + Cash bookings are charged immediately in USD, and cancellations are refunded in points only.",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "4198",
+              "baseAmount": "4198",
+              "amountAfterTax": "4198",
+              "feeTaxTotal": "0",
+              "average": {
+                "baseAmount": "4198",
+                "amountAfterTax": "4198"
+              },
+              "checkin": {
+                "baseAmount": "4198"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "0",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "0",
+                      "feeTaxDefIds": [
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "4198",
+              "baseAmount": "4198",
+              "amountAfterTax": "4198",
+              "feeTaxTotal": "0",
+              "average": {
+                "baseAmount": "4198",
+                "amountAfterTax": "4198"
+              },
+              "checkin": {
+                "baseAmount": "4198"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "0",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "0",
+                      "feeTaxDefIds": [
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": false,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "rewardNights": {
+              "pointsOnly": {
+                "totalPoints": 95000,
+                "averageDailyPoints": 95000,
+                "originalAverageDailyPoints": 95000,
+                "originalTotalPoints": 95000,
+                "daily": [
+                  {
+                    "stayDate": "2027-03-10",
+                    "points": 95000,
+                    "originalPoints": 95000
+                  }
+                ]
+              },
+              "pointsCash": {
+                "options": [
+                  {
+                    "totalPoints": 85000,
+                    "totalCash": 79,
+                    "currency": "USD",
+                    "depositId": "PCVR10",
+                    "averageDailyPoints": 85000,
+                    "averageDailyCash": 79,
+                    "originalAverageDailyCash": 79,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 85000
+                      }
+                    ],
+                    "originalTotalCash": 79,
+                    "originalTotalPoints": 85000,
+                    "originalAverageDailyPoints": 85000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 10000,
+                    "consent": "I authorize a total fee in the amount of USD $79.00 to be charged to my specified payment method for the immediate purchase of 10,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 75000,
+                    "totalCash": 149,
+                    "currency": "USD",
+                    "depositId": "PCVR20",
+                    "averageDailyPoints": 75000,
+                    "averageDailyCash": 149,
+                    "originalAverageDailyCash": 149,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 75000
+                      }
+                    ],
+                    "originalTotalCash": 149,
+                    "originalTotalPoints": 75000,
+                    "originalAverageDailyPoints": 75000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 20000,
+                    "consent": "I authorize a total fee in the amount of USD $149.00 to be charged to my specified payment method for the immediate purchase of 20,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 55000,
+                    "totalCash": 289,
+                    "currency": "USD",
+                    "depositId": "PCVR40",
+                    "averageDailyPoints": 55000,
+                    "averageDailyCash": 289,
+                    "originalAverageDailyCash": 289,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 55000
+                      }
+                    ],
+                    "originalTotalCash": 289,
+                    "originalTotalPoints": 55000,
+                    "originalAverageDailyPoints": 55000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 40000,
+                    "consent": "I authorize a total fee in the amount of USD $289.00 to be charged to my specified payment method for the immediate purchase of 40,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 35000,
+                    "totalCash": 399,
+                    "currency": "USD",
+                    "depositId": "PCVR60",
+                    "averageDailyPoints": 35000,
+                    "averageDailyCash": 399,
+                    "originalAverageDailyCash": 399,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 35000
+                      }
+                    ],
+                    "originalTotalCash": 399,
+                    "originalTotalPoints": 35000,
+                    "originalAverageDailyPoints": 35000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 60000,
+                    "consent": "I authorize a total fee in the amount of USD $399.00 to be charged to my specified payment method for the immediate purchase of 60,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 15000,
+                    "totalCash": 499,
+                    "currency": "USD",
+                    "depositId": "PCVR80",
+                    "averageDailyPoints": 15000,
+                    "averageDailyCash": 499,
+                    "originalAverageDailyCash": 499,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 15000
+                      }
+                    ],
+                    "originalTotalCash": 499,
+                    "originalTotalPoints": 15000,
+                    "originalAverageDailyPoints": 15000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 80000,
+                    "consent": "I authorize a total fee in the amount of USD $499.00 to be charged to my specified payment method for the immediate purchase of 80,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  },
+                  {
+                    "totalPoints": 5000,
+                    "totalCash": 539,
+                    "currency": "USD",
+                    "depositId": "PCVR90",
+                    "averageDailyPoints": 5000,
+                    "averageDailyCash": 539,
+                    "originalAverageDailyCash": 539,
+                    "daily": [
+                      {
+                        "stayDate": "2027-03-10",
+                        "points": 5000
+                      }
+                    ],
+                    "originalTotalCash": 539,
+                    "originalTotalPoints": 5000,
+                    "originalAverageDailyPoints": 5000,
+                    "totalPointsRedeemed": 95000,
+                    "totalPointsPurchased": 90000,
+                    "consent": "I authorize a total fee in the amount of USD $539.00 to be charged to my specified payment method for the immediate purchase of 90,000 total IHG® One Rewards points to be applied toward this Reward Night booking."
+                  }
+                ],
+                "nonRefundable": "This point purchase fee is non-refundable, even if the reservation is cancelled. In the event of reservation cancellation, you will keep all points associated with the transaction."
+              }
+            }
+          },
+          {
+            "ratePlanCode": "IGCOR",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "CSTG",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "90000"
+                      }
+                    ],
+                    "average": "90000",
+                    "checkin": "90000"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "90000",
+                    "baseAmount": "90000",
+                    "amountAfterTax": "90200",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "90000",
+                      "amountAfterTax": "90200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "90000",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "90000",
+                    "baseAmount": "90000",
+                    "amountAfterTax": "90200",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "90000",
+                      "amountAfterTax": "90200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "90000",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "90000",
+                        "baseAmount": "90000",
+                        "amountAfterTax": "90200",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "90200",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "90000",
+              "baseAmount": "90000",
+              "amountAfterTax": "90200",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "90000",
+                "amountAfterTax": "90200",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "90000",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "90000",
+              "baseAmount": "90000",
+              "amountAfterTax": "90200",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "90000",
+                "amountAfterTax": "90200",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "90000",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IGBBB",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "STANDARD",
+                "priority": 1,
+                "priceDifference": 8000,
+                "priceDifferenceAfterFeeTax": 8000
+              },
+              {
+                "ratePlanCode": "IKPCM",
+                "header": "1,000 Points",
+                "description": "Per night",
+                "category": "STANDARD",
+                "priority": 2,
+                "priceDifference": 500,
+                "priceDifferenceAfterFeeTax": 500
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IGCOR",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "KAEN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 7,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "125000"
+                      }
+                    ],
+                    "average": "125000",
+                    "checkin": "125000"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "125000",
+                    "baseAmount": "125000",
+                    "amountAfterTax": "125200",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "125000",
+                      "amountAfterTax": "125200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "125000",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "125000",
+                    "baseAmount": "125000",
+                    "amountAfterTax": "125200",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "125000",
+                      "amountAfterTax": "125200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "125000",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "125000",
+                        "baseAmount": "125000",
+                        "amountAfterTax": "125200",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "125200",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "125000",
+              "baseAmount": "125000",
+              "amountAfterTax": "125200",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "125000",
+                "amountAfterTax": "125200",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "125000",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "125000",
+              "baseAmount": "125000",
+              "amountAfterTax": "125200",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "125000",
+                "amountAfterTax": "125200",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "125000",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IGBBB",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "STANDARD",
+                "priority": 1,
+                "priceDifference": 8000,
+                "priceDifferenceAfterFeeTax": 8000
+              },
+              {
+                "ratePlanCode": "IKPCM",
+                "header": "1,000 Points",
+                "description": "Per night",
+                "category": "STANDARD",
+                "priority": 2,
+                "priceDifference": 500,
+                "priceDifferenceAfterFeeTax": 500
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IGCOR",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "TAVN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "96000"
+                      }
+                    ],
+                    "average": "96000",
+                    "checkin": "96000"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "96000",
+                    "baseAmount": "96000",
+                    "amountAfterTax": "96200",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "96000",
+                      "amountAfterTax": "96200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "96000",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "96000",
+                    "baseAmount": "96000",
+                    "amountAfterTax": "96200",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "96000",
+                      "amountAfterTax": "96200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "96000",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "96000",
+                        "baseAmount": "96000",
+                        "amountAfterTax": "96200",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "96200",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "96000",
+              "baseAmount": "96000",
+              "amountAfterTax": "96200",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "96000",
+                "amountAfterTax": "96200",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "96000",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "96000",
+              "baseAmount": "96000",
+              "amountAfterTax": "96200",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "96000",
+                "amountAfterTax": "96200",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "96000",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IGBBB",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "STANDARD",
+                "priority": 1,
+                "priceDifference": 8000,
+                "priceDifferenceAfterFeeTax": 8000
+              },
+              {
+                "ratePlanCode": "IKPCM",
+                "header": "1,000 Points",
+                "description": "Per night",
+                "category": "STANDARD",
+                "priority": 2,
+                "priceDifference": 500,
+                "priceDifferenceAfterFeeTax": 500
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IDAS1",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "CSTG",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "85500"
+                      }
+                    ],
+                    "average": "85500",
+                    "checkin": "85500"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "85500",
+                    "baseAmount": "85500",
+                    "amountAfterTax": "85700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "85500",
+                      "amountAfterTax": "85700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "85500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "85500",
+                    "baseAmount": "85500",
+                    "amountAfterTax": "85700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "85500",
+                      "amountAfterTax": "85700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "85500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "85500",
+                        "baseAmount": "85500",
+                        "amountAfterTax": "85700",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "85700",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Monday, 8 February, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 8 February, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 30,
+                  "dateTime": "2027-02-08T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": false
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "85500",
+              "baseAmount": "85500",
+              "amountAfterTax": "85700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "85500",
+                "amountAfterTax": "85700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "85500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "85500",
+              "baseAmount": "85500",
+              "amountAfterTax": "85700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "85500",
+                "amountAfterTax": "85700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "85500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            }
+          },
+          {
+            "ratePlanCode": "IDAS1",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "KAEN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 7,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "120500"
+                      }
+                    ],
+                    "average": "120500",
+                    "checkin": "120500"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "120500",
+                    "baseAmount": "120500",
+                    "amountAfterTax": "120700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "120500",
+                      "amountAfterTax": "120700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "120500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "120500",
+                    "baseAmount": "120500",
+                    "amountAfterTax": "120700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "120500",
+                      "amountAfterTax": "120700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "120500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "120500",
+                        "baseAmount": "120500",
+                        "amountAfterTax": "120700",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "120700",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Monday, 8 February, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 8 February, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 30,
+                  "dateTime": "2027-02-08T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": false
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "120500",
+              "baseAmount": "120500",
+              "amountAfterTax": "120700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "120500",
+                "amountAfterTax": "120700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "120500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "120500",
+              "baseAmount": "120500",
+              "amountAfterTax": "120700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "120500",
+                "amountAfterTax": "120700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "120500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            }
+          },
+          {
+            "ratePlanCode": "IDAS1",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "TAVN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "91500"
+                      }
+                    ],
+                    "average": "91500",
+                    "checkin": "91500"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "91500",
+                    "baseAmount": "91500",
+                    "amountAfterTax": "91700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "91500",
+                      "amountAfterTax": "91700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "91500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "91500",
+                    "baseAmount": "91500",
+                    "amountAfterTax": "91700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "91500",
+                      "amountAfterTax": "91700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "91500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "91500",
+                        "baseAmount": "91500",
+                        "amountAfterTax": "91700",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "91700",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Monday, 8 February, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 8 February, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 30,
+                  "dateTime": "2027-02-08T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": false
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "91500",
+              "baseAmount": "91500",
+              "amountAfterTax": "91700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "91500",
+                "amountAfterTax": "91700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "91500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "91500",
+              "baseAmount": "91500",
+              "amountAfterTax": "91700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "91500",
+                "amountAfterTax": "91700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "91500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            }
+          },
+          {
+            "ratePlanCode": "IDME0",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "CSTG",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "85500"
+                      }
+                    ],
+                    "average": "85500",
+                    "checkin": "85500"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "85500",
+                    "baseAmount": "85500",
+                    "amountAfterTax": "85700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "85500",
+                      "amountAfterTax": "85700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "85500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "85500",
+                    "baseAmount": "85500",
+                    "amountAfterTax": "85700",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "85500",
+                      "amountAfterTax": "85700",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "85500",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "85500",
+                        "baseAmount": "85500",
+                        "amountAfterTax": "85700",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "85700",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "85500",
+              "baseAmount": "85500",
+              "amountAfterTax": "85700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "85500",
+                "amountAfterTax": "85700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "85500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "85500",
+              "baseAmount": "85500",
+              "amountAfterTax": "85700",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "85500",
+                "amountAfterTax": "85700",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "85500",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IKME0",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "YOUR_RATE",
+                "priority": 1,
+                "priceDifference": 7600,
+                "priceDifferenceAfterFeeTax": 7600
+              },
+              {
+                "ratePlanCode": "IKME6",
+                "header": "2,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 950,
+                "priceDifferenceAfterFeeTax": 950
+              },
+              {
+                "ratePlanCode": "IKME8",
+                "header": "3,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 1425,
+                "priceDifferenceAfterFeeTax": 1425
+              },
+              {
+                "ratePlanCode": "IKM5K",
+                "header": "5,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 2375,
+                "priceDifferenceAfterFeeTax": 2375
+              },
+              {
+                "ratePlanCode": "IKME3",
+                "header": "1,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 475,
+                "priceDifferenceAfterFeeTax": 475
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IDME0",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "KAEN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 7,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "118750"
+                      }
+                    ],
+                    "average": "118750",
+                    "checkin": "118750"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "118750",
+                    "baseAmount": "118750",
+                    "amountAfterTax": "118950",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "118750",
+                      "amountAfterTax": "118950",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "118750",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "118750",
+                    "baseAmount": "118750",
+                    "amountAfterTax": "118950",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "118750",
+                      "amountAfterTax": "118950",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "118750",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "118750",
+                        "baseAmount": "118750",
+                        "amountAfterTax": "118950",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "118950",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "118750",
+              "baseAmount": "118750",
+              "amountAfterTax": "118950",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "118750",
+                "amountAfterTax": "118950",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "118750",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "118750",
+              "baseAmount": "118750",
+              "amountAfterTax": "118950",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "118750",
+                "amountAfterTax": "118950",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "118750",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IKME0",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "YOUR_RATE",
+                "priority": 1,
+                "priceDifference": 7600,
+                "priceDifferenceAfterFeeTax": 7600
+              },
+              {
+                "ratePlanCode": "IKME6",
+                "header": "2,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 950,
+                "priceDifferenceAfterFeeTax": 950
+              },
+              {
+                "ratePlanCode": "IKM5K",
+                "header": "5,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 2375,
+                "priceDifferenceAfterFeeTax": 2375
+              },
+              {
+                "ratePlanCode": "IKME3",
+                "header": "1,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 475,
+                "priceDifferenceAfterFeeTax": 475
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IDME0",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "TAVN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "91200"
+                      }
+                    ],
+                    "average": "91200",
+                    "checkin": "91200"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "91200",
+                    "baseAmount": "91200",
+                    "amountAfterTax": "91400",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "91200",
+                      "amountAfterTax": "91400",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "91200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "91200",
+                    "baseAmount": "91200",
+                    "amountAfterTax": "91400",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "91200",
+                      "amountAfterTax": "91400",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "91200",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "91200",
+                        "baseAmount": "91200",
+                        "amountAfterTax": "91400",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "91400",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Tuesday, 9 March, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 9 March, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 1,
+                  "dateTime": "2027-03-09T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": true
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "91200",
+              "baseAmount": "91200",
+              "amountAfterTax": "91400",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "91200",
+                "amountAfterTax": "91400",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "91200",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "91200",
+              "baseAmount": "91200",
+              "amountAfterTax": "91400",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "91200",
+                "amountAfterTax": "91400",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "91200",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IKME0",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "YOUR_RATE",
+                "priority": 1,
+                "priceDifference": 7600,
+                "priceDifferenceAfterFeeTax": 7600
+              },
+              {
+                "ratePlanCode": "IKME3",
+                "header": "1,000 Points",
+                "description": "Per night",
+                "category": "YOUR_RATE",
+                "priority": 2,
+                "priceDifference": 475,
+                "priceDifferenceAfterFeeTax": 475
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IDME2",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "CSTG",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "81225"
+                      }
+                    ],
+                    "average": "81225",
+                    "checkin": "81225"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "81225",
+                    "baseAmount": "81225",
+                    "amountAfterTax": "81425",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "81225",
+                      "amountAfterTax": "81425",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "81225",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "81225",
+                    "baseAmount": "81225",
+                    "amountAfterTax": "81425",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "81225",
+                      "amountAfterTax": "81425",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "81225",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "81225",
+                        "baseAmount": "81225",
+                        "amountAfterTax": "81425",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "81425",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Monday, 8 February, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 8 February, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 30,
+                  "dateTime": "2027-02-08T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": false
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "81225",
+              "baseAmount": "81225",
+              "amountAfterTax": "81425",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "81225",
+                "amountAfterTax": "81425",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "81225",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "81225",
+              "baseAmount": "81225",
+              "amountAfterTax": "81425",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "81225",
+                "amountAfterTax": "81425",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "81225",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IKME2",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "YOUR_RATE",
+                "priority": 1,
+                "priceDifference": 7600,
+                "priceDifferenceAfterFeeTax": 7600
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IDME2",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "KAEN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 7,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "114475"
+                      }
+                    ],
+                    "average": "114475",
+                    "checkin": "114475"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "114475",
+                    "baseAmount": "114475",
+                    "amountAfterTax": "114675",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "114475",
+                      "amountAfterTax": "114675",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "114475",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "114475",
+                    "baseAmount": "114475",
+                    "amountAfterTax": "114675",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "114475",
+                      "amountAfterTax": "114675",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "114475",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "114475",
+                        "baseAmount": "114475",
+                        "amountAfterTax": "114675",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "114675",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Monday, 8 February, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 8 February, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 30,
+                  "dateTime": "2027-02-08T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": false
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "114475",
+              "baseAmount": "114475",
+              "amountAfterTax": "114675",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "114475",
+                "amountAfterTax": "114675",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "114475",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "114475",
+              "baseAmount": "114475",
+              "amountAfterTax": "114675",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "114475",
+                "amountAfterTax": "114675",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "114475",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IKME2",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "YOUR_RATE",
+                "priority": 1,
+                "priceDifference": 7600,
+                "priceDifferenceAfterFeeTax": 7600
+              }
+            ]
+          },
+          {
+            "ratePlanCode": "IDME2",
+            "productUses": [
+              {
+                "period": {
+                  "start": "2027-03-10",
+                  "end": "2027-03-11"
+                },
+                "inventoryTypeCode": "TAVN",
+                "quantity": 1,
+                "guestCounts": [
+                  {
+                    "guestType": "ADULT",
+                    "otaCode": "AQC10",
+                    "count": 1
+                  }
+                ],
+                "numberOfAvailableProducts": 9,
+                "isMainProduct": true,
+                "rates": {
+                  "defaultPricingBased": true,
+                  "ratesDefinition": {
+                    "rateChanges": [
+                      {
+                        "id": 0,
+                        "start": "2027-03-10",
+                        "end": "2027-03-11",
+                        "amount": "86925"
+                      }
+                    ],
+                    "average": "86925",
+                    "checkin": "86925"
+                  },
+                  "isDefaultPricingBased": true,
+                  "pricingFrequency": "PER_NIGHT",
+                  "pricingMethod": "PER_PRODUCT",
+                  "hasRateChange": false,
+                  "taxInclusionMode": "FOLLOW_HOUSE",
+                  "totalRate": {
+                    "amountBeforeTax": "86925",
+                    "baseAmount": "86925",
+                    "amountAfterTax": "87125",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "86925",
+                      "amountAfterTax": "87125",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "86925",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "totalBaseOccRate": {
+                    "amountBeforeTax": "86925",
+                    "baseAmount": "86925",
+                    "amountAfterTax": "87125",
+                    "feeTaxTotal": "200",
+                    "average": {
+                      "baseAmount": "86925",
+                      "amountAfterTax": "87125",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "checkin": {
+                      "baseAmount": "86925",
+                      "excludedTaxSubTotal": "200"
+                    },
+                    "feeTaxSubTotals": [
+                      {
+                        "amount": "200",
+                        "otaCodeType": "TAX",
+                        "isIncludedInRate": false,
+                        "feeTaxGroups": [
+                          {
+                            "amount": "200",
+                            "feeTaxDefIds": [
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "dailyRates": [
+                    {
+                      "start": "2027-03-10",
+                      "end": "2027-03-11",
+                      "dailyTotalRate": {
+                        "amountBeforeTax": "86925",
+                        "baseAmount": "86925",
+                        "amountAfterTax": "87125",
+                        "rateDefId": 0,
+                        "feeTaxTotal": "200",
+                        "feeTaxSubTotals": [
+                          {
+                            "amount": "200",
+                            "otaCodeType": "TAX",
+                            "isIncludedInRate": false,
+                            "feeTaxGroups": [
+                              {
+                                "amount": "200",
+                                "feeTaxDefIds": [
+                                  1
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "policies": {
+              "guarantee": {
+                "isRequired": true,
+                "time": "18:00:00",
+                "type": "STANDARD_GUARANTEE",
+                "acceptedGuarantees": {
+                  "creditCards": [
+                    "AX",
+                    "CB",
+                    "CU",
+                    "DC",
+                    "DS",
+                    "JC",
+                    "MC",
+                    "VI"
+                  ]
+                }
+              },
+              "cancellationNoShow": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "NIGHTS",
+                "feeValue": "1",
+                "amount": "87125",
+                "description": "Canceling your reservation before 6:00 PM (local hotel time) on Monday, 8 February, 2027 will result in no charge. Canceling your reservation after 6:00 PM (local hotel time) on 8 February, 2027, or failing to show, will result in a charge of 1 night per room to your credit card or other guaranteed payment method. Taxes may apply. Failing to call or show before check-out time after the first night of a reservation will result in cancellation of the remainder of your reservation.\r\n",
+                "deadline": {
+                  "deadlineValue": 30,
+                  "dateTime": "2027-02-08T18:00:00",
+                  "deadlineType": "NUMBER_OF_DAYS_BEFORE_CHECKIN"
+                },
+                "isGracePeriod": true
+              },
+              "earlyDeparture": {
+                "amountCurrency": "JPY",
+                "feeCurrency": "JPY",
+                "feeType": "FLAT",
+                "feeValue": "20000",
+                "amount": "20000"
+              },
+              "hold": {
+                "is24HourHold": false
+              },
+              "isRefundable": true,
+              "checkinTime": "15:00:00",
+              "checkoutTime": "11:00:00"
+            },
+            "totalRate": {
+              "amountBeforeTax": "86925",
+              "baseAmount": "86925",
+              "amountAfterTax": "87125",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "86925",
+                "amountAfterTax": "87125",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "86925",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "totalBaseOccRate": {
+              "amountBeforeTax": "86925",
+              "baseAmount": "86925",
+              "amountAfterTax": "87125",
+              "feeTaxTotal": "200",
+              "average": {
+                "baseAmount": "86925",
+                "amountAfterTax": "87125",
+                "excludedTaxSubTotal": "200"
+              },
+              "checkin": {
+                "baseAmount": "86925",
+                "excludedTaxSubTotal": "200"
+              },
+              "feeTaxSubTotals": [
+                {
+                  "amount": "200",
+                  "otaCodeType": "TAX",
+                  "isIncludedInRate": false,
+                  "feeTaxGroups": [
+                    {
+                      "amount": "200",
+                      "feeTaxDefIds": [
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "availableStatus": "AVAILABLE",
+            "alternatePayments": {
+              "isAlipayAvailable": false,
+              "isAlipayPostPostAvailable": false,
+              "isPaypalAvailable": false,
+              "isSofortAvailable": false,
+              "isWechatAvailable": false,
+              "isMainlandChinaUnionPayAvailable": false,
+              "isGlobalChinaUnionPayAvailable": true,
+              "isPaypalDirectAvailable": false,
+              "isApplePayAvailable": false,
+              "isUpliftAvailable": false
+            },
+            "upsells": [
+              {
+                "ratePlanCode": "IKME2",
+                "header": "Add Breakfast",
+                "description": "Per Day (Up to 2 adults sharing a room)",
+                "category": "YOUR_RATE",
+                "priority": 1,
+                "priceDifference": 7600,
+                "priceDifferenceAfterFeeTax": 7600
+              }
+            ]
+          }
+        ]
+      },
+      "propertyCurrency": "JPY",
+      "ratePlanDefinitions": [
+        {
+          "code": "IVANI",
+          "name": "REWARD NIGHTS",
+          "additionalDescriptions": {
+            "longRateName": "Reward Nights",
+            "longRateDesc": "Reward Nights are booked using IHG® One Rewards Points, including reservations made through Points + Cash where the cash portion is used to purchase additional points in a separate final-sale transaction. Those points are immediately credited to your account and redeemed, together with existing points, to book the Reward Night. Any eligible Reward Night cancellation will be refunded in points only and not to a credit card.",
+            "shortRateName": "Reward Nights",
+            "policyRateDesc": "Restrictions may apply.",
+            "bookingMessage": "Thank you for making your reservation on our web site."
+          },
+          "isRewardNight": true,
+          "advanceBooking": {
+            "isAdvancePurchase": false
+          },
+          "isGroupRatePlan": false,
+          "isTentative": true,
+          "isLoyaltyIdRequired": true,
+          "isVoucherRequired": false,
+          "isRewardEarned": false,
+          "isIdRequired": false,
+          "isCommissionable": false,
+          "areAmountsConfidential": true,
+          "isPreferred": true
+        },
+        {
+          "code": "IGCOR",
+          "name": "BEST FLEXIBLE RATE",
+          "additionalDescriptions": {
+            "longRateName": "Best Flexible Rate",
+            "policyRateDesc": "Best and least restrictive public rate. Changes usually acceptable, but check hotel cancellation policy before booking.",
+            "bookingMessage": "Thank you for making your reservation on our web site.",
+            "shortRateDesc": "Best and least restrictive public rate. Changes usually acceptable, but check hotel cancellation policy before booking.",
+            "longRateDesc": "Take advantage of our best and most flexible available rate. Changes to your reservation are usually acceptable, but always check the hotel's cancellation policy before booking for cancellation fees that may apply depending upon arrival date and hotel selected.",
+            "shortRateName": "Best Flexible"
+          },
+          "advanceBooking": {
+            "isAdvancePurchase": false
+          },
+          "isGroupRatePlan": false,
+          "isTentative": true,
+          "isLoyaltyIdRequired": false,
+          "isVoucherRequired": false,
+          "isRewardEarned": true,
+          "isIdRequired": false,
+          "isCommissionable": true,
+          "areAmountsConfidential": false,
+          "types": [
+            "4",
+            "12"
+          ],
+          "isPreferred": false,
+          "childrenRatePlans": [
+            "IDME0"
+          ]
+        },
+        {
+          "code": "IDAS1",
+          "name": "IHG ADVANCE SAVER",
+          "providerDescription": "Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "additionalDescriptions": {
+            "longRateName": "Advance Saver",
+            "longRateDesc": "Book in advance and save. Cancellation fees may apply based on your arrival date and the hotel's policy. See details at booking.",
+            "shortRateName": "Advance Saver",
+            "policyRateDesc": "Cancellation penalties may apply. Check hotel cancellation policy before booking.",
+            "bookingMessage": "Thank you for making your reservation on our web site."
+          },
+          "advanceBooking": {
+            "isAdvancePurchase": false,
+            "minDays": 30
+          },
+          "isGroupRatePlan": false,
+          "isTentative": false,
+          "isLoyaltyIdRequired": false,
+          "isVoucherRequired": false,
+          "isRewardEarned": true,
+          "isIdRequired": false,
+          "isCommissionable": true,
+          "areAmountsConfidential": false,
+          "isPreferred": false,
+          "childrenRatePlans": [
+            "IDME2"
+          ]
+        },
+        {
+          "code": "IDME0",
+          "name": "IHG1R BEST FLEXIBLE",
+          "providerDescription": "Exclusive savings for our IHG One Rewards Members. Must be an IHG One Rewards Member to book. ",
+          "additionalDescriptions": {
+            "longRateName": "Best Flexible Member Exclusive Rate",
+            "longRateDesc": "IHG® One Rewards members save more. Not a member? Join as you book.",
+            "shortRateName": "IHG1R Best Flexible"
+          },
+          "advanceBooking": {
+            "isAdvancePurchase": false
+          },
+          "isGroupRatePlan": false,
+          "isTentative": true,
+          "isLoyaltyIdRequired": true,
+          "isVoucherRequired": false,
+          "isRewardEarned": true,
+          "isIdRequired": false,
+          "isCommissionable": true,
+          "areAmountsConfidential": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME2",
+          "name": "IHG1R ADVANCE RATE",
+          "providerDescription": "Additional savings for IHG One Rewards members. Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "additionalDescriptions": {
+            "longRateName": "Advance Saver Member Exclusive Rate",
+            "longRateDesc": "IHG® One Rewards members save more. Not a member? Join as you book.",
+            "shortRateName": "IHGR ADVANCE"
+          },
+          "advanceBooking": {
+            "isAdvancePurchase": false,
+            "minDays": 30
+          },
+          "isGroupRatePlan": false,
+          "isTentative": false,
+          "isLoyaltyIdRequired": true,
+          "isVoucherRequired": false,
+          "isRewardEarned": true,
+          "isIdRequired": false,
+          "isCommissionable": true,
+          "areAmountsConfidential": false,
+          "isPreferred": false
+        }
+      ],
+      "brandCode": "ICAN",
+      "isoStateCode": "13",
+      "ageCert": "I am at least 18 years of age and at least one guest in my party will meet the minimum check-in age requirement for the hotel upon arrival.",
+      "pmOptOutWeb": false,
+      "isoCountryCode": "JP",
+      "allowMultiRoomFlow": true,
+      "maxMultiRoomsFlowQuantity": 9
+    }
+  ]
+}

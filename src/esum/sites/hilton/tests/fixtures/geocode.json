@@ -1,0 +1,679 @@
+{
+  "data": {
+    "geocode": {
+      "match": {
+        "id": "dx-location::locality::jp::tokyo",
+        "address": {
+          "city": "Tokyo",
+          "country": "JP",
+          "state": null,
+          "postalCode": null
+        },
+        "name": "Tokyo, Tokyo, Japan",
+        "type": "locality",
+        "geometry": {
+          "location": {
+            "latitude": 35.689715,
+            "longitude": 139.691741
+          },
+          "bounds": {
+            "northeast": {
+              "latitude": 36.85521360598616,
+              "longitude": 141.13743931260606
+            },
+            "southwest": {
+              "latitude": 34.506934780333296,
+              "longitude": 138.24604268739398
+            }
+          }
+        }
+      },
+      "hotelSummaryOptions": {
+        "bounds": null,
+        "brands": [
+          {
+            "code": "AQ",
+            "name": "Apartment Collection"
+          },
+          {
+            "code": "OU",
+            "name": "AutoCamp"
+          },
+          {
+            "code": "PY",
+            "name": "Canopy"
+          },
+          {
+            "code": "CH",
+            "name": "Conrad"
+          },
+          {
+            "code": "QQ",
+            "name": "Curio"
+          },
+          {
+            "code": "DT",
+            "name": "DoubleTree"
+          },
+          {
+            "code": "ES",
+            "name": "Embassy Suites"
+          },
+          {
+            "code": "GU",
+            "name": "Graduate by Hilton"
+          },
+          {
+            "code": "HP",
+            "name": "Hampton"
+          },
+          {
+            "code": "HI",
+            "name": "Hilton"
+          },
+          {
+            "code": "GI",
+            "name": "Hilton Garden Inn"
+          },
+          {
+            "code": "GV",
+            "name": "Hilton Grand Vacations"
+          },
+          {
+            "code": "HT",
+            "name": "Home2 Suites"
+          },
+          {
+            "code": "HW",
+            "name": "Homewood Suites"
+          },
+          {
+            "code": "OL",
+            "name": "LXR"
+          },
+          {
+            "code": "EY",
+            "name": "LivSmart Studios"
+          },
+          {
+            "code": "UA",
+            "name": "Motto"
+          },
+          {
+            "code": "ND",
+            "name": "NoMad"
+          },
+          {
+            "code": "ID",
+            "name": "Outset"
+          },
+          {
+            "code": "LX",
+            "name": "SLH"
+          },
+          {
+            "code": "EE",
+            "name": "Select"
+          },
+          {
+            "code": "SA",
+            "name": "Signia"
+          },
+          {
+            "code": "PE",
+            "name": "Spark"
+          },
+          {
+            "code": "UP",
+            "name": "Tapestry"
+          },
+          {
+            "code": "PO",
+            "name": "Tempo"
+          },
+          {
+            "code": "RU",
+            "name": "Tru"
+          },
+          {
+            "code": "UD",
+            "name": "Undergraduate by Hilton"
+          },
+          {
+            "code": "WA",
+            "name": "Waldorf Astoria"
+          }
+        ],
+        "hotels": [
+          {
+            "_id": "TYOHITW",
+            "brandCode": "HI",
+            "ctyhocn": "TYOHITW",
+            "distance": 0.2002508841446832,
+            "distanceFmt": "0.20",
+            "facilityOverview": {
+              "allowAdultsOnly": false,
+              "homeUrlTemplate": "https://www.hilton.com/en/hotels/tyohitw-hilton-tokyo/",
+              "newHotelAcquisition": false
+            },
+            "name": "Hilton Tokyo",
+            "display": {
+              "open": true,
+              "openDate": null,
+              "preOpenMsg": null,
+              "resEnabled": true,
+              "resEnabledDate": null,
+              "seasonallyClosed": false,
+              "seasonalReopenDate": null,
+              "treatments": []
+            },
+            "contactInfo": {
+              "phoneNumber": "+81 3-3344-5111"
+            },
+            "address": {
+              "addressLine1": "6-6-2 Nishi-Shinjuku",
+              "city": "Shinjuku-Ku",
+              "country": "JP",
+              "state": "13"
+            },
+            "localization": {
+              "coordinate": {
+                "latitude": 35.6926,
+                "longitude": 139.6914
+              }
+            },
+            "tripAdvisorLocationSummary": {
+              "numReviews": 6409,
+              "ratingFmt": "4.4",
+              "ratingImageUrl": "https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-70348-4.png"
+            },
+            "guestReviewsSummary": {
+              "totalReviewCount": 537,
+              "overallRating": {
+                "value": 4.6,
+                "starRating": 4.5
+              }
+            },
+            "leadRate": {
+              "hhonors": {
+                "lead": {
+                  "dailyRmPointsRate": 85000,
+                  "dailyRmPointsRateNumFmt": "85,000",
+                  "ratePlan": {
+                    "ratePlanName": "Standard Room Reward",
+                    "ratePlanDesc": "Standard Room Rewards allow Hilton Honors members to use Points to book free standard rooms."
+                  }
+                },
+                "max": {
+                  "rateAmount": 93564,
+                  "rateAmountFmt": "¥93,564.00",
+                  "dailyRmPointsRate": 282000,
+                  "dailyRmPointsRateRoundFmt": "282k",
+                  "dailyRmPointsRateNumFmt": "282,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHPRR3"
+                  }
+                },
+                "min": {
+                  "rateAmount": 26555,
+                  "rateAmountFmt": "¥26,555.00",
+                  "dailyRmPointsRate": 80000,
+                  "dailyRmPointsRateRoundFmt": "80k",
+                  "dailyRmPointsRateNumFmt": "80,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHPRR4"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_id": "HNDTSLX",
+            "brandCode": "LX",
+            "ctyhocn": "HNDTSLX",
+            "distance": 4.205863668342035,
+            "distanceFmt": "4.21",
+            "facilityOverview": {
+              "allowAdultsOnly": false,
+              "homeUrlTemplate": "https://www.hilton.com/en/hotels/hndtslx-the-tokyo-station-hotel/",
+              "newHotelAcquisition": false
+            },
+            "name": "The Tokyo Station Hotel, an SLH Hotel",
+            "display": {
+              "open": true,
+              "openDate": "2024-07-09",
+              "preOpenMsg": null,
+              "resEnabled": true,
+              "resEnabledDate": null,
+              "seasonallyClosed": false,
+              "seasonalReopenDate": null,
+              "treatments": []
+            },
+            "contactInfo": {
+              "phoneNumber": "+81 3-5220-1111"
+            },
+            "address": {
+              "addressLine1": "1 9 1 Marunouchi",
+              "city": "Tokyo",
+              "country": "JP",
+              "state": "13"
+            },
+            "localization": {
+              "coordinate": {
+                "latitude": 35.681501,
+                "longitude": 139.766
+              }
+            },
+            "tripAdvisorLocationSummary": {
+              "numReviews": 2077,
+              "ratingFmt": "4.7",
+              "ratingImageUrl": "https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-70348-4.png"
+            },
+            "guestReviewsSummary": null,
+            "leadRate": {
+              "hhonors": {
+                "lead": {
+                  "dailyRmPointsRate": 349000,
+                  "dailyRmPointsRateNumFmt": "349,000",
+                  "ratePlan": {
+                    "ratePlanName": "Premium Room Reward",
+                    "ratePlanDesc": "2nd guest stays free in Member's room on qualifying stays.  Additional guest fees may apply when rate includes additional components (e.g., meals, activities, parking); please contact property for more details on applicable charges."
+                  }
+                },
+                "max": {
+                  "rateAmount": 115713,
+                  "rateAmountFmt": "¥115,713.00",
+                  "dailyRmPointsRate": null,
+                  "dailyRmPointsRateRoundFmt": null,
+                  "dailyRmPointsRateNumFmt": null,
+                  "ratePlan": {
+                    "ratePlanCode": "LVLBAR"
+                  }
+                },
+                "min": {
+                  "rateAmount": 83949,
+                  "rateAmountFmt": "¥83,949.00",
+                  "dailyRmPointsRate": 105000,
+                  "dailyRmPointsRateRoundFmt": "105k",
+                  "dailyRmPointsRateNumFmt": "105,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHNSRR"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_id": "TYOYOYH",
+            "brandCode": "YH",
+            "ctyhocn": "TYOYOYH",
+            "distance": 4.214405729774489,
+            "distanceFmt": "4.21",
+            "facilityOverview": {
+              "allowAdultsOnly": false,
+              "homeUrlTemplate": "https://www.hilton.com/en/hotels/tyoyoyh-yotel-tokyo-ginza/",
+              "newHotelAcquisition": true
+            },
+            "name": "YOTEL Tokyo Ginza, Select by Hilton",
+            "display": {
+              "open": true,
+              "openDate": "2026-12-03",
+              "preOpenMsg": null,
+              "resEnabled": true,
+              "resEnabledDate": "2026-12-03",
+              "seasonallyClosed": false,
+              "seasonalReopenDate": null,
+              "treatments": []
+            },
+            "contactInfo": {
+              "phoneNumber": "+81 3-6274-6301"
+            },
+            "address": {
+              "addressLine1": "1-7-7 Shimbashi",
+              "city": "Minato-ku",
+              "country": "JP",
+              "state": "13"
+            },
+            "localization": {
+              "coordinate": {
+                "latitude": 35.6668224,
+                "longitude": 139.7613415
+              }
+            },
+            "tripAdvisorLocationSummary": null,
+            "guestReviewsSummary": null,
+            "leadRate": {
+              "hhonors": {
+                "lead": {
+                  "dailyRmPointsRate": 44000,
+                  "dailyRmPointsRateNumFmt": "44,000",
+                  "ratePlan": {
+                    "ratePlanName": "Standard Room Reward",
+                    "ratePlanDesc": "Standard Room Rewards allow Hilton Honors members to use Points to book free standard rooms."
+                  }
+                },
+                "max": {
+                  "rateAmount": 50820,
+                  "rateAmountFmt": "¥50,820.00",
+                  "dailyRmPointsRate": 157000,
+                  "dailyRmPointsRateRoundFmt": "157k",
+                  "dailyRmPointsRateNumFmt": "157,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHPRR2"
+                  }
+                },
+                "min": {
+                  "rateAmount": 24200,
+                  "rateAmountFmt": "¥24,200.00",
+                  "dailyRmPointsRate": 39000,
+                  "dailyRmPointsRateRoundFmt": "39k",
+                  "dailyRmPointsRateNumFmt": "39,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHNSRR"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_id": "TYOOLOL",
+            "brandCode": "OL",
+            "ctyhocn": "TYOOLOL",
+            "distance": 4.258160799531275,
+            "distanceFmt": "4.26",
+            "facilityOverview": {
+              "allowAdultsOnly": false,
+              "homeUrlTemplate": "https://www.hilton.com/en/hotels/tyoolol-gajoen-tokyo/",
+              "newHotelAcquisition": true
+            },
+            "name": "Gajoen Tokyo, LXR Hotels & Resorts",
+            "display": {
+              "open": true,
+              "openDate": "2026-07-27",
+              "preOpenMsg": null,
+              "resEnabled": true,
+              "resEnabledDate": "2026-07-27",
+              "seasonallyClosed": false,
+              "seasonalReopenDate": null,
+              "treatments": []
+            },
+            "contactInfo": {
+              "phoneNumber": "+81 3-6417-0101"
+            },
+            "address": {
+              "addressLine1": "1-8-1 Shimomeguro",
+              "city": "Tokyo",
+              "country": "JP",
+              "state": "13"
+            },
+            "localization": {
+              "coordinate": {
+                "latitude": 35.6309,
+                "longitude": 139.7144
+              }
+            },
+            "tripAdvisorLocationSummary": null,
+            "guestReviewsSummary": {
+              "totalReviewCount": 275,
+              "overallRating": {
+                "value": 4.6,
+                "starRating": 4.5
+              }
+            },
+            "leadRate": {
+              "hhonors": {
+                "lead": {
+                  "dailyRmPointsRate": 140000,
+                  "dailyRmPointsRateNumFmt": "140,000",
+                  "ratePlan": {
+                    "ratePlanName": "Standard Room Reward",
+                    "ratePlanDesc": "Standard Room Rewards allow Hilton Honors members to use Points to book free standard rooms."
+                  }
+                },
+                "max": {
+                  "rateAmount": 209875,
+                  "rateAmountFmt": "¥209,875.00",
+                  "dailyRmPointsRate": 620000,
+                  "dailyRmPointsRateRoundFmt": "620k",
+                  "dailyRmPointsRateNumFmt": "620,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHPRR4"
+                  }
+                },
+                "min": {
+                  "rateAmount": 196420,
+                  "rateAmountFmt": "¥196,420.00",
+                  "dailyRmPointsRate": 140000,
+                  "dailyRmPointsRateRoundFmt": "140k",
+                  "dailyRmPointsRateNumFmt": "140,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHNSRR"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_id": "TYOCICI",
+            "brandCode": "CH",
+            "ctyhocn": "TYOCICI",
+            "distance": 4.32859746662768,
+            "distanceFmt": "4.33",
+            "facilityOverview": {
+              "allowAdultsOnly": false,
+              "homeUrlTemplate": "https://www.hilton.com/en/hotels/tyocici-conrad-tokyo/",
+              "newHotelAcquisition": false
+            },
+            "name": "Conrad Tokyo",
+            "display": {
+              "open": true,
+              "openDate": null,
+              "preOpenMsg": null,
+              "resEnabled": true,
+              "resEnabledDate": null,
+              "seasonallyClosed": false,
+              "seasonalReopenDate": null,
+              "treatments": []
+            },
+            "contactInfo": {
+              "phoneNumber": "+81 3-6388-8000"
+            },
+            "address": {
+              "addressLine1": "1-9-1 Higashi-Shinbashi, Minato-ku",
+              "city": "Tokyo",
+              "country": "JP",
+              "state": "13"
+            },
+            "localization": {
+              "coordinate": {
+                "latitude": 35.663,
+                "longitude": 139.7615
+              }
+            },
+            "tripAdvisorLocationSummary": {
+              "numReviews": 4446,
+              "ratingFmt": "4.7",
+              "ratingImageUrl": "https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-70348-4.png"
+            },
+            "guestReviewsSummary": {
+              "totalReviewCount": 450,
+              "overallRating": {
+                "value": 4.7,
+                "starRating": 4.5
+              }
+            },
+            "leadRate": {
+              "hhonors": {
+                "lead": {
+                  "dailyRmPointsRate": 130000,
+                  "dailyRmPointsRateNumFmt": "130,000",
+                  "ratePlan": {
+                    "ratePlanName": "Standard Room Reward",
+                    "ratePlanDesc": "Standard Room Rewards allow Hilton Honors members to use Points to book free standard rooms."
+                  }
+                },
+                "max": {
+                  "rateAmount": 210105,
+                  "rateAmountFmt": "¥210,105.00",
+                  "dailyRmPointsRate": 621000,
+                  "dailyRmPointsRateRoundFmt": "621k",
+                  "dailyRmPointsRateNumFmt": "621,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHPRR2"
+                  }
+                },
+                "min": {
+                  "rateAmount": 148350,
+                  "rateAmountFmt": "¥148,350.00",
+                  "dailyRmPointsRate": 130000,
+                  "dailyRmPointsRateRoundFmt": "130k",
+                  "dailyRmPointsRateNumFmt": "130,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHNSRR"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_id": "NRTTHLX",
+            "brandCode": "LX",
+            "ctyhocn": "NRTTHLX",
+            "distance": 4.691384098380223,
+            "distanceFmt": "4.69",
+            "facilityOverview": {
+              "allowAdultsOnly": false,
+              "homeUrlTemplate": "https://www.hilton.com/en/hotels/nrtthlx-takanawa-hanakohro/",
+              "newHotelAcquisition": false
+            },
+            "name": "TAKANAWA HANAKOHRO, an SLH Hotel",
+            "display": {
+              "open": true,
+              "openDate": "2025-07-29",
+              "preOpenMsg": "TAKANAWA HANAKOHRO is a member of Small Luxury Hotels of the World and is now accepting reservations through partnership with Hilton.",
+              "resEnabled": true,
+              "resEnabledDate": null,
+              "seasonallyClosed": false,
+              "seasonalReopenDate": null,
+              "treatments": []
+            },
+            "contactInfo": {
+              "phoneNumber": "+81 3-3447-1117"
+            },
+            "address": {
+              "addressLine1": "3 Chome-13-1 Takanawa",
+              "city": "Minato City",
+              "country": "JP",
+              "state": "13"
+            },
+            "localization": {
+              "coordinate": {
+                "latitude": 35.631734,
+                "longitude": 139.73523
+              }
+            },
+            "tripAdvisorLocationSummary": {
+              "numReviews": 18,
+              "ratingFmt": "4.3",
+              "ratingImageUrl": "https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-70348-4.png"
+            },
+            "guestReviewsSummary": {
+              "totalReviewCount": 58,
+              "overallRating": {
+                "value": 4.8,
+                "starRating": 5
+              }
+            },
+            "leadRate": {
+              "hhonors": {
+                "lead": {
+                  "dailyRmPointsRate": 120000,
+                  "dailyRmPointsRateNumFmt": "120,000",
+                  "ratePlan": {
+                    "ratePlanName": "Standard Room Reward",
+                    "ratePlanDesc": "2nd guest stays free in Member's room on qualifying stays.  Additional guest fees may apply when rate includes additional components (e.g., meals, activities, parking); please contact property for more details on applicable charges."
+                  }
+                },
+                "max": {
+                  "rateAmount": 109881,
+                  "rateAmountFmt": "¥109,881.00",
+                  "dailyRmPointsRate": null,
+                  "dailyRmPointsRateRoundFmt": null,
+                  "dailyRmPointsRateNumFmt": null,
+                  "ratePlan": {
+                    "ratePlanCode": "LVLBAR"
+                  }
+                },
+                "min": {
+                  "rateAmount": 125913,
+                  "rateAmountFmt": "¥125,913.00",
+                  "dailyRmPointsRate": 120000,
+                  "dailyRmPointsRateRoundFmt": "120k",
+                  "dailyRmPointsRateNumFmt": "120,000",
+                  "ratePlan": {
+                    "ratePlanCode": "HHNSRR"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ctyhocnList": {
+        "hotelList": [
+          {
+            "ctyhocn": "TYOHITW"
+          },
+          {
+            "ctyhocn": "HNDTSLX"
+          },
+          {
+            "ctyhocn": "TYOYOYH"
+          },
+          {
+            "ctyhocn": "TYOOLOL"
+          },
+          {
+            "ctyhocn": "TYOCICI"
+          },
+          {
+            "ctyhocn": "NRTTHLX"
+          },
+          {
+            "ctyhocn": "TYOTOHI"
+          },
+          {
+            "ctyhocn": "TYOARDI"
+          },
+          {
+            "ctyhocn": "TYOTBTW"
+          },
+          {
+            "ctyhocn": "HNDUADI"
+          },
+          {
+            "ctyhocn": "HNDHIHI"
+          },
+          {
+            "ctyhocn": "HNDMIGI"
+          },
+          {
+            "ctyhocn": "NRTHIHI"
+          },
+          {
+            "ctyhocn": "OIMODGV"
+          },
+          {
+            "ctyhocn": "TYOODHI"
+          },
+          {
+            "ctyhocn": "HNDKHLX"
+          },
+          {
+            "ctyhocn": "MMJKZQQ"
+          }
+        ]
+      }
+    }
+  }
+}

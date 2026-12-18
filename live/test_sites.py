@@ -240,3 +240,30 @@ def test_flightconnections_route_schedule_connections_destinations_airline(esum)
     assert not any(r["flights"] and "not operational" in r["note"] for r in lax)    # a namesake's sentence
     top = esum("flightconnections", "airline", "--code", "B6", "--show", "routes", "--limit", "3")["routes"]
     assert all(r["origin"] and r["dest"] for r in top)
+
+
+def test_hotel_awards_ihg_hyatt_hilton_marriott(esum):
+    """Built-in hotel award sites (ihg, hyatt, hilton, marriott): anonymous hotels/search/rates/calendar."""
+    ci = (date.today() + timedelta(days=90)).isoformat()
+    co = (date.today() + timedelta(days=91)).isoformat()
+    end = (date.today() + timedelta(days=95)).isoformat()
+
+    ihg_res = esum("ihg", "search", "--query", "Tokyo", "--checkin", ci, "--checkout", co, "--limit", "5")
+    assert ihg_res["hotels"] and all(r["code"] and r["name"] for r in ihg_res["hotels"])
+    ihg_rates = esum("ihg", "rates", "--hotel", "TYOHC", "--checkin", ci, "--checkout", co, "--limit", "5")
+    assert ihg_rates["hotel"] == "TYOHC" and isinstance(ihg_rates["rooms"], list)
+
+    hyatt_hotels = esum("hyatt", "hotels", "--query", "Tokyo", "--limit", "5")["hotels"]
+    assert any(r["code"] == "tyogh" for r in hyatt_hotels)
+    hyatt_cal = esum("hyatt", "calendar", "--hotel", "tyogh", "--start", ci, "--end", end)
+    assert hyatt_cal["scanned"] == 6 and len(hyatt_cal["dates"]) == 6
+
+    hilton_hotels = esum("hilton", "hotels", "--query", "Tokyo, Japan", "--limit", "5")["hotels"]
+    assert hilton_hotels and all(r["code"] and r["name"] for r in hilton_hotels)
+    hilton_rates = esum("hilton", "rates", "--hotel", "TYOHITW", "--checkin", ci, "--checkout", co, "--limit", "5")
+    assert hilton_rates["hotel"] == "TYOHITW" and isinstance(hilton_rates["rooms"], list)
+
+    marriott_hotels = esum("marriott", "hotels", "--query", "Tokyo", "--limit", "5")["hotels"]
+    assert marriott_hotels and all(r["code"] and r["name"] for r in marriott_hotels)
+    marriott_search = esum("marriott", "search", "--query", "Tokyo", "--checkin", ci, "--checkout", co, "--limit", "5")
+    assert marriott_search["hotels"] and marriott_search["scanned"] >= len(marriott_search["hotels"])

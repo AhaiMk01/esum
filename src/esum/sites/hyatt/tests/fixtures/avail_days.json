@@ -1,0 +1,521 @@
+{
+  "days": {
+    "2027-03-15": {
+      "STANDARD_SUITE": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          66000
+        ],
+        "rate": null
+      },
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-16": {
+      "STANDARD_SUITE": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          66000
+        ],
+        "rate": null
+      },
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-17": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-18": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-11": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-12": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-13": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-14": {
+      "STANDARD_SUITE": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          66000
+        ],
+        "rate": null
+      },
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-19": {
+      "STANDARD_SUITE": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          76000
+        ],
+        "rate": null
+      },
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-20": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-21": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-04": {
+      "STANDARD_SUITE": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          66000
+        ],
+        "rate": null
+      },
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-26": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-05": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-27": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "STANDARD",
+        "pointsValue": [
+          65000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-06": {
+      "STANDARD_SUITE": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          66000
+        ],
+        "rate": null
+      },
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-28": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-07": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-29": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-22": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-01": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-23": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-02": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-24": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-03": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-25": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-08": {
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-09": {
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-30": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-31": {
+      "STANDARD_ROOM": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          45000
+        ],
+        "rate": null
+      },
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    },
+    "2027-03-10": {
+      "CLUB": {
+        "pointsLevel": "OFF_PEAK",
+        "pointsValue": [
+          55000
+        ],
+        "rate": null
+      }
+    }
+  }
+}

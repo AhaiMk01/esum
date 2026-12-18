@@ -1,0 +1,1147 @@
+{
+  "data": {
+    "search": {
+      "__typename": "SearchQuery",
+      "lowestAvailableRates": {
+        "__typename": "SearchLowestAvailableRatesQuery",
+        "searchByGeolocation": {
+          "__typename": "SearchLowestAvailableRatesByGeolocationConnection",
+          "edges": [
+            {
+              "__typename": "SearchLowestAvailableRatesSearchEdge",
+              "node": {
+                "__typename": "SearchLowestAvailableRates",
+                "distance": 4217.1987,
+                "property": {
+                  "__typename": "Hotel",
+                  "basicInformation": {
+                    "__typename": "HotelBasicInformation",
+                    "bookable": true,
+                    "brand": {
+                      "__typename": "Brand",
+                      "id": "XF",
+                      "name": "Four Points Flex by Sheraton",
+                      "photos": [],
+                      "type": "Marriott"
+                    },
+                    "currency": "JPY",
+                    "descriptions": [
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Four Points Flex by Sheraton Tokyo Shibuya West welcomes you to one of Tokyo’s most dynamic neighborhoods. Ideally located near Shibuya, our hotel offers convenient access to Narita and Haneda airports. Guests enjoy our central setting at a modern Shibuya hotel close to shops, dining, and iconic local sights. Travelers appreciate our inviting atmosphere as a convenient Tokyo hotel for business trips and exploring creative districts like Harajuku and Daikanyama. Visitors seeking vibrant urban energy value our location as a hotel near Shibuya, Tokyo, just moments from the famous Scramble Crossing and Hachiko Statue. After a day of discovery, relax in one of our 92 non‑smoking rooms featuring free Wi‑Fi, climate control, a mini fridge, electric kettle, and workspace. Enjoy practical amenities including self‑service laundry, vending machines, and ice and water dispensers. Find comfort, value, and convenience at Four Points Flex by Sheraton Tokyo Shibuya West.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "DESCRIPTION",
+                          "enumCode": "DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Discover Four Points Flex by Sheraton Tokyo Shibuya West in Japan. Our hotel near Harajuku, Tokyo, caters to business and leisure travelers and enjoys a central location in the city, close to excellent transport options.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY DESCRIPTION",
+                          "enumCode": "SHORT_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Discover Four Points Flex by Sheraton Tokyo Shibuya West in Japan. Our hotel near Harajuku, Tokyo, caters to business and leisure travelers and enjoys a central location in the city, close to excellent transport options.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY LONG DESCRIPTION",
+                          "enumCode": "LONG_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "With our central location near the station and Shibuya within walking distance, staying at Four Points Flex by Sheraton Tokyo Shibuya West ensures effortless exploration of Tokyo's attractions, ideal for both leisure and business travelers.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "LOCATION",
+                          "enumCode": "LOCATION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "With our central location near the station and Shibuya within walking distance, staying at Four Points Flex by Sheraton Tokyo Shibuya West ensures effortless exploration of Tokyo's attractions, ideal for both leisure and business travelers.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "SALES MESSAGE",
+                          "enumCode": "SALES_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Convenient Hotel Near Harajuku & Daikanyama Districts",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HEADER MESSAGE",
+                          "enumCode": "HEADER_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Welcoming Rooms Designed to Help You Rest and Recharge",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "ROOM HEADER CAPTION",
+                          "enumCode": "ROOM_HEADER_CAPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience Tokyo from Our Perfectly Located Hotel near Shibuya, Tokyo",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HOTEL MARKETING CAPTION",
+                          "enumCode": "HOTEL_MARKETING_CAPTION"
+                        }
+                      }
+                    ],
+                    "hasRenovatedRooms": false,
+                    "hasUniquePropertyLogo": false,
+                    "isAdultsOnly": false,
+                    "isFullyRenovated": false,
+                    "isMax": false,
+                    "isRecentlyRenovated": false,
+                    "latitude": 35.6518148,
+                    "longitude": 139.6863235,
+                    "name": "Four Points Flex by Sheraton Tokyo Shibuya West",
+                    "nameInDefaultLanguage": "Four Points Flex by Sheraton Tokyo Shibuya West",
+                    "newProperty": false,
+                    "openingDate": "2025-12-01",
+                    "resort": false,
+                    "newLobby": false
+                  },
+                  "id": "TYOSW",
+                  "otherPropertyInformation": {
+                    "__typename": "PropertyOtherInformation",
+                    "isAllInclusive": null
+                  },
+                  "reviews": {
+                    "__typename": "Reviews",
+                    "numberOfReviews": {
+                      "__typename": "ReviewContent",
+                      "count": 41
+                    },
+                    "stars": {
+                      "__typename": "starsContent",
+                      "count": 3.6
+                    }
+                  },
+                  "seoNickname": "tyosw-four-points-flex-tokyo-shibuya-west"
+                },
+                "rates": [
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "Special",
+                      "value": "MW1"
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesPoints",
+                      "pointsPerUnit": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountPoints",
+                        "points": 42000
+                      }
+                    },
+                    "sourceOfRate": "MARSHA",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  },
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "StandardRates",
+                      "value": null
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesCash",
+                      "lowestAverageRate": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountCash",
+                        "amount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 21983,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "amountPlusMandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 21983,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "fees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 0,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "mandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 0,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "taxes": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 2198,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "totalAmount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 24181,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        }
+                      }
+                    },
+                    "sourceOfRate": "MARSHA",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "SearchLowestAvailableRatesSearchEdge",
+              "node": {
+                "__typename": "SearchLowestAvailableRates",
+                "distance": 4239.622,
+                "property": {
+                  "__typename": "Hotel",
+                  "basicInformation": {
+                    "__typename": "HotelBasicInformation",
+                    "bookable": true,
+                    "brand": {
+                      "__typename": "Brand",
+                      "id": "LC",
+                      "name": "Luxury Collection",
+                      "photos": [
+                        {
+                          "__typename": "BrandPhoto",
+                          "content": [
+                            {
+                              "__typename": "BrandPhotoContent",
+                              "alternateText": "The Luxury Collection photography",
+                              "index": 1,
+                              "name": "lc_main01",
+                              "url": "https://cache.marriott.com/marriottassets/marriott/LC/lc-main-001-hor-feat.jpg"
+                            },
+                            {
+                              "__typename": "BrandPhotoContent",
+                              "alternateText": "The Luxury Collection photography",
+                              "index": 2,
+                              "name": "lc_main02",
+                              "url": "https://cache.marriott.com/marriottassets/marriott/LC/lc-main-002-hor-feat.jpg"
+                            },
+                            {
+                              "__typename": "BrandPhotoContent",
+                              "alternateText": "The Luxury Collection photography",
+                              "index": 3,
+                              "name": "lc_main03",
+                              "url": "https://cache.marriott.com/marriottassets/marriott/LC/lc-main-003-hor-feat.jpg"
+                            }
+                          ],
+                          "type": {
+                            "__typename": "Lookup",
+                            "code": "primary"
+                          }
+                        }
+                      ],
+                      "type": "SPG"
+                    },
+                    "currency": "JPY",
+                    "descriptions": [
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "A five-star travel experience with an unrivaled view awaits at The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel. Let us welcome you with a seamless blend of historic elegance, modern style, and exquisite service. Our luxury hotel in downtown Tokyo is superbly located just steps from the iconic Akasaka Prince Classic House, directly connected to the subway station, and a short distance from the city's main train station. The moment you step into our soaring Sky Lobby, with its abundant natural light, you'll know you've arrived somewhere special. Immaculately designed suites and luxury hotel rooms in Tokyo city center feature unparalleled views and modern technology such as free Wi-Fi, DVD players, and tablet controls; Luxury Collection amenities in the bathroom elevate your stay. Our spa, indoor pool, and heated public bath offer a restorative retreat, while our restaurants and bars serve a range of unique and flavorful options.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "DESCRIPTION",
+                          "enumCode": "DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel benefits from a prime location and features 5-star accommodation with modern design and a splendid view. Our luxury hotel in Tokyo city center also offers a spa, a pool, and delicious dining.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY DESCRIPTION",
+                          "enumCode": "SHORT_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel benefits from a prime location and features 5-star accommodation with modern design and a splendid view. Our luxury hotel in Tokyo city center also offers a spa, a pool, and delicious dining.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY LONG DESCRIPTION",
+                          "enumCode": "LONG_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel, offers access to five lines on Tokyo's subway. This luxury hotel in Japan's capital, Tokyo, is steps from Akasaka Prince Classic House, the Hie Shrine, and Imperial Palace.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "LOCATION",
+                          "enumCode": "LOCATION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel, offers access to five lines on Tokyo's subway. This luxury hotel in Japan's capital, Tokyo, is steps from Akasaka Prince Classic House, the Hie Shrine, and Imperial Palace.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "SALES MESSAGE",
+                          "enumCode": "SALES_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience 5-star luxury at our hotel in Tokyo, Japan",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HEADER MESSAGE",
+                          "enumCode": "HEADER_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Luxury accommodation in downtown Tokyo",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "ROOM HEADER CAPTION",
+                          "enumCode": "ROOM_HEADER_CAPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Luxury hotel in downtown Tokyo with views, superb dining, an indoor pool, and an exquisite spa.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HOTEL MARKETING CAPTION",
+                          "enumCode": "HOTEL_MARKETING_CAPTION"
+                        }
+                      }
+                    ],
+                    "hasRenovatedRooms": false,
+                    "hasUniquePropertyLogo": false,
+                    "isAdultsOnly": false,
+                    "isFullyRenovated": false,
+                    "isMax": false,
+                    "isRecentlyRenovated": false,
+                    "latitude": 35.680139,
+                    "longitude": 139.737215,
+                    "name": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel",
+                    "nameInDefaultLanguage": "The Prince Gallery Tokyo Kioicho, a Luxury Collection Hotel",
+                    "newProperty": false,
+                    "openingDate": "2016-07-27",
+                    "resort": false,
+                    "newLobby": false
+                  },
+                  "id": "TYOLC",
+                  "otherPropertyInformation": {
+                    "__typename": "PropertyOtherInformation",
+                    "isAllInclusive": null
+                  },
+                  "reviews": {
+                    "__typename": "Reviews",
+                    "numberOfReviews": {
+                      "__typename": "ReviewContent",
+                      "count": 659
+                    },
+                    "stars": {
+                      "__typename": "starsContent",
+                      "count": 4.6
+                    }
+                  },
+                  "seoNickname": "tyolc-the-prince-gallery-tokyo-kioicho-a-luxury-collection-hotel"
+                },
+                "rates": [
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "Special",
+                      "value": "MW1"
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesPoints",
+                      "pointsPerUnit": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountPoints",
+                        "points": 119500
+                      }
+                    },
+                    "sourceOfRate": "MARSHA",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  },
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "StandardRates",
+                      "value": null
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesCash",
+                      "lowestAverageRate": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountCash",
+                        "amount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 94050,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "amountPlusMandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 94050,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "fees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 14108,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "mandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 0,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "taxes": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 11016,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "totalAmount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 119174,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        }
+                      }
+                    },
+                    "sourceOfRate": "MARSHA",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "SearchLowestAvailableRatesSearchEdge",
+              "node": {
+                "__typename": "SearchLowestAvailableRates",
+                "distance": 4416.749,
+                "property": {
+                  "__typename": "Hotel",
+                  "basicInformation": {
+                    "__typename": "HotelBasicInformation",
+                    "bookable": true,
+                    "brand": {
+                      "__typename": "Brand",
+                      "id": "RZ",
+                      "name": "The Ritz-Carlton",
+                      "photos": [
+                        {
+                          "__typename": "BrandPhoto",
+                          "content": [
+                            {
+                              "__typename": "BrandPhotoContent",
+                              "alternateText": "Ritz-Carlton Hotel",
+                              "index": 1,
+                              "name": "rz_main01",
+                              "url": "https://cache.marriott.com/marriottassets/marriott/RZ/rz-main01-0001-hor-feat.jpg"
+                            }
+                          ],
+                          "type": {
+                            "__typename": "Lookup",
+                            "code": "primary"
+                          }
+                        }
+                      ],
+                      "type": "Marriott"
+                    },
+                    "currency": "JPY",
+                    "descriptions": [
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Occupying the top nine floors of the 53-story Midtown Tower in the Roppongi District, the capital’s entertainment and design-related business hub, The Ritz-Carlton, Tokyo features 245 elegantly appointed guest rooms. Our luxury hotel in central Tokyo features a Club Lounge and fine dining with views of the Shinjuku area, the Imperial Palace, or Mount Fuji. Guests at our luxury hotel can enjoy an indoor pool, a soothing spa, and a floor dedicated to health and wellness in downtown Tokyo. With reimagined meeting spaces, this business hotel also features free Wi-Fi throughout the property. Whether you are traveling in Tokyo's city center for business or leisure, a luxurious welcome awaits at The Ritz-Carlton, Tokyo.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "DESCRIPTION",
+                          "enumCode": "DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience one of the premier luxury hotels in Tokyo  – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury Tokyo hotel's accommodations offer the ultimate retreat.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY DESCRIPTION",
+                          "enumCode": "SHORT_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience one of the premier luxury hotels in Tokyo  – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury Tokyo hotel's accommodations offer the ultimate retreat.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY LONG DESCRIPTION",
+                          "enumCode": "LONG_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience one of the premier luxury hotels in Tokyo city center – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury hotel's accommodations offer the ultimate retreat.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "LOCATION",
+                          "enumCode": "LOCATION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience one of the premier luxury hotels in Tokyo city center – The Ritz Carlton. Featuring elegant guest rooms and facilities, a soothing spa, and fine dining, this luxury hotel's accommodations offer the ultimate retreat.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "SALES MESSAGE",
+                          "enumCode": "SALES_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience true luxury",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HEADER MESSAGE",
+                          "enumCode": "HEADER_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Luxury Tokyo accommodations overlooking the city skyline",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "ROOM HEADER CAPTION",
+                          "enumCode": "ROOM_HEADER_CAPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience elegant guest rooms, a Club Lounge and fine dining at our luxury hotel in downtown Tokyo.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HOTEL MARKETING CAPTION",
+                          "enumCode": "HOTEL_MARKETING_CAPTION"
+                        }
+                      }
+                    ],
+                    "hasRenovatedRooms": false,
+                    "hasUniquePropertyLogo": false,
+                    "isAdultsOnly": false,
+                    "isFullyRenovated": false,
+                    "isMax": false,
+                    "isRecentlyRenovated": false,
+                    "latitude": 35.665981,
+                    "longitude": 139.731122,
+                    "name": "The Ritz-Carlton, Tokyo",
+                    "nameInDefaultLanguage": "The Ritz-Carlton, Tokyo",
+                    "newProperty": false,
+                    "openingDate": "2007-03-30",
+                    "resort": false,
+                    "newLobby": false
+                  },
+                  "id": "TYORZ",
+                  "otherPropertyInformation": {
+                    "__typename": "PropertyOtherInformation",
+                    "isAllInclusive": null
+                  },
+                  "reviews": {
+                    "__typename": "Reviews",
+                    "numberOfReviews": {
+                      "__typename": "ReviewContent",
+                      "count": 2488
+                    },
+                    "stars": {
+                      "__typename": "starsContent",
+                      "count": 4.5
+                    }
+                  },
+                  "seoNickname": "tyorz-the-ritz-carlton-tokyo"
+                },
+                "rates": [
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "Special",
+                      "value": "MW1"
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesPoints",
+                      "pointsPerUnit": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountPoints",
+                        "points": 152500
+                      }
+                    },
+                    "sourceOfRate": "DSP",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  },
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "StandardRates",
+                      "value": null
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesCash",
+                      "lowestAverageRate": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountCash",
+                        "amount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 114000,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "amountPlusMandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 114000,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "fees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 18240,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "mandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 0,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "taxes": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 13424,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "totalAmount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 145664,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        }
+                      }
+                    },
+                    "sourceOfRate": "DSP",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "SearchLowestAvailableRatesSearchEdge",
+              "node": {
+                "__typename": "SearchLowestAvailableRates",
+                "distance": 5544.9536,
+                "property": {
+                  "__typename": "Hotel",
+                  "basicInformation": {
+                    "__typename": "HotelBasicInformation",
+                    "bookable": true,
+                    "brand": {
+                      "__typename": "Brand",
+                      "id": "EB",
+                      "name": "EDITION",
+                      "photos": [],
+                      "type": "Marriott"
+                    },
+                    "currency": "JPY",
+                    "descriptions": [
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Experience the unparalleled comfort of a luxury lifestyle at The Tokyo EDITION, Toranomon. With a downtown location offering a privileged view of Tokyo Tower and Tokyo Bay, our luxury hotel in Tokyo signals a new generation of laid-back sophistication. Discover an unprecedented intersection of tasteful design, innovation and elevated service, steps from the city’s renowned art galleries, cultural landmarks, nightlife and restaurants. Showcasing premier dining, entertainment and amenities under one roof, our luxury hotel in Tokyo offers an oasis of sophistication. Our hotel strikes the perfect balance of comfort and style, from a specialty restaurant and signature cocktail bar to a 24-hour gym and custom-designed spa with 5 treatment rooms. Our hotel in downtown Tokyo features 206 hotel rooms and suites with iconic skyline views, including 15 rooms with outdoor terraces.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "DESCRIPTION",
+                          "enumCode": "DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "An oasis of comfort and sophistication in the heart of downtown, our Tokyo hotel, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants, and cocktail bars overlooking Tokyo Tower.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY DESCRIPTION",
+                          "enumCode": "SHORT_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "An oasis of comfort and sophistication in the heart of downtown, our Tokyo hotel, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants, and cocktail bars overlooking Tokyo Tower.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY LONG DESCRIPTION",
+                          "enumCode": "LONG_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "An oasis of comfort and sophistication, our hotel in downtown Tokyo, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants and cocktail bars overlooking Tokyo Tower.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "LOCATION",
+                          "enumCode": "LOCATION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "An oasis of comfort and sophistication, our hotel in downtown Tokyo, The Tokyo EDITION, Toranomon, provides first-class services and luxury amenities including a tranquil spa, premier restaurants and cocktail bars overlooking Tokyo Tower.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "SALES MESSAGE",
+                          "enumCode": "SALES_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "EXPERIENCE THE NEW GENERATION OF LUXURY AT OUR TOKYO HOTEL",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HEADER MESSAGE",
+                          "enumCode": "HEADER_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Laid-back luxury in downtown Tokyo",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "ROOM HEADER CAPTION",
+                          "enumCode": "ROOM_HEADER_CAPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Discover the sophisticated suites and rooms at our luxury hotel in Toranomon, Tokyo, Japan.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HOTEL MARKETING CAPTION",
+                          "enumCode": "HOTEL_MARKETING_CAPTION"
+                        }
+                      }
+                    ],
+                    "hasRenovatedRooms": false,
+                    "hasUniquePropertyLogo": false,
+                    "isAdultsOnly": false,
+                    "isFullyRenovated": false,
+                    "isMax": false,
+                    "isRecentlyRenovated": false,
+                    "latitude": 35.665191,
+                    "longitude": 139.745315,
+                    "name": "The Tokyo EDITION, Toranomon",
+                    "nameInDefaultLanguage": "The Tokyo EDITION, Toranomon",
+                    "newProperty": false,
+                    "openingDate": "2020-09-16",
+                    "resort": false,
+                    "newLobby": false
+                  },
+                  "id": "TYOET",
+                  "otherPropertyInformation": {
+                    "__typename": "PropertyOtherInformation",
+                    "isAllInclusive": null
+                  },
+                  "reviews": {
+                    "__typename": "Reviews",
+                    "numberOfReviews": {
+                      "__typename": "ReviewContent",
+                      "count": 973
+                    },
+                    "stars": {
+                      "__typename": "starsContent",
+                      "count": 4.3
+                    }
+                  },
+                  "seoNickname": "tyoet-the-tokyo-edition-toranomon"
+                },
+                "rates": [
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "Special",
+                      "value": "MW1"
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesPoints",
+                      "pointsPerUnit": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountPoints",
+                        "points": 142000
+                      }
+                    },
+                    "sourceOfRate": "DSP",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  },
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "StandardRates",
+                      "value": null
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesCash",
+                      "lowestAverageRate": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountCash",
+                        "amount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 105450,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "amountPlusMandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 105450,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "fees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 15818,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "mandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 0,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "taxes": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 12327,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "totalAmount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 133595,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        }
+                      }
+                    },
+                    "sourceOfRate": "DSP",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "__typename": "SearchLowestAvailableRatesSearchEdge",
+              "node": {
+                "__typename": "SearchLowestAvailableRates",
+                "distance": 5746.161,
+                "property": {
+                  "__typename": "Hotel",
+                  "basicInformation": {
+                    "__typename": "HotelBasicInformation",
+                    "bookable": true,
+                    "brand": {
+                      "__typename": "Brand",
+                      "id": "WI",
+                      "name": "Westin Hotels & Resorts",
+                      "photos": [],
+                      "type": "SPG"
+                    },
+                    "currency": "JPY",
+                    "descriptions": [
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Just steps from Ebisu Station in Tokyo, our hotel is set within the lush greenery and cultural charm of Yebisu Garden Place. Located one stop from Shibuya, one of Tokyo's most vibrant districts, it offers both convenience and a serene escape in the heart of the city. Perfect for travelers seeking for Tokyo hotels Shibuya or hotels in Tokyo city center, our rooms feature sweeping urban views, including Tokyo Tower, creating a refined stay in central Tokyo. Whether for business or leisure, discover a central Tokyo business hotel where comfort and sophistication meet. As a wellness-focused urban oasis, The Westin Tokyo is designed to help you Sleep Well, Eat Well, and Move Well-restoring body and mind from the moment you arrive. From award-winning event spaces to renowned dining and spa facilities, every detail elevates your stay. Experience a destination where relaxation meets luxury and well-being prepares you for what lies ahead.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "DESCRIPTION",
+                          "enumCode": "DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "While staying loyal to 30 years of history and tradition, The Westin Tokyo held its renovation to provide guests with an even richer and more comfortable environment. Our Tokyo, Shibuya, hotel offers a luxurious and sophisticated experience.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY DESCRIPTION",
+                          "enumCode": "SHORT_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "While staying loyal to 30 years of history and tradition, The Westin Tokyo held its renovation to provide guests with an even richer and more comfortable environment. Our Tokyo, Shibuya, hotel offers a luxurious and sophisticated experience.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "PROPERTY LONG DESCRIPTION",
+                          "enumCode": "LONG_DESCRIPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "With over 30 years of history and tradition, The Westin Tokyo is one of the premier hotels in central Tokyo, offering guests a luxurious and sophisticated experience. Discover why we remain a top choice among central Tokyo business hotels.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "LOCATION",
+                          "enumCode": "LOCATION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "With over 30 years of history and tradition, The Westin Tokyo is one of the premier hotels in central Tokyo, offering guests a luxurious and sophisticated experience. Discover why we remain a top choice among central Tokyo business hotels.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "SALES MESSAGE",
+                          "enumCode": "SALES_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Embrace the city life at this Tokyo, Shibuya, hotel",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HEADER MESSAGE",
+                          "enumCode": "HEADER_MESSAGE"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Relax in the heart of the city in our Tokyo hotel suites",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "ROOM HEADER CAPTION",
+                          "enumCode": "ROOM_HEADER_CAPTION"
+                        }
+                      },
+                      {
+                        "__typename": "PropertyDescription",
+                        "text": "Upscale Tokyo hotel near Shibuya with spacious rooms, dining, spa, event venues, and city views.",
+                        "type": {
+                          "__typename": "Lookup",
+                          "code": "HOTEL MARKETING CAPTION",
+                          "enumCode": "HOTEL_MARKETING_CAPTION"
+                        }
+                      }
+                    ],
+                    "hasRenovatedRooms": false,
+                    "hasUniquePropertyLogo": false,
+                    "isAdultsOnly": false,
+                    "isFullyRenovated": false,
+                    "isMax": false,
+                    "isRecentlyRenovated": false,
+                    "latitude": 35.641516,
+                    "longitude": 139.715356,
+                    "name": "The Westin Tokyo",
+                    "nameInDefaultLanguage": "The Westin Tokyo",
+                    "newProperty": false,
+                    "openingDate": "1994-10-14",
+                    "resort": false,
+                    "newLobby": false
+                  },
+                  "id": "TYOWI",
+                  "otherPropertyInformation": {
+                    "__typename": "PropertyOtherInformation",
+                    "isAllInclusive": null
+                  },
+                  "reviews": {
+                    "__typename": "Reviews",
+                    "numberOfReviews": {
+                      "__typename": "ReviewContent",
+                      "count": 3054
+                    },
+                    "stars": {
+                      "__typename": "starsContent",
+                      "count": 4.3
+                    }
+                  },
+                  "seoNickname": "tyowi-the-westin-tokyo"
+                },
+                "rates": [
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "Special",
+                      "value": "MW1"
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesPoints",
+                      "pointsPerUnit": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountPoints",
+                        "points": 98000
+                      }
+                    },
+                    "sourceOfRate": "DSP",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  },
+                  {
+                    "__typename": "SearchLowestAvailableRate",
+                    "lengthOfStay": 1,
+                    "membersOnly": false,
+                    "rateCategory": {
+                      "__typename": "SearchRateCategory",
+                      "code": "StandardRates",
+                      "value": null
+                    },
+                    "rateModes": {
+                      "__typename": "SearchLowestAvailableRatesRateModesCash",
+                      "lowestAverageRate": {
+                        "__typename": "SearchLowestAvailableRatesRateAmountCash",
+                        "amount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 58900,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "amountPlusMandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 58900,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "fees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 8835,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "mandatoryFees": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 0,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "taxes": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 6974,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        },
+                        "totalAmount": {
+                          "__typename": "MonetaryAmount",
+                          "amount": 74709,
+                          "currency": "JPY",
+                          "decimalPoint": 0
+                        }
+                      }
+                    },
+                    "sourceOfRate": "DSP",
+                    "status": {
+                      "__typename": "Lookup",
+                      "code": "AvailableForSale"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "facets": [
+            {
+              "__typename": "SearchLowestAvailableRatesFacet",
+              "buckets": [],
+              "type": {
+                "__typename": "SearchLowestAvailableRatesFacetTypes",
+                "code": "price",
+                "count": 0,
+                "description": "Lowest Available Rate, Cash",
+                "label": "Lowest Available Rate (Cash)"
+              }
+            },
+            {
+              "__typename": "SearchLowestAvailableRatesFacet",
+              "buckets": [],
+              "type": {
+                "__typename": "SearchLowestAvailableRatesFacetTypes",
+                "code": "points",
+                "count": 0,
+                "description": "Lowest Available Rate, Points",
+                "label": "Lowest Available Rate (Points)"
+              }
+            }
+          ],
+          "pageInfo": {
+            "__typename": "PageInfo",
+            "currentOffset": 0,
+            "hasNextPage": true,
+            "hasPreviousPage": false,
+            "nextOffset": 5,
+            "previousOffset": null
+          },
+          "recipeId": null,
+          "searchQueryId": "9IiUCaPrdN",
+          "status": [
+            {
+              "__typename": "ResponseSuccess",
+              "code": "SUCCESS",
+              "errors": [],
+              "httpStatus": 200,
+              "warnings": []
+            }
+          ],
+          "total": 23
+        }
+      }
+    }
+  }
+}

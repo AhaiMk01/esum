@@ -144,3 +144,16 @@ a chart by Martin Gao, Runjie Guan and physixfan, licensed
 `_data/transfers.csv` and `README.md`, are kept whole and unchanged in
 `src/esum/sites/wotp/tests/fixtures/` as test input. They stay under that license, not ESUM's MIT
 license; `NOTICE.md` beside them has the details. ESUM's packages don't include them.
+
+## Hotel award field references (no code copied)
+
+In addition to `xgoose` (MIT, above), the built-in hotel award sites (`ihg`, `hyatt`, `hilton`,
+`marriott`) reference public API field names and valuation concepts documented by:
+
+- **Room#** (USCardForum userscript, CC BY-NC-ND 4.0): remaining-room count fields (`numRoomsAvail`
+  on Hilton, `numberOfAvailableProducts` on IHG, `roomQuantity` on Hyatt). No code is copied or
+  redistributed.
+- **[StayValue](https://github.com/chaoxu/stayvalue)**: multi-night Hyatt `pointsValue` array
+  summation, Marriott `AvailableForSale` rate status filtering, and the opportunity-cost
+  `effective_cpp` formula documented in `skills/esum/references/workflows/hotel-awards.md`. No code
+  is copied or redistributed.

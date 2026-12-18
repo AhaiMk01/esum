@@ -1,0 +1,3613 @@
+{
+  "startDate": "2027-03-10",
+  "endDate": "2027-03-11",
+  "hotels": [
+    {
+      "hotelMnemonic": "TYOHC",
+      "availabilityStatus": "OPEN",
+      "isCommissionable": "BOTH",
+      "rewardNightAvailable": true,
+      "lowestCashOnlyCost": {
+        "baseAmount": "81225",
+        "amountAfterTax": "81425",
+        "numberOfAvailableProducts": 9,
+        "feeTaxSubTotals": [
+          {
+            "amount": "200",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": false,
+            "feeTaxGroups": [
+              {
+                "amount": "200",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "highestCashOnlyCost": {
+        "baseAmount": "185000",
+        "amountAfterTax": "185200",
+        "numberOfAvailableProducts": 3,
+        "feeTaxSubTotals": [
+          {
+            "amount": "200",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": false,
+            "feeTaxGroups": [
+              {
+                "amount": "200",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lowestPointsOnlyCost": {
+        "points": 95000,
+        "originalPoints": 95000
+      },
+      "highestPointsOnlyCost": {
+        "points": 254000,
+        "originalPoints": 254000
+      },
+      "lowestPointsAndCashCost": {
+        "points": 15000,
+        "cash": 499.0,
+        "originalPoints": 15000,
+        "originalCash": 499.0
+      },
+      "highestPointsAndCashCost": {
+        "points": 244000,
+        "cash": 79.0,
+        "originalPoints": 244000,
+        "originalCash": 79.0
+      },
+      "arePackageRatesReturned": true,
+      "arePublicRatesIncludedIfNoAvail": false,
+      "themesAndElements": [
+        11,
+        19,
+        2,
+        5
+      ],
+      "attributeCodes": [
+        "CD010",
+        "HA060",
+        "HA050",
+        "NSMK",
+        "GA190",
+        "FD010",
+        "MA050",
+        "NA040",
+        "LA020",
+        "GA140",
+        "CH020",
+        "AC060",
+        "CH010",
+        "AB010"
+      ],
+      "propertyCurrency": "JPY",
+      "ratePlanDefinitions": [
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "105500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "105700"
+            },
+            "high": {
+              "baseAmount": "117500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "117700"
+            }
+          },
+          "code": "IBDNG",
+          "providerDescription": "Fully flexible rate includes breakfast and three course dinner from set menu or buffet in a designated hotel restaurant for one or two resident adults sharing a room.  Supplemental fee for additional guests. Room service may incur an additional supplement.",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "85500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "85700"
+            },
+            "high": {
+              "baseAmount": "170500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "170700"
+            }
+          },
+          "code": "IDAS1",
+          "providerDescription": "Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "85500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "85700"
+            },
+            "high": {
+              "baseAmount": "166250",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "166450"
+            }
+          },
+          "code": "IDME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards Members. Must be an IHG One Rewards Member to book. ",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81225",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "81425"
+            },
+            "high": {
+              "baseAmount": "161975",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "162175"
+            }
+          },
+          "code": "IDME2",
+          "providerDescription": "Additional savings for IHG One Rewards members. Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "98000",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "98200"
+            },
+            "high": {
+              "baseAmount": "183000",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "183200"
+            }
+          },
+          "code": "IGBBB",
+          "providerDescription": "Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "types": [
+            "RPT12",
+            "RPT17"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "90000",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "90200"
+            },
+            "high": {
+              "baseAmount": "175000",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "175200"
+            }
+          },
+          "code": "IGCOR",
+          "types": [
+            "RPT4",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "93500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "93700"
+            },
+            "high": {
+              "baseAmount": "178500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "178700"
+            }
+          },
+          "code": "IKAS1",
+          "providerDescription": "Save and Book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "98860",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "99060"
+            },
+            "high": {
+              "baseAmount": "110860",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "111060"
+            }
+          },
+          "code": "IKBB1",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 1000 IHG One Rewards Bonus Points per night awarded electronically upon completion of the stay.",
+          "customDisplay": "B",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "87875",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "88075"
+            },
+            "high": {
+              "baseAmount": "168625",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "168825"
+            }
+          },
+          "code": "IKM5K",
+          "providerDescription": "Includes room and 5000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "93100",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "93300"
+            },
+            "high": {
+              "baseAmount": "173850",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "174050"
+            }
+          },
+          "code": "IKME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards members. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "88825",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "89025"
+            },
+            "high": {
+              "baseAmount": "169575",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "169775"
+            }
+          },
+          "code": "IKME2",
+          "providerDescription": "More savings for IHG One Rewards members. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "85975",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "86175"
+            },
+            "high": {
+              "baseAmount": "166725",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "166925"
+            }
+          },
+          "code": "IKME3",
+          "providerDescription": "Offer includes a room and 1000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "93917",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "94117"
+            },
+            "high": {
+              "baseAmount": "105317",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "105517"
+            }
+          },
+          "code": "IKME4",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 1000 IHG One Rewards Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86450",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "86650"
+            },
+            "high": {
+              "baseAmount": "167200",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "167400"
+            }
+          },
+          "code": "IKME6",
+          "providerDescription": "Offer includes room and 2000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86925",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "87125"
+            },
+            "high": {
+              "baseAmount": "158175",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "158375"
+            }
+          },
+          "code": "IKME8",
+          "providerDescription": "Offer includes room and 3000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "93927",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "94127"
+            },
+            "high": {
+              "baseAmount": "105327",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "105527"
+            }
+          },
+          "code": "IKME9",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 3000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "90500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "90700"
+            },
+            "high": {
+              "baseAmount": "175500",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "175700"
+            }
+          },
+          "code": "IKPCM",
+          "providerDescription": "Includes room and 1000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "customDisplay": "B",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "135000",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "135200"
+            },
+            "high": {
+              "baseAmount": "185000",
+              "excludedTaxSubTotal": "200",
+              "amountAfterTax": "185200"
+            }
+          },
+          "code": "ISYHE",
+          "providerDescription": "Celebrate special occasions with our exclusive package. Enjoy a half bottle of champagne and a 12cm cake and breakfast for two. Share your preferred delivery time in advance for a seamless experience.",
+          "isPreferred": false
+        },
+        {
+          "code": "IVANI",
+          "isRewardNight": true,
+          "areAmountsConfidential": true,
+          "isPreferred": true
+        },
+        {
+          "code": "ID2G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ID3G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDCVG",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDIG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMFS",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKME7",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMES",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IVAN1",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN3",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN5",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN6",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN7",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IDCG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDDDD",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDJG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMA1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMBR",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME9",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMMA",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMME",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDSG2",
+          "customDisplay": "null",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ISGAS",
+          "isAvailable": false,
+          "isPreferred": false
+        }
+      ],
+      "brandCode": "ICAN",
+      "preferredRateAvailable": true,
+      "pmOptOutWeb": false,
+      "isoCountryCode": "JP",
+      "feeTaxDefinitions": [
+        {
+          "id": 0,
+          "code": "T0003",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PERSON",
+          "isIncluded": false,
+          "computationType": "FLAT",
+          "currency": "JPY",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": "City Tax 0JPY on net, per person, per night",
+          "otaCode": "FTT3",
+          "name": "City Tax",
+          "computationMode": "NET",
+          "values": [
+            {
+              "value": "0"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        },
+        {
+          "id": 1,
+          "code": "T0003",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PERSON",
+          "isIncluded": false,
+          "computationType": "FLAT",
+          "currency": "JPY",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": "City Tax 200JPY on net, per person, per night",
+          "otaCode": "FTT3",
+          "name": "City Tax",
+          "computationMode": "NET",
+          "values": [
+            {
+              "value": "200"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        },
+        {
+          "id": 2,
+          "code": "T0003",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PERSON",
+          "isIncluded": false,
+          "computationType": "FLAT",
+          "currency": "JPY",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": "City Tax 100JPY on net, per person, per night",
+          "otaCode": "FTT3",
+          "name": "City Tax",
+          "computationMode": "NET",
+          "values": [
+            {
+              "value": "100"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        }
+      ],
+      "allowMultiRoomFlow": true,
+      "maxMultiRoomsFlowQuantity": 9
+    },
+    {
+      "hotelMnemonic": "TYOHB",
+      "availabilityStatus": "OPEN",
+      "isCommissionable": "BOTH",
+      "rewardNightAvailable": true,
+      "lowestCashOnlyCost": {
+        "baseAmount": "68638",
+        "amountAfterTax": "68638",
+        "numberOfAvailableProducts": 9,
+        "feeTaxSubTotals": [
+          {
+            "amount": "8237",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "8237",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "5491",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "5491",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "highestCashOnlyCost": {
+        "baseAmount": "271000",
+        "amountAfterTax": "271000",
+        "numberOfAvailableProducts": 1,
+        "feeTaxSubTotals": [
+          {
+            "amount": "32520",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "32520",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "21680",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "21680",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lowestPointsOnlyCost": {
+        "points": 86000,
+        "originalPoints": 86000
+      },
+      "highestPointsOnlyCost": {
+        "points": 86000,
+        "originalPoints": 86000
+      },
+      "lowestPointsAndCashCost": {
+        "points": 6000,
+        "cash": 479.0,
+        "originalPoints": 6000,
+        "originalCash": 479.0
+      },
+      "highestPointsAndCashCost": {
+        "points": 76000,
+        "cash": 89.0,
+        "originalPoints": 76000,
+        "originalCash": 89.0
+      },
+      "arePackageRatesReturned": true,
+      "arePublicRatesIncludedIfNoAvail": false,
+      "themesAndElements": [
+        11,
+        2,
+        21,
+        22,
+        24,
+        5,
+        6,
+        9
+      ],
+      "attributeCodes": [
+        "CC010",
+        "HA060",
+        "NSMK",
+        "FD020",
+        "NA040",
+        "DB140",
+        "GA120",
+        "LA020",
+        "GA140",
+        "GA280",
+        "CG010",
+        "AB010"
+      ],
+      "propertyCurrency": "JPY",
+      "ratePlanDefinitions": [
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "72250",
+              "amountAfterTax": "72250"
+            },
+            "high": {
+              "baseAmount": "212250",
+              "amountAfterTax": "212250"
+            }
+          },
+          "code": "IDAS1",
+          "providerDescription": "Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "80750",
+              "amountAfterTax": "80750"
+            },
+            "high": {
+              "baseAmount": "213750",
+              "amountAfterTax": "213750"
+            }
+          },
+          "code": "IDME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards Members. Must be an IHG One Rewards Member to book. ",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "68638",
+              "amountAfterTax": "68638"
+            },
+            "high": {
+              "baseAmount": "201638",
+              "amountAfterTax": "201638"
+            }
+          },
+          "code": "IDME2",
+          "providerDescription": "Additional savings for IHG One Rewards members. Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "89200",
+              "amountAfterTax": "89200"
+            },
+            "high": {
+              "baseAmount": "229200",
+              "amountAfterTax": "229200"
+            }
+          },
+          "code": "IGBBB",
+          "providerDescription": "Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "types": [
+            "RPT12",
+            "RPT17"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "85000",
+              "amountAfterTax": "85000"
+            },
+            "high": {
+              "baseAmount": "225000",
+              "amountAfterTax": "225000"
+            }
+          },
+          "code": "IGCOR",
+          "types": [
+            "RPT4",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "76450",
+              "amountAfterTax": "76450"
+            },
+            "high": {
+              "baseAmount": "216450",
+              "amountAfterTax": "216450"
+            }
+          },
+          "code": "IKAS1",
+          "providerDescription": "Save and Book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "82660",
+              "amountAfterTax": "82660"
+            },
+            "high": {
+              "baseAmount": "215660",
+              "amountAfterTax": "215660"
+            }
+          },
+          "code": "IKM5K",
+          "providerDescription": "Includes room and 5000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "84740",
+              "amountAfterTax": "84740"
+            },
+            "high": {
+              "baseAmount": "217740",
+              "amountAfterTax": "217740"
+            }
+          },
+          "code": "IKME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards members. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "72628",
+              "amountAfterTax": "72628"
+            },
+            "high": {
+              "baseAmount": "205628",
+              "amountAfterTax": "205628"
+            }
+          },
+          "code": "IKME2",
+          "providerDescription": "More savings for IHG One Rewards members. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81235",
+              "amountAfterTax": "81235"
+            },
+            "high": {
+              "baseAmount": "214235",
+              "amountAfterTax": "214235"
+            }
+          },
+          "code": "IKME6",
+          "providerDescription": "Offer includes room and 2000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "85225",
+              "amountAfterTax": "85225"
+            },
+            "high": {
+              "baseAmount": "218225",
+              "amountAfterTax": "218225"
+            }
+          },
+          "code": "IKME7",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 2000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81710",
+              "amountAfterTax": "81710"
+            },
+            "high": {
+              "baseAmount": "214710",
+              "amountAfterTax": "214710"
+            }
+          },
+          "code": "IKME8",
+          "providerDescription": "Offer includes room and 3000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "85700",
+              "amountAfterTax": "85700"
+            },
+            "high": {
+              "baseAmount": "218700",
+              "amountAfterTax": "218700"
+            }
+          },
+          "code": "IKME9",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 3000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "88000",
+              "amountAfterTax": "88000"
+            },
+            "high": {
+              "baseAmount": "228000",
+              "amountAfterTax": "228000"
+            }
+          },
+          "code": "ISYHH",
+          "providerDescription": "Perfect for anniversaries and birthdays this plan includes anniversary cake and sparkling wine. The next morning enjoy a buffet breakfast at Chefs Live Kitchen on the 3rd floor. Guests staying in Club Lounge and Japanese lounge access rooms can enjoy breakfast in their respective lounges.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "97250",
+              "amountAfterTax": "97250"
+            },
+            "high": {
+              "baseAmount": "237250",
+              "amountAfterTax": "237250"
+            }
+          },
+          "code": "ISYHO",
+          "providerDescription": "Enjoy 30000JPY credit per night per room for In Room Dining Charge it to your room and the amount will be deducted upon checkout. Unused credit is non refundable. ",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "115000",
+              "amountAfterTax": "115000"
+            },
+            "high": {
+              "baseAmount": "255000",
+              "amountAfterTax": "255000"
+            }
+          },
+          "code": "ISYHT",
+          "providerDescription": "Enjoy a luxurious in room dinner with a stunning Tokyo Bay night view. Start with Champagne followed by four colorful appetizers a choice of main dish dessert and a drink. Stay in a Bath Bay View room for a special night with five exclusive benefits creating an unforgettable anniversary experience.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "134000",
+              "amountAfterTax": "134000"
+            },
+            "high": {
+              "baseAmount": "271000",
+              "amountAfterTax": "271000"
+            }
+          },
+          "code": "ISYHU",
+          "providerDescription": "Enjoy a guaranteed Bay View room overlooking Tokyo Bay. Savor a private in room dinner with a half bottle of Champagne. The menu includes five colorful appetizers lobster beef steak with truffle one of the worlds top three delicacies dessert and a drink. Breakfast is also served in your room.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "75250",
+              "amountAfterTax": "75250"
+            },
+            "high": {
+              "baseAmount": "215250",
+              "amountAfterTax": "215250"
+            }
+          },
+          "code": "ISYHV",
+          "providerDescription": "Available only to guests attending a wedding at the hotel. In Add a Special Request provide both families names and wedding date. Reservations require attendance confirmation. Stays may be up to 3 nights including the night before or after.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "90250",
+              "amountAfterTax": "90250"
+            },
+            "high": {
+              "baseAmount": "230250",
+              "amountAfterTax": "230250"
+            }
+          },
+          "code": "ISYHW",
+          "providerDescription": "Enjoy 10000JPY credit per night per room for In Room Dining Charge it to your room and the amount will be deducted upon checkout. Unused credit is non refundable. ",
+          "isPreferred": false
+        },
+        {
+          "code": "IVANI",
+          "isRewardNight": true,
+          "areAmountsConfidential": true,
+          "isPreferred": true
+        },
+        {
+          "code": "ID2G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ID3G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDCVG",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDIG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMFS",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMES",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IVAN1",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN3",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN5",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN6",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN7",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IDCG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDDDD",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDJG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMA1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMBR",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME9",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMMA",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMME",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDSG2",
+          "customDisplay": "null",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ISGAS",
+          "isAvailable": false,
+          "isPreferred": false
+        }
+      ],
+      "brandCode": "ICON",
+      "preferredRateAvailable": true,
+      "pmOptOutWeb": false,
+      "isoCountryCode": "JP",
+      "feeTaxDefinitions": [
+        {
+          "id": 0,
+          "description": "10 PCT VAT/GST. 200JPY Adtl Tokyo City tax Per Guest Per Night Not Incl in rate",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 10% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT17",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "10"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        },
+        {
+          "id": 1,
+          "description": "A 15% service charge applies to food, venues/banquet rooms, drinks.",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 15% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT14",
+          "longDescription": "*[CHILD POLICY]Children aged 12 or under can stay with you in the same bed. However, children`s breakfast is not included in the breakfast-inclusive package and will be subject to an additional charge. Please add children aged 13 or above to the number of Adults in the reservation. For reservations including Club Lounge or Nagomi Lounge access, additional charges will apply for children.",
+          "name": "upcoming",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "15"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "FEE"
+        }
+      ],
+      "allowMultiRoomFlow": true,
+      "maxMultiRoomsFlowQuantity": 9
+    },
+    {
+      "hotelMnemonic": "TYOSJ",
+      "availabilityStatus": "OPEN",
+      "isCommissionable": "BOTH",
+      "rewardNightAvailable": true,
+      "lowestCashOnlyCost": {
+        "baseAmount": "71345",
+        "amountAfterTax": "71345",
+        "numberOfAvailableProducts": 1,
+        "feeTaxSubTotals": [
+          {
+            "amount": "8561",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "8561",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "5708",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "5708",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "highestCashOnlyCost": {
+        "baseAmount": "435100",
+        "amountAfterTax": "435100",
+        "ratePlanType": "RPT11",
+        "numberOfAvailableProducts": 1,
+        "feeTaxSubTotals": [
+          {
+            "amount": "52212",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "52212",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "34808",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "34808",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lowestPointsOnlyCost": {
+        "points": 89000,
+        "originalPoints": 89000
+      },
+      "highestPointsOnlyCost": {
+        "points": 89000,
+        "originalPoints": 89000
+      },
+      "lowestPointsAndCashCost": {
+        "points": 9000,
+        "cash": 479.0,
+        "originalPoints": 9000,
+        "originalCash": 479.0
+      },
+      "highestPointsAndCashCost": {
+        "points": 79000,
+        "cash": 89.0,
+        "originalPoints": 79000,
+        "originalCash": 89.0
+      },
+      "arePackageRatesReturned": true,
+      "arePublicRatesIncludedIfNoAvail": false,
+      "themesAndElements": [
+        17,
+        2,
+        5
+      ],
+      "attributeCodes": [
+        "MA010",
+        "CC040",
+        "GA120",
+        "HA060",
+        "LA030",
+        "NSMK",
+        "GA190",
+        "AC050",
+        "CG010",
+        "FD010",
+        "AB010"
+      ],
+      "propertyCurrency": "JPY",
+      "ratePlanDefinitions": [
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "100100",
+              "amountAfterTax": "100100"
+            },
+            "high": {
+              "baseAmount": "435100",
+              "amountAfterTax": "435100"
+            }
+          },
+          "code": "IBDNG",
+          "providerDescription": "Fully flexible rate includes breakfast and three course dinner from set menu or buffet in a designated hotel restaurant for one or two resident adults sharing a room.  Supplemental fee for additional guests. Room service may incur an additional supplement.",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "75100",
+              "amountAfterTax": "75100"
+            },
+            "high": {
+              "baseAmount": "410100",
+              "amountAfterTax": "410100"
+            }
+          },
+          "code": "IDAS1",
+          "providerDescription": "Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "79800",
+              "amountAfterTax": "79800"
+            },
+            "high": {
+              "baseAmount": "398050",
+              "amountAfterTax": "398050"
+            }
+          },
+          "code": "IDME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards Members. Must be an IHG One Rewards Member to book. ",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "71345",
+              "amountAfterTax": "71345"
+            },
+            "high": {
+              "baseAmount": "389595",
+              "amountAfterTax": "389595"
+            }
+          },
+          "code": "IDME2",
+          "providerDescription": "Additional savings for IHG One Rewards members. Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "89500",
+              "amountAfterTax": "89500"
+            },
+            "high": {
+              "baseAmount": "424500",
+              "amountAfterTax": "424500"
+            }
+          },
+          "code": "IGBBB",
+          "providerDescription": "Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "types": [
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "84000",
+              "amountAfterTax": "84000"
+            },
+            "high": {
+              "baseAmount": "419000",
+              "amountAfterTax": "419000"
+            }
+          },
+          "code": "IGCOR",
+          "providerDescription": "BEST AVAILABLE RATE",
+          "types": [
+            "RPT4",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "80600",
+              "amountAfterTax": "80600"
+            },
+            "high": {
+              "baseAmount": "415600",
+              "amountAfterTax": "415600"
+            }
+          },
+          "code": "IKAS1",
+          "providerDescription": "Save and Book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81748",
+              "amountAfterTax": "81748"
+            },
+            "high": {
+              "baseAmount": "399998",
+              "amountAfterTax": "399998"
+            }
+          },
+          "code": "IKM5K",
+          "providerDescription": "Includes room and 5000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "85025",
+              "amountAfterTax": "85025"
+            },
+            "high": {
+              "baseAmount": "403275",
+              "amountAfterTax": "403275"
+            }
+          },
+          "code": "IKME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards members. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "76570",
+              "amountAfterTax": "76570"
+            },
+            "high": {
+              "baseAmount": "394820",
+              "amountAfterTax": "394820"
+            }
+          },
+          "code": "IKME2",
+          "providerDescription": "More savings for IHG One Rewards members. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "80323",
+              "amountAfterTax": "80323"
+            },
+            "high": {
+              "baseAmount": "398573",
+              "amountAfterTax": "398573"
+            }
+          },
+          "code": "IKME3",
+          "providerDescription": "Offer includes a room and 1000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "80798",
+              "amountAfterTax": "80798"
+            },
+            "high": {
+              "baseAmount": "399048",
+              "amountAfterTax": "399048"
+            }
+          },
+          "code": "IKME6",
+          "providerDescription": "Offer includes room and 2000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86659",
+              "amountAfterTax": "86659"
+            },
+            "high": {
+              "baseAmount": "404909",
+              "amountAfterTax": "404909"
+            }
+          },
+          "code": "IKME7",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 2000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81273",
+              "amountAfterTax": "81273"
+            },
+            "high": {
+              "baseAmount": "399523",
+              "amountAfterTax": "399523"
+            }
+          },
+          "code": "IKME8",
+          "providerDescription": "Offer includes room and 3000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "87475",
+              "amountAfterTax": "87475"
+            },
+            "high": {
+              "baseAmount": "405725",
+              "amountAfterTax": "405725"
+            }
+          },
+          "code": "IKME9",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 3000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "84550",
+              "amountAfterTax": "84550"
+            },
+            "high": {
+              "baseAmount": "419550",
+              "amountAfterTax": "419550"
+            }
+          },
+          "code": "IKPCM",
+          "providerDescription": "Includes room and 1000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "customDisplay": "B",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "97100",
+              "amountAfterTax": "97100"
+            },
+            "high": {
+              "baseAmount": "423100",
+              "amountAfterTax": "423100"
+            }
+          },
+          "code": "IKPET",
+          "providerDescription": "Bring your furry friend. Our Pet Getaway Package includes pet amenities 10000 yen dining credit and complimentary breakfast at District. Up to one pet per person.\n",
+          "types": [
+            "RPT11"
+          ],
+          "isPreferred": false
+        },
+        {
+          "code": "IVANI",
+          "isRewardNight": true,
+          "areAmountsConfidential": true,
+          "isPreferred": true
+        },
+        {
+          "code": "ID2G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ID3G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDCVG",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDIG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMFS",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMES",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IVAN1",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN3",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN5",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN6",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN7",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IDCG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDDDD",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDJG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMA1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMBR",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME9",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMMA",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMME",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDSG2",
+          "customDisplay": "null",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ISGAS",
+          "isAvailable": false,
+          "isPreferred": false
+        }
+      ],
+      "brandCode": "KIKI",
+      "preferredRateAvailable": true,
+      "pmOptOutWeb": false,
+      "isoCountryCode": "JP",
+      "feeTaxDefinitions": [
+        {
+          "id": 0,
+          "description": "Service Charge is included in the Room Charge.",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 15% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT14",
+          "longDescription": "・常設ベッドでの添い寝の場合、12歳以下のお子さまは無料でご宿泊いただけます。ただし、お食事付きプランの場合は、料金に添い寝のお子様のお食事代は含まれません。13歳以上のお子様は、大人人数に含めてご予約ください。\n・東京都宿泊税として、1名様1泊につき200円を申し受けます。また、条例の改定により、2027年4月1日より宿泊料金の3％を申し受けます。1人1泊 13,000円未満の場合は課税されません。表示料金には宿泊税は含まれておらず、ホテルにて別途お支払いいただきます。\n*Kids stay free up to the age of 12 in existing bedding. In case of a meal plan, the cost of the meal for the child is not included in the package. Please add any child aged 13 or above to the number of Adults in the reservation.\n*The total rate is subject to 200 JPY Tokyo Accommodation Tax per person, per night. Effective April 1, 2027, in accordance with the revised Tokyo Metropolitan Government regulations, an accommodation tax of 3% of the room rate (excluding tax) will apply to room rates of 13,000 JPY or more per person, per night. The tax is not included in the total rate and will be collected at the hotel.",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "15"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "FEE"
+        },
+        {
+          "id": 1,
+          "description": "Consumption Tax and 200 JPY City Tax NOT included in rate",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PERSON",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 10% per guest night included in rate effective March 10, 2027 through 11 March, 2027",
+          "otaCode": "FTT17",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "10"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        }
+      ],
+      "allowMultiRoomFlow": true,
+      "maxMultiRoomsFlowQuantity": 9
+    },
+    {
+      "hotelMnemonic": "HNDSH",
+      "availabilityStatus": "OPEN",
+      "isCommissionable": "BOTH",
+      "rewardNightAvailable": true,
+      "lowestCashOnlyCost": {
+        "baseAmount": "74908",
+        "amountAfterTax": "74908",
+        "numberOfAvailableProducts": 9,
+        "feeTaxSubTotals": [
+          {
+            "amount": "8989",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "8989",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "5993",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "5993",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "highestCashOnlyCost": {
+        "baseAmount": "145000",
+        "amountAfterTax": "145000",
+        "ratePlanType": "RPT11",
+        "numberOfAvailableProducts": 4,
+        "feeTaxSubTotals": [
+          {
+            "amount": "17400",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "17400",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "11600",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "11600",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lowestPointsOnlyCost": {
+        "points": 91000,
+        "originalPoints": 91000
+      },
+      "highestPointsOnlyCost": {
+        "points": 91000,
+        "originalPoints": 91000
+      },
+      "lowestPointsAndCashCost": {
+        "points": 21000,
+        "cash": 439.0,
+        "originalPoints": 21000,
+        "originalCash": 439.0
+      },
+      "highestPointsAndCashCost": {
+        "points": 81000,
+        "cash": 89.0,
+        "originalPoints": 81000,
+        "originalCash": 89.0
+      },
+      "arePackageRatesReturned": true,
+      "arePublicRatesIncludedIfNoAvail": false,
+      "themesAndElements": [
+        19,
+        2,
+        21,
+        22,
+        5
+      ],
+      "attributeCodes": [
+        "CC020",
+        "CD010",
+        "HA060",
+        "NSMK",
+        "GA190",
+        "IA060",
+        "IA050",
+        "DD010",
+        "LA020",
+        "GA140",
+        "AB010",
+        "AB020"
+      ],
+      "propertyCurrency": "JPY",
+      "ratePlanDefinitions": [
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "109000",
+              "amountAfterTax": "109000"
+            },
+            "high": {
+              "baseAmount": "145000",
+              "amountAfterTax": "145000"
+            }
+          },
+          "code": "IBDNG",
+          "providerDescription": "Fully flexible rate includes breakfast and three course dinner from set menu or buffet in a designated hotel restaurant for one or two resident adults sharing a room.  Supplemental fee for additional guests. Room service may incur an additional supplement.",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "78850",
+              "amountAfterTax": "78850"
+            },
+            "high": {
+              "baseAmount": "114850",
+              "amountAfterTax": "114850"
+            }
+          },
+          "code": "IDAS1",
+          "providerDescription": "Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "78850",
+              "amountAfterTax": "78850"
+            },
+            "high": {
+              "baseAmount": "113050",
+              "amountAfterTax": "113050"
+            }
+          },
+          "code": "IDME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards Members. Must be an IHG One Rewards Member to book. ",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "74908",
+              "amountAfterTax": "74908"
+            },
+            "high": {
+              "baseAmount": "109108",
+              "amountAfterTax": "109108"
+            }
+          },
+          "code": "IDME2",
+          "providerDescription": "Additional savings for IHG One Rewards members. Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "91000",
+              "amountAfterTax": "91000"
+            },
+            "high": {
+              "baseAmount": "127000",
+              "amountAfterTax": "127000"
+            }
+          },
+          "code": "IGBBB",
+          "providerDescription": "Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "types": [
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "83000",
+              "amountAfterTax": "83000"
+            },
+            "high": {
+              "baseAmount": "119000",
+              "amountAfterTax": "119000"
+            }
+          },
+          "code": "IGCOR",
+          "providerDescription": "BEST AVAILABLE RATE",
+          "types": [
+            "RPT4",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86850",
+              "amountAfterTax": "86850"
+            },
+            "high": {
+              "baseAmount": "122850",
+              "amountAfterTax": "122850"
+            }
+          },
+          "code": "IKAS1",
+          "providerDescription": "Save and Book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "92000",
+              "amountAfterTax": "92000"
+            },
+            "high": {
+              "baseAmount": "128000",
+              "amountAfterTax": "128000"
+            }
+          },
+          "code": "IKBB1",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 1000 IHG One Rewards Bonus Points per night awarded electronically upon completion of the stay.",
+          "customDisplay": "B",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "92700",
+              "amountAfterTax": "92700"
+            },
+            "high": {
+              "baseAmount": "125100",
+              "amountAfterTax": "125100"
+            }
+          },
+          "code": "IKFBP",
+          "providerDescription": "Book early and enjoy a better deal with our Half Board Package inclusive of breakfast buffet and a 3 course dinner for two adults. Savor a unique gourmet journey at Gallery 11 where culinary artistry and the vibrant essence of Shibuya intertwine in every bite.",
+          "types": [
+            "RPT11"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "83030",
+              "amountAfterTax": "83030"
+            },
+            "high": {
+              "baseAmount": "117230",
+              "amountAfterTax": "117230"
+            }
+          },
+          "code": "IKM5K",
+          "providerDescription": "Includes room and 5000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86450",
+              "amountAfterTax": "86450"
+            },
+            "high": {
+              "baseAmount": "120650",
+              "amountAfterTax": "120650"
+            }
+          },
+          "code": "IKME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards members. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "82508",
+              "amountAfterTax": "82508"
+            },
+            "high": {
+              "baseAmount": "116708",
+              "amountAfterTax": "116708"
+            }
+          },
+          "code": "IKME2",
+          "providerDescription": "More savings for IHG One Rewards members. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "79800",
+              "amountAfterTax": "79800"
+            },
+            "high": {
+              "baseAmount": "114000",
+              "amountAfterTax": "114000"
+            }
+          },
+          "code": "IKME3",
+          "providerDescription": "Offer includes a room and 1000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "87400",
+              "amountAfterTax": "87400"
+            },
+            "high": {
+              "baseAmount": "121600",
+              "amountAfterTax": "121600"
+            }
+          },
+          "code": "IKME4",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 1000 IHG One Rewards Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "80655",
+              "amountAfterTax": "80655"
+            },
+            "high": {
+              "baseAmount": "114855",
+              "amountAfterTax": "114855"
+            }
+          },
+          "code": "IKME6",
+          "providerDescription": "Offer includes room and 2000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "customDisplay": "B",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "88255",
+              "amountAfterTax": "88255"
+            },
+            "high": {
+              "baseAmount": "122455",
+              "amountAfterTax": "122455"
+            }
+          },
+          "code": "IKME7",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 2000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "customDisplay": "B",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81415",
+              "amountAfterTax": "81415"
+            },
+            "high": {
+              "baseAmount": "115615",
+              "amountAfterTax": "115615"
+            }
+          },
+          "code": "IKME8",
+          "providerDescription": "Offer includes room and 3000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "customDisplay": "B",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "89015",
+              "amountAfterTax": "89015"
+            },
+            "high": {
+              "baseAmount": "123215",
+              "amountAfterTax": "123215"
+            }
+          },
+          "code": "IKME9",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 3000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "84000",
+              "amountAfterTax": "84000"
+            },
+            "high": {
+              "baseAmount": "120000",
+              "amountAfterTax": "120000"
+            }
+          },
+          "code": "IKPCM",
+          "providerDescription": "Includes room and 1000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.\n",
+          "customDisplay": "B",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "99350",
+              "amountAfterTax": "99350"
+            },
+            "high": {
+              "baseAmount": "125350",
+              "amountAfterTax": "125350"
+            }
+          },
+          "code": "ISHD8",
+          "providerDescription": "Premium Rooms offer an open view of the Shibuya cityscape and a calm comfortable atmosphere located on the upper floors. Book now to get breakfast for two and 5000 JPY worth of dining credits to make the most of your Premium Stay at Shibuya with great food and experiences.",
+          "types": [
+            "RPT11"
+          ],
+          "isPreferred": false
+        },
+        {
+          "code": "IVANI",
+          "isRewardNight": true,
+          "areAmountsConfidential": true,
+          "isPreferred": true
+        },
+        {
+          "code": "ID2G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ID3G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDCVG",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDIG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMFS",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMES",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IVAN1",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN3",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN5",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN6",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN7",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IDCG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDDDD",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDJG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMA1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMBR",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME9",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMMA",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMME",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDSG2",
+          "customDisplay": "null",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ISGAS",
+          "isAvailable": false,
+          "isPreferred": false
+        }
+      ],
+      "brandCode": "INDG",
+      "preferredRateAvailable": true,
+      "pmOptOutWeb": false,
+      "isoCountryCode": "JP",
+      "feeTaxDefinitions": [
+        {
+          "id": 0,
+          "description": "15 Pct Service Charge.",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 15% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT14",
+          "longDescription": "15% Service Charge included in rate.\nPremium room stays with more than 2 adults require an extra bed.\nExtra bed is not included in the rate and an extra fee of 12,650 JPY per night will apply upon arrival.\nNot all room types can accommodate an extra bed, and availability is limited. We kindly recommend inquiring in advance prior to your arrival.\nChildren aged 13 and over must be booked as adults.\nBuffet breakfast is free for children 0-5 years old and 50% discount for 6-12 years old.\nFor meal-inclusive rates, the cost of meals for children is not included.\nThe total rate is subject to 200JPY Tokyo Accommodation Tax per person, per night. Effective April 1, 2027, in accordance with the revised Tokyo Metropolitan Government regulations, an accommodation tax of 3% of the room rate (excluding tax) will apply to room rates of JPY 13,000 or more per person, per night.",
+          "name": "upcoming",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "15"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "FEE"
+        },
+        {
+          "id": 1,
+          "description": "10 Pct Room VAT. JPY200 City Tax per guest per night not included in the rate.",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 10% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT17",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "10"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        }
+      ],
+      "allowMultiRoomFlow": true,
+      "maxMultiRoomsFlowQuantity": 9
+    },
+    {
+      "hotelMnemonic": "TYOSE",
+      "availabilityStatus": "OPEN",
+      "isCommissionable": "BOTH",
+      "rewardNightAvailable": true,
+      "lowestCashOnlyCost": {
+        "baseAmount": "77520",
+        "amountAfterTax": "77520",
+        "numberOfAvailableProducts": 7,
+        "feeTaxSubTotals": [
+          {
+            "amount": "9302",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "9302",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "6202",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "6202",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "highestCashOnlyCost": {
+        "baseAmount": "224500",
+        "amountAfterTax": "224500",
+        "ratePlanType": "RPT11",
+        "numberOfAvailableProducts": 1,
+        "feeTaxSubTotals": [
+          {
+            "amount": "26940",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "26940",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "17960",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "17960",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lowestPointsOnlyCost": {
+        "points": 87000,
+        "originalPoints": 87000
+      },
+      "highestPointsOnlyCost": {
+        "points": 87000,
+        "originalPoints": 87000
+      },
+      "lowestPointsAndCashCost": {
+        "points": 7000,
+        "cash": 479.0,
+        "originalPoints": 7000,
+        "originalCash": 479.0
+      },
+      "highestPointsAndCashCost": {
+        "points": 77000,
+        "cash": 89.0,
+        "originalPoints": 77000,
+        "originalCash": 89.0
+      },
+      "arePackageRatesReturned": true,
+      "arePublicRatesIncludedIfNoAvail": false,
+      "themesAndElements": [
+        18,
+        2,
+        5,
+        7
+      ],
+      "attributeCodes": [
+        "CC010",
+        "HA060",
+        "NSMK",
+        "GA290",
+        "FD010",
+        "IA060",
+        "IA050",
+        "DD010",
+        "GA130",
+        "GA120",
+        "GA140",
+        "LA030",
+        "FD170",
+        "AB040",
+        "AC050",
+        "CG010",
+        "CH010",
+        "AB010"
+      ],
+      "propertyCurrency": "JPY",
+      "ratePlanDefinitions": [
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "104400",
+              "amountAfterTax": "104400"
+            },
+            "high": {
+              "baseAmount": "119400",
+              "amountAfterTax": "119400"
+            }
+          },
+          "code": "IBDNG",
+          "providerDescription": "Fully flexible rate includes breakfast and three course dinner from set menu or buffet in a designated hotel restaurant for one or two resident adults sharing a room.  Supplemental fee for additional guests. Room service may incur an additional supplement.",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81600",
+              "amountAfterTax": "81600"
+            },
+            "high": {
+              "baseAmount": "214600",
+              "amountAfterTax": "214600"
+            }
+          },
+          "code": "IDAS1",
+          "providerDescription": "Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86450",
+              "amountAfterTax": "86450"
+            },
+            "high": {
+              "baseAmount": "212800",
+              "amountAfterTax": "212800"
+            }
+          },
+          "code": "IDME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards Members. Must be an IHG One Rewards Member to book. ",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "77520",
+              "amountAfterTax": "77520"
+            },
+            "high": {
+              "baseAmount": "203870",
+              "amountAfterTax": "203870"
+            }
+          },
+          "code": "IDME2",
+          "providerDescription": "Additional savings for IHG One Rewards members. Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "95400",
+              "amountAfterTax": "95400"
+            },
+            "high": {
+              "baseAmount": "178400",
+              "amountAfterTax": "178400"
+            }
+          },
+          "code": "IGBBB",
+          "providerDescription": "Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "types": [
+            "RPT12",
+            "RPT17"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "91000",
+              "amountAfterTax": "91000"
+            },
+            "high": {
+              "baseAmount": "224000",
+              "amountAfterTax": "224000"
+            }
+          },
+          "code": "IGCOR",
+          "providerDescription": "BEST FLEXIBLE RATE",
+          "types": [
+            "RPT4",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86000",
+              "amountAfterTax": "86000"
+            },
+            "high": {
+              "baseAmount": "219000",
+              "amountAfterTax": "219000"
+            }
+          },
+          "code": "IKAS1",
+          "providerDescription": "Save and Book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "90630",
+              "amountAfterTax": "90630"
+            },
+            "high": {
+              "baseAmount": "169480",
+              "amountAfterTax": "169480"
+            }
+          },
+          "code": "IKME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards members. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "81700",
+              "amountAfterTax": "81700"
+            },
+            "high": {
+              "baseAmount": "208050",
+              "amountAfterTax": "208050"
+            }
+          },
+          "code": "IKME2",
+          "providerDescription": "More savings for IHG One Rewards members. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "86925",
+              "amountAfterTax": "86925"
+            },
+            "high": {
+              "baseAmount": "213275",
+              "amountAfterTax": "213275"
+            }
+          },
+          "code": "IKME3",
+          "providerDescription": "Offer includes a room and 1000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "87400",
+              "amountAfterTax": "87400"
+            },
+            "high": {
+              "baseAmount": "213750",
+              "amountAfterTax": "213750"
+            }
+          },
+          "code": "IKME6",
+          "providerDescription": "Offer includes room and 2000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "95114",
+              "amountAfterTax": "95114"
+            },
+            "high": {
+              "baseAmount": "114114",
+              "amountAfterTax": "114114"
+            }
+          },
+          "code": "IKME7",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 2000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "87875",
+              "amountAfterTax": "87875"
+            },
+            "high": {
+              "baseAmount": "214225",
+              "amountAfterTax": "214225"
+            }
+          },
+          "code": "IKME8",
+          "providerDescription": "Offer includes room and 3000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "93080",
+              "amountAfterTax": "93080"
+            },
+            "high": {
+              "baseAmount": "171930",
+              "amountAfterTax": "171930"
+            }
+          },
+          "code": "IKME9",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 3000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "91500",
+              "amountAfterTax": "91500"
+            },
+            "high": {
+              "baseAmount": "224500",
+              "amountAfterTax": "224500"
+            }
+          },
+          "code": "IKPCM",
+          "providerDescription": "Includes room and 1000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "customDisplay": "B",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "103400",
+              "amountAfterTax": "103400"
+            },
+            "high": {
+              "baseAmount": "108400",
+              "amountAfterTax": "108400"
+            }
+          },
+          "code": "ISYHE",
+          "providerDescription": "Create unforgettable family memories with our Family Staycation package as you watch trains from your room. Seek unique ones like the famed Doctor Yellow or sketch your favorite train. Exclusive perks include a guaranteed Train View with kid friendly amenities and free breakfast for kids under 12.",
+          "isPreferred": false
+        },
+        {
+          "code": "IVANI",
+          "isRewardNight": true,
+          "areAmountsConfidential": true,
+          "isPreferred": true
+        },
+        {
+          "code": "ID2G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ID3G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDCVG",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDIG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMFS",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKM5K",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMES",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IVAN1",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN3",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN5",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN6",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN7",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IDCG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDDDD",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDJG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMA1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMBR",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME9",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMMA",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMME",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDSG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ISGAS",
+          "isAvailable": false,
+          "isPreferred": false
+        }
+      ],
+      "brandCode": "ICON",
+      "preferredRateAvailable": true,
+      "pmOptOutWeb": false,
+      "isoCountryCode": "JP",
+      "feeTaxDefinitions": [
+        {
+          "id": 0,
+          "description": "Consumption Tax and 200.00 JPY Not Included in the rate per guest per nt",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 10% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT17",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "10"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        },
+        {
+          "id": 1,
+          "description": "15% Service Charge",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 15% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT14",
+          "longDescription": "・大人3名様でご利用の場合、1泊につき5,000円のエキストラベッド代を現地にて申し受けます。エキストラベッドには限りがございますので、事前にホテルまでお問い合わせください。\n・常設ベッドでの添い寝は、12歳以下のお子さまは無料でご利用いただけます。お食事付きプランの場合、添い寝のお子さまのお食事代は含まれておりません。13歳以上のお子さまは大人としてご予約ください。\n・クラブインターコンチネンタルラウンジはお子さまもご利用いただけますが、3歳以下は無料、4～6歳は1泊5,000円、7～12歳は1泊8,000円を別途申し受けます。\n・ご宿泊に応じて、1泊お一人様あたり200円の東京都宿泊税を申し受けます。表示される合計金額には宿泊税は含まれておりませんので、あらかじめご了承ください。\n*For reservations of three adults, an extra bed fee of 5,000 JPY per night will be charged at the hotel. Extra beds are subject to availability; please inquire at the time of booking.\n*Children aged 12 and under stay free when sharing existing bedding. For meal-inclusive plans, meals for children sharing existing bedding are not included in the package. Guests aged 13 and above must be counted as adults in the reservation.\n*Children are welcome to access the Club InterContinental Lounge, with fees of 5,000 JPY for ages 4–6 and 8,000 JPY for ages 7–12 per night, while ages 3 and under are free.\n*All stays are subject to a Tokyo Accommodation Tax of 200 JPY per person, per night, which is not included in the displayed room rate.",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "15"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "FEE"
+        }
+      ],
+      "allowMultiRoomFlow": true,
+      "maxMultiRoomsFlowQuantity": 9
+    },
+    {
+      "hotelMnemonic": "TYOTS",
+      "availabilityStatus": "OPEN",
+      "isCommissionable": "BOTH",
+      "rewardNightAvailable": true,
+      "lowestCashOnlyCost": {
+        "baseAmount": "40375",
+        "amountAfterTax": "40375",
+        "numberOfAvailableProducts": 9,
+        "feeTaxSubTotals": [
+          {
+            "amount": "4267",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "4267",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "3283",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "3283",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "highestCashOnlyCost": {
+        "baseAmount": "93300",
+        "amountAfterTax": "93300",
+        "ratePlanType": "RPT12",
+        "numberOfAvailableProducts": 3,
+        "feeTaxSubTotals": [
+          {
+            "amount": "9861",
+            "otaCodeType": "FEE",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "9861",
+                "feeTaxDefIds": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "amount": "7585",
+            "otaCodeType": "TAX",
+            "isIncludedInRate": true,
+            "feeTaxGroups": [
+              {
+                "amount": "7585",
+                "feeTaxDefIds": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "lowestPointsOnlyCost": {
+        "points": 55000,
+        "originalPoints": 55000
+      },
+      "highestPointsOnlyCost": {
+        "points": 55000,
+        "originalPoints": 55000
+      },
+      "lowestPointsAndCashCost": {
+        "points": 15000,
+        "cash": 249.0,
+        "originalPoints": 15000,
+        "originalCash": 249.0
+      },
+      "highestPointsAndCashCost": {
+        "points": 45000,
+        "cash": 82.0,
+        "originalPoints": 45000,
+        "originalCash": 82.0
+      },
+      "arePackageRatesReturned": true,
+      "arePublicRatesIncludedIfNoAvail": false,
+      "themesAndElements": [
+        2
+      ],
+      "attributeCodes": [
+        "DB140",
+        "HA050",
+        "KA010",
+        "NSMK",
+        "CG010",
+        "FD010",
+        "AB010"
+      ],
+      "propertyCurrency": "JPY",
+      "ratePlanDefinitions": [
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "42500",
+              "amountAfterTax": "42500"
+            },
+            "high": {
+              "baseAmount": "82500",
+              "amountAfterTax": "82500"
+            }
+          },
+          "code": "IDAS1",
+          "providerDescription": "Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "47500",
+              "amountAfterTax": "47500"
+            },
+            "high": {
+              "baseAmount": "85500",
+              "amountAfterTax": "85500"
+            }
+          },
+          "code": "IDME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards Members. Must be an IHG One Rewards Member to book. ",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "40375",
+              "amountAfterTax": "40375"
+            },
+            "high": {
+              "baseAmount": "78375",
+              "amountAfterTax": "78375"
+            }
+          },
+          "code": "IDME2",
+          "providerDescription": "Additional savings for IHG One Rewards members. Save and book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. 1st night charge will be due if cancelled within 30 days of your stay.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "53300",
+              "amountAfterTax": "53300"
+            },
+            "high": {
+              "baseAmount": "93300",
+              "amountAfterTax": "93300"
+            }
+          },
+          "code": "IGBBB",
+          "providerDescription": "Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "types": [
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "50000",
+              "amountAfterTax": "50000"
+            },
+            "high": {
+              "baseAmount": "90000",
+              "amountAfterTax": "90000"
+            }
+          },
+          "code": "IGCOR",
+          "providerDescription": "BEST AVAILABLE RATE\n",
+          "types": [
+            "RPT4",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "45800",
+              "amountAfterTax": "45800"
+            },
+            "high": {
+              "baseAmount": "85800",
+              "amountAfterTax": "85800"
+            }
+          },
+          "code": "IKAS1",
+          "providerDescription": "Save and Book with confidence. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "49875",
+              "amountAfterTax": "49875"
+            },
+            "high": {
+              "baseAmount": "87875",
+              "amountAfterTax": "87875"
+            }
+          },
+          "code": "IKM5K",
+          "providerDescription": "Includes room and 5000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "50635",
+              "amountAfterTax": "50635"
+            },
+            "high": {
+              "baseAmount": "88635",
+              "amountAfterTax": "88635"
+            }
+          },
+          "code": "IKME0",
+          "providerDescription": "Exclusive savings for our IHG One Rewards members. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "43510",
+              "amountAfterTax": "43510"
+            },
+            "high": {
+              "baseAmount": "81510",
+              "amountAfterTax": "81510"
+            }
+          },
+          "code": "IKME2",
+          "providerDescription": "More savings for IHG One Rewards members. No deposit required. Fully cancellable up to 30 days prior to arrival. A 1st night charge will be due if cancelled within 30 days. Enjoy daily breakfast for each registered adult included in the reservation. Supplemental fees may apply for additional guests.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "47975",
+              "amountAfterTax": "47975"
+            },
+            "high": {
+              "baseAmount": "85975",
+              "amountAfterTax": "85975"
+            }
+          },
+          "code": "IKME3",
+          "providerDescription": "Offer includes a room and 1000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "48450",
+              "amountAfterTax": "48450"
+            },
+            "high": {
+              "baseAmount": "86450",
+              "amountAfterTax": "86450"
+            }
+          },
+          "code": "IKME6",
+          "providerDescription": "Offer includes room and 2000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "51115",
+              "amountAfterTax": "51115"
+            },
+            "high": {
+              "baseAmount": "89115",
+              "amountAfterTax": "89115"
+            }
+          },
+          "code": "IKME7",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 2000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "48925",
+              "amountAfterTax": "48925"
+            },
+            "high": {
+              "baseAmount": "86925",
+              "amountAfterTax": "86925"
+            }
+          },
+          "code": "IKME8",
+          "providerDescription": "Offer includes room and 3000 IHG One Rewards points per night. Bonus will be fulfilled electronically.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "51585",
+              "amountAfterTax": "51585"
+            },
+            "high": {
+              "baseAmount": "89585",
+              "amountAfterTax": "89585"
+            }
+          },
+          "code": "IKME9",
+          "providerDescription": "Full breakfast daily for up to two adults sharing a room. Supplemental fee for additional guests. Plus 3000 Bonus Points per night awarded electronically upon completion of the stay. Exclusive savings for our IHG One Rewards members.",
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "50500",
+              "amountAfterTax": "50500"
+            },
+            "high": {
+              "baseAmount": "90500",
+              "amountAfterTax": "90500"
+            }
+          },
+          "code": "IKPCM",
+          "providerDescription": "Includes room and 1000 IHG One Rewards bonus points per night. If you collect miles with participating airlines points convert into miles. Bonus will be fulfilled electronically.",
+          "customDisplay": "B",
+          "types": [
+            "RPT11",
+            "RPT12"
+          ],
+          "isPreferred": false
+        },
+        {
+          "rateRange": {
+            "low": {
+              "baseAmount": "49500",
+              "amountAfterTax": "49500"
+            },
+            "high": {
+              "baseAmount": "89500",
+              "amountAfterTax": "89500"
+            }
+          },
+          "code": "ISYHO",
+          "providerDescription": "Inclusive of Room and breakfast and the access to the Library Lounge. At the Lounge you can enjoy reading variety of 25000 books with some soft drinks and snacks as much as you want. Lounge access is limited to the duration of your stay from check in to check out.",
+          "isPreferred": false
+        },
+        {
+          "code": "IVANI",
+          "isRewardNight": true,
+          "areAmountsConfidential": true,
+          "isPreferred": true
+        },
+        {
+          "code": "ID2G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ID3G1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDCVG",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDIG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMFS",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMES",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IVAN1",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN3",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN5",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN6",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IVAN7",
+          "isAvailable": false,
+          "isPreferred": true
+        },
+        {
+          "code": "IDCG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDDDD",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDJG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMA1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMBR",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME1",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDME9",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMMA",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDMME",
+          "customDisplay": "M",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IDSG2",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMCM",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "IKMGC",
+          "isAvailable": false,
+          "isPreferred": false
+        },
+        {
+          "code": "ISGAS",
+          "isAvailable": false,
+          "isPreferred": false
+        }
+      ],
+      "brandCode": "HIAN",
+      "preferredRateAvailable": true,
+      "pmOptOutWeb": false,
+      "isoCountryCode": "JP",
+      "feeTaxDefinitions": [
+        {
+          "id": 0,
+          "description": "10 Percent VAT",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 10% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT17",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "10"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "TAX"
+        },
+        {
+          "id": 1,
+          "description": "13 Percent Service Charge",
+          "chargeFrequency": "PER_NIGHT",
+          "chargeUnit": "PER_PRODUCT",
+          "isIncluded": true,
+          "computationType": "PERCENT",
+          "start": "2027-03-10",
+          "end": "2027-03-11",
+          "dow": "MTWTFSS",
+          "formattedDescription": " 13% per night included in rate effective 10 March, 2027 through 11 March, 2027",
+          "otaCode": "FTT14",
+          "longDescription": "Children Policy\nChildren aged 12 or under may stay free of charge when sharing a bed with an adult.\nPlease note that children aged 13 or above are charged at the adult rate and must be included in the number of adults when making a reservation.",
+          "name": "current",
+          "computationMode": "RATE",
+          "values": [
+            {
+              "value": "13"
+            }
+          ],
+          "isPaidAtHotel": false,
+          "otaCodeType": "FEE"
+        }
+      ],
+      "allowMultiRoomFlow": true,
+      "maxMultiRoomsFlowQuantity": 9
+    }
+  ],
+  "warnings": [
+    {
+      "id": 0,
+      "message": "Request Validation Failed to make Loyalty Free Night Pricing Service Call, LoyaltyId is null or empty to communicate with Loyalty Free Night Pricing Service",
+      "code": "AVL_100019"
+    }
+  ],
+  "isSellStrategyIncludedIfNoAvail": false
+}
