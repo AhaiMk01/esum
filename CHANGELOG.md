@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0
+
+- Four new built-in hotel award sites — `ihg` (IHG One Rewards, T2 without a browser), `hyatt`
+  (World of Hyatt, T3), `hilton` (Hilton Honors, T3), and `marriott` (Marriott Bonvoy, T3) — bringing
+  ESUM to 28 built-in sites. All four are read-only (Tier 0) and work anonymously without login.
+- Each site shares four actions: `hotels` (code lookup; Award Categories 1–8 on Hyatt, indicative
+  points ranges on Hilton), `search` (dated city comparison with USD cash conversion and `cpp_usd`
+  sorting; paginated up to `--max-pages` on Marriott), `rates` (room-by-room points, cash, `cpp_usd`,
+  and remaining room inventory `qty` on IHG/Hyatt/Hilton; 5th Night Free on 5-night Marriott stays),
+  and `calendar` (multi-date availability scan; Hyatt's native multi-tier calendar covers up to 92
+  days per call).
+- A new `hotel-awards` workflow in the `esum` skill covering cross-chain site selection, request
+  budgets, pre-tax vs after-tax pricing, elite 4th/5th Night Free notes, and the opportunity-cost
+  `effective_cpp` model.
+
 ## 0.2.4
 
 - Thread output gives each post's link: when a site's post URLs follow the post number (Discourse
