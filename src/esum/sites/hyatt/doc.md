@@ -80,7 +80,7 @@ esum hyatt rates --hotel <str> --checkin <str> --checkout <str> [--adults <int>]
 | `--adults` | int | `1` | Number of adults. |
 | `--kids` | int | `0` | Number of children. |
 | `--rooms` | int | `1` | Number of rooms. |
-| `--mode` | points\|cash | `'points'` | Rate mode sent to Hyatt ("points" returns both points & cash; "cash" queries Standard). |
+| `--mode` | points\|cash | `'points'` | Rate mode sent to Hyatt ("points" queries award rooms with rateFilter=woh and falls back to cash if no awards exist; "cash" queries all Standard cash room types). |
 | `--room-category` | str |  | Optional roomCategory filter (e.g. "STANDARD", "PREMIUM"). |
 | `--points-only` | flag | `False` | Only show room types bookable with points. |
 | `--cash-only` | flag | `False` | Only show room types with cash rates. |
@@ -122,5 +122,5 @@ esum hyatt search --query <str> --checkin <str> --checkout <str> [--adults <int>
 - **Transport (T3 browser, anonymous):** `www.hyatt.com` rejects plain HTTP/T2 with HTTP 429 (Kasada bot protection), so this site runs via T3 in-page fetch (`browser_home: "/en-US/explore-hotels"`, `min_interval: 1.0`). No Hyatt login is needed for any action.
 - **Native points calendar (`calendar`):** Uses `/explore-hotels/service/avail/days` (~35 days per request, up to 92 days per call), returning live availability and `OFF_PEAK`/`STANDARD`/`PEAK` points across Standard Room, Club, Standard Suite, and Premium Suite — far faster than scanning day-by-day.
 - **Spirit codes:** Hyatt uses 5-character lowercase spirit codes (e.g. `tyogh` for Grand Hyatt Tokyo, `tyoph` for Park Hyatt Tokyo). Run `esum hyatt hotels --query "<city>"` to look up codes and award categories (1–8).
-- **Cash rates & currency:** `roomrates` returns nightly average member cash rates (`lowestCashRate`) in the hotel's local currency (`currencyCode`); non-USD properties are converted to `cash_usd` and `cpp_usd` via live FX (`api.exchangerate-api.com/v4/latest/USD`), with original local `cash` and `currency` available via `--fields all`. Multi-night `calendar` (`--nights N`) sums each night's exact `pointsValue` array rather than multiplying night 1.
+- **Cash rates & currency:** `roomrates` queries award rooms via `rate=Points&rateFilter=woh&suiteUpgrade=false` (suppressing voucher-only Suite Upgrade Award `STEXLP` rows while keeping standalone points suites), and automatically falls back to `rate=Standard` when a property has no award rooms (unless `--points-only` or `--max-points` is set). Non-USD member cash rates (`lowestCashRate`) are converted to `cash_usd` and `cpp_usd` via live FX (`api.exchangerate-api.com/v4/latest/USD`), with original local `cash` and `currency` available via `--fields all`. Multi-night `calendar` (`--nights N`) sums each night's exact `pointsValue` array rather than multiplying night 1.
 - **City search cost:** `search` downloads the global directory once, then sends 1 `roomrates` call per matched hotel (capped by `--max-hotels`, default 12, max 25). Occasional HTTP 429s are retried automatically by ESUM.

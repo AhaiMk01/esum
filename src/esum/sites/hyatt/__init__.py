@@ -89,9 +89,11 @@ def _fetch_roomrates(
         "checkinDate": checkin,
         "checkoutDate": checkout,
         "accessibilityCheck": "false",
-        "suiteUpgrade": "true",
+        "suiteUpgrade": "false",
         "rate": "Standard" if mode == "cash" else "Points",
     }
+    if mode != "cash":
+        params["rateFilter"] = "woh"
     resp = ctx.http.get(f"/shop/service/rooms/roomrates/{code}", params=params, check=False)
     if resp.status == 404:
         raise NoSuchItem(f"Hyatt property {code!r} not found")
@@ -235,6 +237,19 @@ def search(
                 adults=adults, kids=kids, rooms=rooms, mode="points",
             )
             meta, room_rows = parse_roomrates(raw, nights=nights)
+            if (
+                not room_rows
+                and meta.get("response_info") != "soldOutHotel"
+                and not points_only
+                and max_points is None
+            ):
+                raw_cash = _fetch_roomrates(
+                    ctx, code=code, checkin=checkin, checkout=checkout,
+                    adults=adults, kids=kids, rooms=rooms, mode="cash",
+                )
+                meta_cash, room_rows_cash = parse_roomrates(raw_cash, nights=nights)
+                if room_rows_cash:
+                    meta, room_rows = meta_cash, room_rows_cash
         except (HttpError, NoSuchItem) as exc:
             # Never swallow bot challenges or rate-limit/WAF blocks.
             if type(exc).__name__ == "ChallengeError" or getattr(exc, "status", None) in (401, 403, 429):
@@ -403,7 +418,7 @@ def rates(
         adults: Number of adults.
         kids: Number of children.
         rooms: Number of rooms.
-        mode: Rate mode sent to Hyatt ("points" returns both points & cash; "cash" queries Standard).
+        mode: Rate mode sent to Hyatt ("points" queries award rooms with rateFilter=woh and falls back to cash if no awards exist; "cash" queries all Standard cash room types).
         room_category: Optional roomCategory filter (e.g. "STANDARD", "PREMIUM").
         points_only: Only show room types bookable with points.
         cash_only: Only show room types with cash rates.
@@ -414,11 +429,28 @@ def rates(
     validate_stay_params(adults=adults, kids=kids, rooms=rooms, max_points=max_points, max_cash=max_cash)
     code = normalize_spirit_code(hotel)
     nights = nights_between(checkin, checkout)
+    effective_mode = "cash" if cash_only and mode == "points" else mode
     raw = _fetch_roomrates(
         ctx, code=code, checkin=checkin, checkout=checkout,
-        adults=adults, kids=kids, rooms=rooms, mode=mode,
+        adults=adults, kids=kids, rooms=rooms, mode=effective_mode,
     )
     meta, rows = parse_roomrates(raw, nights=nights)
+    fallback_used = False
+    if (
+        effective_mode == "points"
+        and not rows
+        and meta.get("response_info") != "soldOutHotel"
+        and not points_only
+        and max_points is None
+    ):
+        raw_cash = _fetch_roomrates(
+            ctx, code=code, checkin=checkin, checkout=checkout,
+            adults=adults, kids=kids, rooms=rooms, mode="cash",
+        )
+        meta_cash, rows_cash = parse_roomrates(raw_cash, nights=nights)
+        if rows_cash:
+            meta, rows = meta_cash, rows_cash
+            fallback_used = True
     if needs_fx(rows):
         apply_fx(rows, _fetch_fx_rates(ctx))
 
@@ -448,6 +480,8 @@ def rates(
     }
     if fx_missing:
         about["fx_unavailable"] = True
+    if fallback_used:
+        about["rate_mode"] = "cash_fallback"
     if cheapest_pts:
         about["cheapest_points"] = f"{cheapest_pts['points']:,} pts/nt ({cheapest_pts['points_total']:,} total, {cheapest_pts['code']})"
     if cheapest_cash:
@@ -463,6 +497,10 @@ def rates(
         next_steps.append(
             Next("calendar", {"hotel": code, "start": checkin, "end": checkout, "nights": nights, "adults": adults, "kids": kids, "rooms": rooms},
                  "scan award calendar around these dates")
+        )
+    if effective_mode == "points" and not fallback_used and not cash_only:
+        next_steps.append(
+            Next("rates", {"mode": "cash"}, "show all cash room types (including non-award rooms)")
         )
     if len(rows) > limit and limit < 100:
         next_steps.append(Next("rates", {"limit": min(len(rows), 100)}, f"show all {min(len(rows), 100)} rooms"))

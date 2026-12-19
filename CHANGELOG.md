@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+- Fixed: `hyatt rates` and `hyatt search` omitted `rateFilter=woh` when calling Hyatt's
+  `roomrates` endpoint, causing many properties (both US and international) to return
+  `points: null` even when award rooms were open, and sent `suiteUpgrade=true`, which
+  mixed voucher-only Suite Upgrade Award plans (`STEXLP`) into standalone points pricing.
+  ESUM now queries award rooms with `rateFilter=woh&suiteUpgrade=false`, defensively
+  ignores `STEX*` / `SUITE_UPGRADE` certificate plans when computing `points` and
+  `cpp_usd`, and falls back to Standard cash rates when a property has no award rooms
+  (unless `--points-only` or `--max-points` is set).
+
 ## 0.3.0
 
 - Four new built-in hotel award sites — `ihg` (IHG One Rewards, T2 without a browser), `hyatt`

@@ -323,6 +323,53 @@ def parse_hotels_directory(
     return [row for _, row in scored]
 
 
+def _is_suite_upgrade_plan(plan: Any) -> bool:
+    """Return True if a ratePlan requires a Suite Upgrade Award voucher (e.g. STEXLP)."""
+    if not isinstance(plan, dict):
+        return False
+    flags = plan.get("rateFlags")
+    if isinstance(flags, list) and any(str(f).upper() == "SUITE_UPGRADE" for f in flags):
+        return True
+    pid = str(plan.get("id") or plan.get("ratePlanCode") or "").upper()
+    return pid.startswith("STEX")
+
+
+def _extract_standalone_points(room: dict[str, Any]) -> tuple[int | None, str | None]:
+    """Return (points_per_night, plan_code), ignoring voucher-only Suite Upgrade Award plans."""
+    pts = _to_int(room.get("lowestPointValue"))
+    plan_code = room.get("lowestPointRatePlanCode")
+    if pts is None or pts <= 0:
+        return None, None
+
+    raw_plans = room.get("ratePlans")
+    plans = [p for p in raw_plans if isinstance(p, dict)] if isinstance(raw_plans, list) else []
+    code_upper = str(plan_code or "").upper()
+
+    is_sua = code_upper.startswith("STEX")
+    if not is_sua and code_upper and plans:
+        for p in plans:
+            pid = str(p.get("id") or p.get("ratePlanCode") or "").upper()
+            if pid == code_upper and _is_suite_upgrade_plan(p):
+                is_sua = True
+                break
+    if not is_sua:
+        return pts, str(plan_code) if plan_code else None
+
+    # Lowest advertised points plan requires a Suite Upgrade certificate; check if any
+    # standalone points plan exists in ratePlans before discarding points for this room.
+    best_pts: int | None = None
+    best_code: str | None = None
+    for p in plans:
+        if _is_suite_upgrade_plan(p):
+            continue
+        p_pts = _to_int(p.get("points") if p.get("points") is not None else p.get("avgPoints"))
+        if p_pts is not None and p_pts > 0 and (best_pts is None or p_pts < best_pts):
+            best_pts = p_pts
+            pid = p.get("id") or p.get("ratePlanCode")
+            best_code = str(pid) if pid else None
+    return best_pts, best_code
+
+
 def parse_roomrates(
     data: dict[str, Any],
     nights: int = 1,
@@ -347,7 +394,7 @@ def parse_roomrates(
         cur = r.get("currencyCode") or None
         if cur and not currency:
             currency = cur
-        pts = _to_int(r.get("lowestPointValue"))
+        pts, points_plan = _extract_standalone_points(r)
         cash = _to_float(r.get("lowestCashRate"))
         pub_cash = _to_float(r.get("lowestPublicRate"))
         cash_usd, cpp_usd = _cpp_usd(cash, pts, cur, fx_rates=fx_rates)
@@ -366,7 +413,7 @@ def parse_roomrates(
             "currency": cur,
             "cpp_usd": cpp_usd,
             "qty": _to_int(r.get("roomQuantity")),
-            "points_plan": r.get("lowestPointRatePlanCode"),
+            "points_plan": points_plan,
             "cash_plan": r.get("lowestCashRatePlanCode"),
         })
 

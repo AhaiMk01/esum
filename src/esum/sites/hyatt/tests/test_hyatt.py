@@ -389,3 +389,190 @@ def test_hyatt_rates_and_calendar_fields():
     assert any(n.action == "rates" and n.args.get("kids") == 1 for n in c_std.next)
     c_multi = site_mod.calendar(ctx, "tyogh", "2027-03-01", "2027-03-05", nights=2, room_type="standard")
     assert "points_total" in c_multi.fields
+
+
+def test_parse_roomrates_ignores_suite_upgrade_voucher_plans():
+    payload = {
+        "roomRates": {
+            "KING": {
+                "roomTypeCode": "KING",
+                "roomCategory": "STANDARD",
+                "currencyCode": "USD",
+                "lowestPointValue": 25000,
+                "lowestPointRatePlanCode": "LPRM",
+                "lowestCashRate": 833.0,
+                "roomType": {"title": "One King Bed"},
+                "ratePlans": [{"id": "LPRM", "name": "World of Hyatt Free Night Award", "points": 25000, "rateFlags": []}],
+            },
+            "MIST": {
+                "roomTypeCode": "MIST",
+                "roomCategory": "PREMIUM",
+                "currencyCode": "USD",
+                "lowestPointValue": 25000,
+                "lowestPointRatePlanCode": "STEXLP",
+                "lowestCashRate": 1301.0,
+                "roomType": {"title": "Miami Suite"},
+                "ratePlans": [
+                    {
+                        "id": "STEXLP",
+                        "name": "Point Award Plus Suite Upgrade",
+                        "points": 25000,
+                        "rateFlags": ["SUITE_UPGRADE", "CONFIDENTIAL"],
+                    }
+                ],
+            },
+            "HYBR": {
+                "roomTypeCode": "HYBR",
+                "roomCategory": "PREMIUM",
+                "currencyCode": "USD",
+                "lowestPointValue": 25000,
+                "lowestPointRatePlanCode": "SUA1",
+                "lowestCashRate": 1500.0,
+                "roomType": {"title": "Suite With Both Plans"},
+                "ratePlans": [
+                    {"id": "SUA1", "points": 25000, "rateFlags": ["SUITE_UPGRADE"]},
+                    {"id": "LPFS", "points": 46000, "rateFlags": []},
+                ],
+            },
+        }
+    }
+    _, rows = parse.parse_roomrates(payload, nights=3)
+    by_code = {r["code"]: r for r in rows}
+    assert by_code["KING"]["points"] == 25000
+    assert by_code["KING"]["cpp_usd"] == 3.33
+    # Voucher-only STEXLP suite must not masquerade as a 25k standalone award
+    assert by_code["MIST"]["points"] is None
+    assert by_code["MIST"]["points_plan"] is None
+    assert by_code["MIST"]["cpp_usd"] is None
+    assert by_code["MIST"]["cash_usd"] == 1301.0
+    # When both a SUITE_UPGRADE plan and a standalone points suite plan exist, pick the standalone one
+    assert by_code["HYBR"]["points"] == 46000
+    assert by_code["HYBR"]["points_plan"] == "LPFS"
+
+
+def test_hyatt_ratefilter_woh_and_cash_fallback():
+    site_mod = _load_hyatt_site()
+    seen_params: list[tuple[str, dict]] = []
+    directory = {
+        "miaob": {
+            "spiritCode": "miaob",
+            "name": "Andaz Miami Beach",
+            "brand": {"label": "Andaz"},
+            "awardCategory": {"label": "6"},
+            "location": {"city": "Miami Beach", "country": {"displayName": "United States"}},
+        },
+        "miadz": {
+            "spiritCode": "miadz",
+            "name": "Dream South Beach",
+            "brand": {"label": "Dream Hotels"},
+            "awardCategory": {"label": "4"},
+            "location": {"city": "Miami Beach", "country": {"displayName": "United States"}},
+        },
+        "miaso": {
+            "spiritCode": "miaso",
+            "name": "Sold Out Hotel",
+            "brand": {"label": "Hyatt"},
+            "awardCategory": {"label": "3"},
+            "location": {"city": "Miami Beach", "country": {"displayName": "United States"}},
+        },
+    }
+
+    def handler(url, kwargs):
+        params = dict(kwargs.get("params") or {})
+        seen_params.append((url, params))
+        if "hotels" in url:
+            return _FakeResp(directory)
+        if url.endswith("/miaob"):
+            if params.get("rateFilter") == "woh":
+                return _FakeResp({
+                    "roomRates": {
+                        "KING": {
+                            "roomTypeCode": "KING",
+                            "roomCategory": "STANDARD",
+                            "currencyCode": "USD",
+                            "lowestPointValue": 25000,
+                            "lowestPointRatePlanCode": "LPRM",
+                            "lowestCashRate": 833.0,
+                            "roomType": {"title": "One King Bed"},
+                        }
+                    }
+                })
+            return _FakeResp({
+                "roomRates": {
+                    "KING": {
+                        "roomTypeCode": "KING",
+                        "roomCategory": "STANDARD",
+                        "currencyCode": "USD",
+                        "lowestPointValue": None,
+                        "lowestCashRate": 833.0,
+                        "roomType": {"title": "One King Bed"},
+                    }
+                }
+            })
+        if url.endswith("/miadz"):
+            if params.get("rateFilter") == "woh":
+                return _FakeResp({"responseInfo": None, "roomRates": {}})
+            return _FakeResp({
+                "roomRates": {
+                    "STD": {
+                        "roomTypeCode": "STD",
+                        "roomCategory": "STANDARD",
+                        "currencyCode": "USD",
+                        "lowestPointValue": None,
+                        "lowestCashRate": 320.0,
+                        "roomType": {"title": "Bronze King"},
+                    }
+                }
+            })
+        if url.endswith("/miaso"):
+            return _FakeResp({"responseInfo": "soldOutHotel", "roomRates": {}})
+        raise AssertionError(url)
+
+    # 1. rates on award hotel sends rateFilter=woh & suiteUpgrade=false in 1 request
+    seen_params.clear()
+    r_award = site_mod.rates(_StubCtx(handler), "miaob", "2027-02-07", "2027-02-10", adults=2)
+    assert len(seen_params) == 1
+    assert seen_params[0][1]["rateFilter"] == "woh"
+    assert seen_params[0][1]["suiteUpgrade"] == "false"
+    assert r_award.rows[0]["points"] == 25000
+    assert any(n.action == "rates" and n.args.get("mode") == "cash" for n in r_award.next)
+
+    # 2. rates on cash-only hotel falls back to mode=cash when points_only=False
+    seen_params.clear()
+    r_cash_fb = site_mod.rates(_StubCtx(handler), "miadz", "2027-02-07", "2027-02-10")
+    assert len(seen_params) == 2
+    assert seen_params[0][1].get("rateFilter") == "woh"
+    assert "rateFilter" not in seen_params[1][1] and seen_params[1][1]["rate"] == "Standard"
+    assert r_cash_fb.about["rate_mode"] == "cash_fallback"
+    assert r_cash_fb.rows[0]["cash_usd"] == 320.0
+
+    # 3. rates with --points-only or --cash-only avoids unnecessary extra calls
+    seen_params.clear()
+    r_pts_only = site_mod.rates(_StubCtx(handler), "miadz", "2027-02-07", "2027-02-10", points_only=True)
+    assert len(seen_params) == 1
+    assert r_pts_only.rows == []
+
+    seen_params.clear()
+    r_cash_only = site_mod.rates(_StubCtx(handler), "miadz", "2027-02-07", "2027-02-10", cash_only=True)
+    assert len(seen_params) == 1
+    assert "rateFilter" not in seen_params[0][1] and seen_params[0][1]["rate"] == "Standard"
+    assert r_cash_only.rows[0]["cash_usd"] == 320.0
+
+    # 4. search falls back to cash for miadz (CASH_ONLY), skips fallback for soldOutHotel (miaso)
+    seen_params.clear()
+    s_all = site_mod.search(_StubCtx(handler), "Miami Beach", "2027-02-07", "2027-02-10")
+    by_code = {r["code"]: r for r in s_all.rows}
+    assert by_code["miaob"]["status"] == "AVAILABLE"
+    assert by_code["miaob"]["points"] == 25000
+    assert by_code["miadz"]["status"] == "CASH_ONLY"
+    assert by_code["miadz"]["cash_usd"] == 320.0
+    assert by_code["miaso"]["status"] == "SOLD_OUT"
+    # Calls: 1 directory + 1 miaob(woh) + 2 miadz(woh+cash) + 1 miaso(woh soldOutHotel) = 5
+    assert len(seen_params) == 5
+
+    # 5. search with points_only=True never fires cash fallbacks
+    seen_params.clear()
+    s_pts = site_mod.search(_StubCtx(handler), "Miami Beach", "2027-02-07", "2027-02-10", points_only=True)
+    assert [r["code"] for r in s_pts.rows] == ["miaob"]
+    # Calls: 1 directory + 3 hotels (woh only) = 4
+    assert len(seen_params) == 4
