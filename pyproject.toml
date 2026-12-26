@@ -1,7 +1,7 @@
 [project]
 name = "esum"
 version = "0.3.1"
-description = "ESUM (Every Site, Unwrapped for Models): agent-agnostic CLI and skills for reading websites and making gated, reversible account actions."
+description = "Teach your coding agent to read the sites you use: a CLI and skills that search sites, read whole threads and add new sites from a URL."
 requires-python = ">=3.12"
 readme = "README.md"
 license = "MIT"
