@@ -45,8 +45,10 @@ meant to ship.
    sources with `probe.py --page <URL>`; login-only and T3 sources with the in-page fetch in
    discovery.md, since the probe has no cookies and no browser. **Observe only**: clicks that change
    anything need the user's approval, and the user logs in themselves. Done when every target
-   action has, written down, a confirmed source and transport, its id format, how it pages, what
-   a guest gets, and ground truth for each output kind (discovery.md §2, §4).
+   action has, written down, a confirmed source and transport, its id format, how it pages and
+   what follows its last page, what a guest gets, and ground truth for each output kind
+   (discovery.md §2, §4), and every list source is proven whole or its gap is written down
+   (discovery.md §4).
 
 4. **Choose the kind** (module-format §1):
    - an ESUM engine fits (discourse, wordpress, vbulletin, discuz): **site config**;
@@ -102,15 +104,18 @@ meant to ship.
 7. **Live run.** Run every **read** action once for real (`esum <site> <action> …`), follow one
    printed `help:` line, and run each printed next-page command once. For each output kind (list
    row, post, detail), compare one printed item field by field with its ground truth, read again
-   now. Check the output reads well: ids that the next call accepts, dates, authors, posts
+   now. For each list, also compare its total and a middle and last row; when it pages, check that
+   the next page brings new rows and that the list ends after its last page (a narrow list reaches
+   it cheaply). For each action that takes an id, call it once with an id that doesn't exist: it must fail, not print another item.
+   Check the output reads well: ids that the next call accepts, dates, authors, posts
    numbered, no HTML left in the text. On `LOGIN NEEDED`, continue the other actions and report the blocked
    calls at the end (D-47); retry only after the user logs in. When every read needs a login, stop
    here until the user logs in. On `CHECK NEEDED`, follow the `esum` skill's check steps. **Write actions (tier ≥ 1, inherited ones included) run only
    when the user asks for that specific write**. Otherwise report it as not run live; for a write
    action you wrote, a test checks the `Write` items it plans (templates.md). Done when every
-   unblocked read exits 0 with real output, the `help:` and next-page commands work, and every
-   compared item matches its ground truth, with login-blocked calls recorded; or the Markdown
-   browser run succeeds. An unexpectedly empty listing fails.
+   unblocked read exits 0 with real output, the `help:` and next-page commands work, each list
+   ends where the site's does, an unknown id fails, and every compared item matches its ground
+   truth, with login-blocked calls recorded; or the Markdown browser run succeeds. An unexpectedly empty listing fails.
 
 8. **Doc.** Run `esum docs <site> --write` (custom: writes `doc.md` beside `site.py`; built-in:
    `uv run esum docs <site> --write`). Add a hand-written `## Quirks` section: login needs, rate

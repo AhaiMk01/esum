@@ -447,6 +447,18 @@ A `help` that suggests another call names a complete command. Build it with
 `Next` steps use: it omits arguments at their defaults, quotes values for the shell and glues a
 value starting with `-` to its flag (`--query=-spam`). With `placeholders`, a `<id>` value stays
 unquoted. Don't assemble commands by hand.
+
+**Check that the answer is the item asked for.** Some sites answer an unknown id with 200 and
+another item. When the response names its id or slug, compare it with the one requested and raise
+`NoSuchItem` on a mismatch. An item the site itself merged or moved is the right answer: return it
+under its new id.
+
+**Count the rows you can't read.** When a parser leaves out a row because its data is malformed or
+missing, it returns how many, and the action says so in the output (`about` in a `Listing`,
+`notes` in a thread) whenever that number isn't 0, as `gflights search --all` does. Rows left out on
+purpose (ads, duplicates, a filter the user set) don't count. When rows came back and none can be read,
+raise: the layout changed.
+
 Unexpected layout/data errors retain the generic repair guidance (exit 1). A custom module's plain
 `ValueError` or `LookupError` is treated as a layout failure (exit 1, site-repair help), not as bad
 input. Raise `ArgumentError`, `NoSuchItem` or `SiteRefused` for those expected outcomes.

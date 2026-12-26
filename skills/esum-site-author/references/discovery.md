@@ -171,6 +171,21 @@ source:
 **Pick the source in this order:** a public JSON API, then JSON embedded in the HTML, then HTML
 parsing. For HTML, anchor on ids, `data-*` attributes and URL patterns, not on layout classes.
 
+**Prove a list source is whole** before you settle on it. A feed, a home-page extract, a suggestion
+endpoint or a search index often holds only part of the list, and a site may cap the page size or
+ignore a parameter it doesn't know, still answering 200. Against the ground truth for the same list:
+
+- **Same items:** the count matches the total the page shows, when it shows one, and an item from
+  the start, the middle and the end each match the page.
+- **Paging moves:** page 2 brings items page 1 didn't have. If the source takes a page size, a larger
+  one brings more rows; note the size where it stops growing.
+- **The end shows:** request the page after the last one and write down what comes back: an empty
+  list, an error, or the last page again. The module needs that to know where to stop. When the
+  list is too long to reach its end, use a narrower one (a small board, a rare search word).
+
+When only a partial source is reachable, use it and say what it leaves out in the action's
+docstring and in Quirks.
+
 **Decide the transport** from the probe and the in-page `fetch` checks:
 
 | Observation | Transport |
@@ -181,5 +196,10 @@ parsing. For HTML, anchor on ids, `data-*` attributes and URL patterns, not on l
 | Data needs the user's login, or guests see less | T2 with browser cookies (the default) plus `login_check` |
 | Only a page that ran JavaScript gets the data (Cloudflare JS challenge) | `Transport.IN_PAGE` (T3), or T2 with `fallback=Transport.IN_PAGE` if T2 usually passes |
 | Requests are signed, tokens rotate, or the data appears only after UI clicks | Markdown site (`SITE.md`) |
+
+Judge the transport on the request that carries the data, not on the page around it: many sites
+guard their pages more than the calls those pages make. When T1 and T2 are refused the page but a
+browser opens it, find the call that brings the rows (§2) and run `probe.py --page <that URL>`
+before choosing T3.
 
 Never send a User API Key into a page, including an exploratory fetch.
