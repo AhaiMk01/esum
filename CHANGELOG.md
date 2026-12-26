@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Works with patchright-cli 0.16.1; the minimum stays 0.15.1.
+- Fixed: with patchright-cli 0.16.1, every managed-mode call failed with "The default tab has no page"
+  after `tab-close` closed the session's default tab while another call's tab was open.
+- Fixed: with patchright-cli 0.16, opening a URL that turns out to be a file download now says so
+  instead of "ESUM's tab ... was closed or left the site", and files a page downloads while ESUM
+  opens it in the managed browser are deleted instead of piling up in
+  `~/.esum/browser/.patchright-cli/`.
+
 ## 0.3.1
 
 - Fixed: `hyatt rates` and `hyatt search` omitted `rateFilter=woh` when calling Hyatt's

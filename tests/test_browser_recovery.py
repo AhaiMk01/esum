@@ -34,6 +34,7 @@ class ClosingDaemon(FakeDaemon):
         self.dead: set[str] = set()                  # sessions whose browser was closed
         self.zombies: set[tuple[str, str]] = set()   # (session, named tab) the user closed
         self.bad_urls: set[str] = set()              # a named tab's open fails to navigate
+        self.no_default: set[str] = set()            # sessions whose default tab `tab-close` closed (0.16.1)
 
     def close_tab_by_user(self, tab: str, session: str = "esum") -> None:
         self.zombies.add((session, tab))
@@ -50,6 +51,9 @@ class ClosingDaemon(FakeDaemon):
         if s is not None and name in self.dead and (command in ("cookie-list", "eval")
                                                      or (command in ("open", "background-open", "close") and tab)):
             raise fail
+        if s is not None and name in self.no_default and command == "background-open" and tab is None:
+            raise BrowserError(f"patchright-cli {command} (session {name!r}): The default tab has no page: "
+                               "it closed or crashed.", code="target_closed")
         if s is not None and command == "eval" and (name, tab) in self.zombies:
             raise fail
         if s is not None and command in ("open", "background-open") and tab and args[0] in self.bad_urls:
@@ -85,6 +89,26 @@ def test_closed_browser_is_closed_reopened_and_the_tab_retried(fake):
     assert resp.status == 200
     session_closes = [c for c in fake.calls if c[0] == "close" and "tab" not in c[3]]
     assert len(session_closes) == 1 and len(fake.session_opens()) == 2
+
+
+def test_a_session_without_a_default_tab_is_used_as_it_is(fake):
+    """patchright-cli 0.16.1 leaves the session with only named tabs; ESUM needs no other, and closing
+    the session to get a default tab back would close another call's tab."""
+    theirs = session(fake).open_tab("https://forum.example/theirs")
+    fake.no_default.add("esum")
+    s = BrowserSession(client=fake)  # a new esum call
+    assert s.cookies() == []
+    s.open_tab("https://forum.example/ours").close()
+    assert fake.named() == [theirs.name]
+
+
+def test_a_closed_browser_that_open_reports_still_fails(fake):
+    session(fake).cookies()
+    fake.no_default.add("esum")
+    fake.dead.add("esum")
+    with pytest.raises(BrowserError) as info:
+        BrowserSession(client=fake).cookies()
+    assert info.value.code == "target_closed"
 
 
 def test_closed_attached_chrome_is_reattached_for_cookies(fake):

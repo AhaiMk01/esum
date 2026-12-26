@@ -49,6 +49,9 @@ _VIEWPORT = ("async () => ({width: innerWidth, height: innerHeight, "
 
 # An empty cookie jar is a success reply, so it has no code: "0 cookies in this session".
 NO_COOKIES = "0 cookies"
+# How a reply names the files its tab's page downloaded (patchright-cli 0.16+), after everything else.
+DOWNLOADS = "\n### Downloads\n"
+SAVED = "- Saved to "
 # what T2 copies so its requests read as the browser's own (clearance cookies are bound to the UA)
 IDENTITY_JS = "({userAgent: navigator.userAgent, languages: navigator.languages})"
 
@@ -140,7 +143,14 @@ class BrowserSession:
             return
         with self.lock():
             if self.mode == "managed":
-                self.run("open")
+                try:
+                    self.run("open")
+                except BrowserError as e:
+                    if not is_closed(e):
+                        raise
+                    # patchright-cli 0.16.1: also when only the default tab is gone (`tab-close`). ESUM
+                    # works in named tabs, so the session is fine if its browser still answers.
+                    self.run("cookie-list")
             else:
                 try:
                     self.run("tab-list")
@@ -230,12 +240,30 @@ class BrowserSession:
     def _new_tab(self, url: str) -> "Tab":
         name = _tab_name()
         try:
-            self.run("open", url, tab=name)
+            _, downloaded, files = self.run("open", url, tab=name).rpartition(DOWNLOADS)
+            if downloaded:
+                self._delete_downloads(files)
             href = json.loads(self.run("eval", "location.href", tab=name))
+            if downloaded and href.startswith("about:blank"):  # no page loaded: the tab never left its start page
+                raise BrowserError(f"{url} is a file download, not a page, so ESUM can't open it in a tab",
+                                   help="Check the URL. If it is a site's entry page, point the site's "
+                                        "`browser_home` at a page of the site")
         except BaseException:
             _close_quietly(self, name)  # a failed navigation leaves the tab on an error page
             raise
         return Tab(self, name, origin_of(href or url))
+
+    def _delete_downloads(self, files: str) -> None:
+        """Delete what the page in ESUM's new tab downloaded, which ESUM never wants: only files that
+        tab's own reply names, and only in the folder patchright-cli saves to for ESUM. Any other
+        file there may be one an agent or the user asked for."""
+        for line in files.splitlines():
+            path = Path(line.removeprefix(SAVED))
+            if line.startswith(SAVED) and path.parent == self.dir / ".patchright-cli":
+                try:
+                    path.unlink()
+                except OSError:
+                    pass
 
     def _prune_snapshots(self) -> None:
         cutoff = time.time() - SNAPSHOT_MAX_AGE
