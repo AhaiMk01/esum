@@ -6,7 +6,7 @@
 
 ## 哪些站点会启动 Chrome
 
-FlyerTalk、Reddit、LINUX DO、NodeSeek、NGA、看雪、吾爱破解、一亩三分地、CardCenter、Aligned Incentives、Hyatt、Hilton、Marriott 和 Discourse 收藏要经过 Chrome，需要 patchright-cli 0.15.1 或更新版本
+FlyerTalk、Reddit、LINUX DO、NodeSeek、NGA、看雪、吾爱破解、一亩三分地、CardCenter、Aligned Incentives、Hyatt、Hilton、Marriott 和 Discourse 收藏要经过 Chrome，需要 patchright-cli 0.15.2 或更新版本
 （`uv tool install -U patchright-cli`）。更旧的 daemon 会在启动 Chrome 前被 ESUM 拒绝。
 
 ```sh
@@ -41,7 +41,7 @@ Discourse 论坛（USCardForum、LINUX DO）可以保存一个密钥，这样不
 
 ## 退出某个站点在 ESUM 浏览器里的登录
 
-跟 agent 说一声。它会删掉这个站点在 ESUM 自己的 Chrome 配置里的 cookie，绝不碰你日常用的 Chrome。这需要 patchright-cli 0.13.0 或更新版本，它的 `cookie-clear` 支持 `--domain`（[AhaiMk01/patchright-cli#54](https://github.com/AhaiMk01/patchright-cli/issues/54)）。版本太旧时 agent 会请你升级。
+跟 agent 说一声。它会删掉这个站点在 ESUM 自己的 Chrome 配置里的 cookie，绝不碰你日常用的 Chrome。
 
 ## 为什么不直接复制 Chrome 的 cookie？
 

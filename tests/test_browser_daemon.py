@@ -162,7 +162,7 @@ def _fake_cli(tmp_path, monkeypatch, version_output, daemon_info=None):
 
 def test_too_old_patchright_cli_fails_clearly(tmp_path, monkeypatch):
     _fake_cli(tmp_path, monkeypatch, "patchright-cli 0.5.0\n")
-    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.1 or newer.*found patchright-cli 0\.5\.0.*uv tool install -U patchright-cli") as e:
+    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.2 or newer.*found patchright-cli 0\.5\.0.*uv tool install -U patchright-cli") as e:
         DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
     # the agent upgrades on its own (skills/esum: keep patchright-cli current), so help gives both steps
     assert "`uv tool install -U patchright-cli`, then `patchright-cli kill-all`" in e.value.help
@@ -172,25 +172,25 @@ def test_patchright_cli_before_0_11_is_refused(tmp_path, monkeypatch):
     """0.10 speaks the protocol but enables CDP Runtime on every page, which bot checks detect."""
     _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.10.0", "protocol": 1, "port": 9321,
                                                  "token_path": None})
-    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.1 or newer.*found 0\.10\.0"):
+    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.2 or newer.*found 0\.10\.0"):
         DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
 
 
-def test_patchright_cli_0_15_0_is_refused_and_0_15_1_accepted(tmp_path, monkeypatch):
-    """0.15.0 and older, attached to the user's Chrome, lost their downloads and dismissed their
-    dialogs (AhaiMk01/esum#1), so the patch level counts."""
-    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.0", "protocol": 1, "port": 9321,
-                                                 "token_path": None})
-    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.1 or newer.*found 0\.15\.0"):
-        DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
+def test_patchright_cli_0_15_1_is_refused_and_0_15_2_accepted(tmp_path, monkeypatch):
+    """0.15.1 and older can't open a tab in the user's Chrome without bringing it to the front
+    (D-108), so the patch level counts."""
     _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.1", "protocol": 1, "port": 9321,
+                                                 "token_path": None})
+    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.2 or newer.*found 0\.15\.1"):
+        DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
+    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.2", "protocol": 1, "port": 9321,
                                                  "token_path": None})
     DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
 
 
 def test_version_check_is_cached_per_executable(tmp_path, monkeypatch):
     port = _free_port()
-    exe, runs = _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.1", "protocol": 1,
+    exe, runs = _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.2", "protocol": 1,
                                                              "port": port, "token_path": None})
     DaemonClient(port, cwd=str(tmp_path)).check_version()
     DaemonClient(port, cwd=str(tmp_path)).check_version()  # a later esum call
@@ -206,7 +206,7 @@ def test_daemon_info_supplies_the_token_path(tmp_path, monkeypatch, server):
     token = tmp_path / "elsewhere" / "daemon.token"
     token.parent.mkdir()
     token.write_text("s3cret\n", encoding="utf-8")
-    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.1", "protocol": 1, "port": server.port,
+    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.2", "protocol": 1, "port": server.port,
                                                  "token_path": str(token)})
     client = DaemonClient(server.port, cwd=str(tmp_path))
     client._started = True
@@ -252,45 +252,24 @@ def test_a_stale_token_is_read_again_once(server, tmp_path, monkeypatch):
     assert [m["token"] for m in server.messages] == ["old", "new"]
 
 
-@pytest.mark.parametrize("auth_retry", [False, True])
-@pytest.mark.parametrize("existing_session", [False, True])
-def test_old_daemon_rejects_managed_open_without_a_foreground_fallback(server, tmp_path, monkeypatch,
-                                                                    auth_retry, existing_session):
+@pytest.mark.parametrize("mode, refusal", [
+    ("managed", "Unknown command: background-open"),  # before 0.12
+    ("attach", "Error: Session 'esum-attach-127-0-0-1-9222' is attached; background opening requires "
+               "an owned headed session. Use another session name."),  # 0.12 to 0.15.1
+])
+def test_a_daemon_from_before_an_upgrade_is_named_without_a_foreground_fallback(server, mode, refusal):
     from esum.browser.session import BrowserSession
 
-    monkeypatch.setattr(daemon_mod, "TOKEN_DIR", tmp_path)
-    path = tmp_path / f"daemon-{server.port}.token"
-    path.write_text("old", encoding="utf-8")
-    foreground_opens = []
+    server.reply = lambda msg: ({"success": False, "output": refusal} if msg["command"] == "background-open"
+                                else {"success": True, "output": "[]"})
+    client = DaemonClient(server.port)
+    client._version_ok = True
+    with pytest.raises(BrowserError) as raised:
+        BrowserSession(mode, client=client).open_tab("https://forum.example/")
 
-    def reply(msg):
-        if auth_retry and msg.get("token") == "old":
-            path.write_text("new", encoding="utf-8")
-            return {"success": False, "output": "Error: the patchright-cli daemon on port 1 rejected the auth token."}
-        if msg["command"] == "background-open":
-            if not existing_session:
-                return {"success": False, "output": "Session 'esum' is not open. Run 'open' first.",
-                        "code": "session_not_open"}
-            return {"success": False, "output": "Unknown command: background-open"}
-        if msg["command"] == "open":
-            foreground_opens.append(msg)
-        return {"success": True, "output": "[]"}
-
-    server.reply = reply
-    session = BrowserSession(client=DaemonClient(server.port))
-    with pytest.raises(BrowserError, match="Unknown command: background-open|Session 'esum' is not open") as raised:
-        session.ensure_open()
-
-    assert "0.12.0" in raised.value.help and "uv tool install -U patchright-cli" in raised.value.help
-    assert str(server.port) in raised.value.help
-    assert "restart" in raised.value.help and "sessions" in raised.value.help
-    assert foreground_opens == []
-    assert [msg["command"] for msg in server.messages] == ["background-open"] * (2 if auth_retry else 1)
-    assert [msg["token"] for msg in server.messages] == (["old", "new"] if auth_retry else ["old"])
-    for msg in server.messages:
-        assert msg["options"]["background"] is True
-        assert msg["options"]["persistent"] is True
-        assert msg["options"]["profile"] == str(session.dir / "profile")
+    assert refusal in str(raised.value)
+    assert "patchright-cli kill-all" in raised.value.help and str(server.port) in raised.value.help
+    assert "open" not in [msg["command"] for msg in server.messages]
 
 
 def test_evaluate_encodes_the_origin_guard_at_the_daemon_boundary():

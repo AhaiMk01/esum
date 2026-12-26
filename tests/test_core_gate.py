@@ -71,10 +71,9 @@ def test_a_check_mid_write_says_what_is_already_written():
     assert "Already written: first" in failure_outcome(caught.value).help
     assert "rerun the write only for items not yet applied" in failure_outcome(caught.value).help
     assert "This was a write" not in CheckNeeded("w", "https://w.invalid/", "esum", "t").help
-    assert "size couldn't be read" in CheckNeeded("w", "https://w.invalid/", "esum", "t").help
-    sized = CheckNeeded("w", "https://w.invalid/", "esum", "t", viewport=(1037, 739), zoom=1.0)
-    sized_help = failure_outcome(WriteInterrupted(sized, ["first"])).help
-    assert "the page is 1037x739 CSS pixels" in sized_help and "Already written: first" in sized_help
+    unzoomed = CheckNeeded("w", "https://w.invalid/", "esum", "t", zoom=1.0)
+    unzoomed_help = failure_outcome(WriteInterrupted(unzoomed, ["first"])).help
+    assert "mousemove" in unzoomed_help and "Already written: first" in unzoomed_help
 
 
 def test_write_action_must_return_writes_and_reads_must_not():

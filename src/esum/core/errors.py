@@ -59,13 +59,11 @@ class CheckNeeded(EsumError):
 
     exit_code = EXIT_CHECK_NEEDED
 
-    def __init__(self, site: str, url: str, session: str, tab: str,
-                 viewport: tuple[int, int] | None = None, zoom: float | None = None):
+    def __init__(self, site: str, url: str, session: str, tab: str, zoom: float | None = None):
         self.site = site
         self.url = url
         self.session = session
         self.tab = tab
-        self.viewport = viewport  # the page's CSS size; mouse coordinates are in these pixels
         self.zoom = zoom  # the page's visual (pinch) zoom; 1 is unzoomed
         super().__init__(f"esum: {CHECK_NEEDED}: {site} ({url}) shows a browser check in ESUM's tab "
                          f"'{tab}' (patchright-cli session '{session}').")
@@ -78,20 +76,12 @@ class CheckNeeded(EsumError):
                      f"click coordinates: don't click. Treat it like login needed: tell the user "
                      f"that ESUM's tab is zoomed and shows a check, then `{pc} close`")
         else:
-            if self.viewport:
-                scale = (f"the page is {self.viewport[0]}x{self.viewport[1]} CSS pixels: if the "
-                         f"screenshot is wider, divide its x and y by (screenshot width / "
-                         f"{self.viewport[0]})")
-            else:
-                scale = ("the page's size couldn't be read: take the screenshot's pixels as CSS "
-                         "pixels, and if the click misses, divide x and y by 2 (a HiDPI "
-                         "screenshot) for the next try")
             steps = (f"Complete the check in that tab: `{pc} screenshot` (the viewport, not "
-                     f"--full-page), find the check box, then `{pc} mousemove <x> <y>`, "
-                     f"`{pc} mousedown`, `{pc} mouseup` on it (a snapshot can't see inside the "
-                     f"check's frame). Mouse coordinates are CSS pixels, and {scale}. Rerun this "
-                     f"command a few seconds later, and `{pc} close` when done. Only a box to "
-                     f"tick: anything more is the user's")
+                     f"--full-page; run it again if it times out), find the check box, then "
+                     f"`{pc} mousemove <x> <y>`, `{pc} mousedown`, `{pc} mouseup` on it (a snapshot "
+                     f"can't see inside the check's frame). Mouse coordinates are the screenshot "
+                     f"file's pixels. Rerun this command a few seconds later, and `{pc} close` when "
+                     f"done. Only a box to tick: anything more is the user's")
         return steps
 
 

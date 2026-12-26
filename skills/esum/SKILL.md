@@ -67,9 +67,8 @@ network's own message: read it and decide what to do.
   `.uscardforum.com` cookies. In Git Bash, put `MSYS_NO_PATHCONV=1 ` before the command, or it
   turns the `/regex/` into a Windows path and clears nothing; PowerShell passes it as is. The
   output says how many cookies it cleared. Managed mode only: never in an attached or native
-  Chrome, which is the user's own. If `patchright-cli cookie-clear --help` lists no `--domain`
-  (older than 0.13.0), tell the user to upgrade it, and never use `cookie-delete` or a plain
-  `cookie-clear` instead, which also log out other sites. This logs out of the site only: a
+  Chrome, which is the user's own. Never use `cookie-delete` or a plain `cookie-clear` instead,
+  which also log out other sites. This logs out of the site only: a
   sign-in provider it used (Google, GitHub, Apple…) stays signed in, so signing in again may take
   one click. If the user wants the provider signed out too, first tell them that every site in
   ESUM's browser that signs in with it is logged out as well, then clear that provider's domain
@@ -79,12 +78,11 @@ network's own message: read it and decide what to do.
   human" box) is still showing in ESUM's tab, and ESUM left that tab open for you. Whenever you
   get it, try the check yourself without asking first. The `help:` line names its session and
   tab. Complete it with patchright-cli on **that tab only**:
-  `patchright-cli -s=<session> --tab=<tab> screenshot` (the viewport: not `--full-page`), find
-  the box, then `mousemove <x> <y>`, `mousedown`, `mouseup` on it with the same `-s`/`--tab` (the
-  check sits in a closed frame, so `snapshot` and `click <ref>` can't reach it). Mouse
-  coordinates are CSS pixels, and the `help:` line gives the page's size in them. A screenshot
-  can be larger (device pixels on a HiDPI screen): then divide its x and y by screenshot width /
-  page width before you click. If the help says the tab is zoomed, don't click: treat it like
+  `patchright-cli -s=<session> --tab=<tab> screenshot` (the viewport: not `--full-page`; run it
+  again if it times out), find the box, then `mousemove <x> <y>`, `mousedown`, `mouseup` on it with
+  the same `-s`/`--tab` (the check sits in a closed frame, so `snapshot` and `click <ref>` can't
+  reach it). Mouse coordinates are the screenshot file's pixels: if your image viewer shrank it,
+  scale back up. If the help says the tab is zoomed, don't click: treat it like
   login needed. Wait a few seconds and rerun the esum command. If it was a write, don't rerun it
   as is: the `help:` line lists the items already written, so read each item's state first and
   rerun only for the items not yet applied (the write rule above). Close the tab afterwards
@@ -115,10 +113,7 @@ network's own message: read it and decide what to do.
   **Attach** uses a Chrome the user started on a dedicated profile with `--remote-debugging-port`,
   with that Chrome's own cookies and logins.
 
-  Managed mode opens its window and tabs in the background and leaves the user's focus where it
-  is. Attach and native can't: a tab ESUM opens there brings that Chrome to the front, each call
-  (measured in attach mode, 2026-11-15; patchright-cli issue 66). When the user is at the
-  machine, say so before a run of browser calls in those modes.
+  In every mode ESUM opens its tabs in the background and leaves the user's focus where it is.
 - **Keep patchright-cli current.** Browser sites need the patchright-cli version ESUM names, and
   older ones let bot checks spot ESUM's tabs. When an error says `ESUM needs patchright-cli … or
   newer`, upgrade it yourself without asking: run the commands its `help:` line gives (install,

@@ -36,34 +36,29 @@ from typing import Any
 from ..core.errors import EsumError
 
 DEFAULT_PORT = 9321
-MIN_VERSION = (0, 15, 1)  # named tabs (0.8), daemon-info (0.9.1), no CDP Runtime.enable on every page
+MIN_VERSION = (0, 15, 2)  # named tabs (0.8), daemon-info (0.9.1), no CDP Runtime.enable on every page
                           # (0.11): before it, bot checks could tell ESUM's tabs are automated;
-                          # in attach and native mode, leaves the user's own tabs alone (0.15.1):
-                          # before it, their downloads went to a temp dir that was then deleted
-                          # and their dialogs were dismissed (D-105)
+                          # in attach and native mode, leaves the user's own tabs alone (0.15.1, D-105)
+                          # and opens ESUM's without taking the focus (0.15.2, D-108)
 COMMAND_TIMEOUT = 120.0  # what patchright-cli's own client allows a command
 START_TIMEOUT = 60.0
 TOKEN_DIR = Path.home() / ".patchright-cli"  # the daemon's default token directory
 PROTOCOLS = frozenset({1})  # daemon client protocol versions this ESUM speaks
 
-# Stable codes on failed replies (patchright-cli 0.11.1+, its docs/daemon-protocol.md).
+# Stable codes on failed replies (patchright-cli's docs/daemon-protocol.md).
 SESSION_NOT_OPEN = "session_not_open"
 TAB_NOT_OPEN = "tab_not_open"
 TARGET_CLOSED = "target_closed"  # also a page that closed or crashed outside the daemon
 NO_PAGE = "no_page"
 AUTH_REJECTED = "auth_rejected"  # ESUM's own: patchright-cli rejects a stale token without a code
 
-# The code a failure's message implies, for replies without one: every daemon's token rejection,
-# and every failure from a daemon before 0.11.1 (including one started before an upgrade). Each
-# pattern is the daemon's or Playwright's whole message, anchored where the daemon puts it, because
-# `eval` passes a page's own exception text through. The texts are pinned in
-# tests/test_browser_messages.py.
-_CODE_FROM_TEXT = (
-    (re.compile(r"^Error: the patchright-cli daemon on port \d+ rejected the auth token"), AUTH_REJECTED),
-    (re.compile(r"^(?:Error: )?Tab '[^']*' is not open\b"), TAB_NOT_OPEN),
-    (re.compile(r"^(?:Error: )?Session '[^']*' is not open\b"), SESSION_NOT_OPEN),
-    (re.compile(r"Target page, context or browser has been closed"), TARGET_CLOSED),
-)
+# The one failure the daemon names in text only. Anchored where the daemon puts it, because `eval`
+# passes a page's own exception text through.
+_TOKEN_REJECTED = re.compile(r"^Error: the patchright-cli daemon on port \d+ rejected the auth token")
+# How a daemon started before an upgrade refuses a background open: before 0.12, and 0.12 to 0.15.1
+# for an attached session.
+_OLD_DAEMON = re.compile(r"^(?:Error: )?(?:Unknown command: background-open|"
+                         r"Session '[^']*' is attached; background opening requires)")
 
 
 # The guard every in-tab evaluation goes through: run `fn(arg)` only on the origin we opened.
@@ -74,13 +69,12 @@ _ON_ORIGIN = """(async (origin, fn, arg) => {
 
 
 def reply_code(reply: dict[str, Any]) -> str | None:
-    """A failed reply's code: the daemon's own, else the one its message implies, else None."""
+    """A failed reply's code: the daemon's own, or `AUTH_REJECTED` for a refused token, else None."""
     if reply.get("success") is not False:
         return None
     if isinstance(code := reply.get("code"), str):
         return code
-    output = str(reply.get("output", ""))
-    return next((code for pattern, code in _CODE_FROM_TEXT if pattern.search(output)), None)
+    return AUTH_REJECTED if _TOKEN_REJECTED.search(str(reply.get("output", ""))) else None
 
 
 class BrowserError(EsumError):
@@ -119,14 +113,10 @@ class DaemonClient:
         output = str(reply.get("output", ""))
         if not reply["success"]:
             help = None
-            if command == "background-open" and (
-                output.removeprefix("Error: ").strip() == "Unknown command: background-open"
-                or reply_code(reply) == SESSION_NOT_OPEN
-            ):
-                help = ("Managed mode needs patchright-cli 0.12.0 or newer for background opens: run "
-                        "`uv tool install -U patchright-cli`. Then restart the patchright-cli daemon on port "
-                        f"{self.port} (`patchright-cli kill-all`) when its sessions may be closed, and rerun. "
-                        "ESUM has left those sessions running")
+            if command == "background-open" and _OLD_DAEMON.search(output):
+                help = (f"The patchright-cli daemon on port {self.port} was started by an older version. Restart "
+                        "it (`patchright-cli kill-all`) when its sessions may be closed, and rerun. ESUM has "
+                        "left those sessions running")
             raise BrowserError(f"patchright-cli {command} (session {session!r}): {output}",
                                help=help, code=reply_code(reply))
         return output
@@ -214,7 +204,7 @@ class DaemonClient:
         if not m or (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)) < MIN_VERSION:
             raise BrowserError(f"ESUM needs patchright-cli {'.'.join(map(str, MIN_VERSION))} or newer "
                                f"(older ones let bot checks detect its tabs, and in attach and native "
-                               f"mode lose downloads and dismiss dialogs in your own tabs); found "
+                               f"mode disturb your own tabs and take the focus); found "
                                f"{version or 'an unknown version'}. Upgrade with "
                                f"`uv tool install -U patchright-cli`",
                                help="Run `uv tool install -U patchright-cli`, then `patchright-cli kill-all` "

@@ -41,11 +41,8 @@ CHALLENGE_TITLE = re.compile(r"just a moment|attention required|checking your br
                              r"verify you are human|prove your humanity|请稍候", re.I)
 
 _PAGE_STATE = "async () => ({title: document.title, href: location.href})"
-# The page's size in CSS pixels, which mouse commands use, and its visual (pinch) zoom. A
-# screenshot can be larger (device pixels: patchright 1.58 ignores scale="css" on a HiDPI screen),
-# so the agent scales by the width ratio; a zoomed page has no such simple mapping (D-54).
-_VIEWPORT = ("async () => ({width: innerWidth, height: innerHeight, "
-             "zoom: window.visualViewport ? visualViewport.scale : 1})")
+# The page's visual (pinch) zoom: on a zoomed page a screenshot doesn't map to mouse coordinates (D-54).
+_ZOOM = "async () => (window.visualViewport ? visualViewport.scale : 1)"
 
 # An empty cookie jar is a success reply, so it has no code: "0 cookies in this session".
 NO_COOKIES = "0 cookies"
@@ -126,11 +123,13 @@ class BrowserSession:
     # --- daemon access ---------------------------------------------------------------------------
 
     def run(self, command: str, *args: str, **options: Any) -> str:
-        if self.mode == "managed" and command == "open":
-            profile = self.dir / "profile"
-            profile.mkdir(parents=True, exist_ok=True)
-            command = "background-open"
-            options.update(persistent=True, profile=str(profile), background=True)
+        if command == "open":
+            command = "background-open"  # never takes the user's focus
+            options["background"] = True
+            if self.mode == "managed":
+                profile = self.dir / "profile"
+                profile.mkdir(parents=True, exist_ok=True)
+                options.update(persistent=True, profile=str(profile))
         return self.client.command(command, args, session=self.name, **options)
 
     def lock(self) -> FileLock:
@@ -157,11 +156,17 @@ class BrowserSession:
                 except BrowserError as e:
                     if not is_not_open(e):
                         raise
-                    # host context: the attached Chrome's own cookies and logins
-                    cdp = native_cdp() if self.mode == "native" else self.cdp
-                    self.run("attach", cdp=cdp, context="host")
+                    self._attach()
             self._prune_snapshots()
         self._open = True
+
+    def _attach(self) -> None:
+        try:
+            cdp = native_cdp() if self.mode == "native" else self.cdp
+            self.run("attach", cdp=cdp, context="host")  # that Chrome's own cookies and logins
+        except BrowserError as e:
+            e.help = e.help or attach_help(self.mode, self.cdp)
+            raise
 
     def reopen_if_closed(self, error: BrowserError) -> None:
         """Re-raise `error` unless the browser behind the session was closed (the user closed the
@@ -229,12 +234,11 @@ class BrowserSession:
                 raise LoginNeeded(site or tab.origin, tab.origin, where=self.where,
                                   detail="a browser check wants a person")
             try:
-                size = tab.viewport()
+                zoom = tab.zoom()
             except TabLost:  # gone or elsewhere since the wait: there is no tab to hand over
                 tab.close()
                 raise
-            raise CheckNeeded(site or tab.origin, url, self.name, tab.name,
-                              viewport=size[:2] if size else None, zoom=size[2] if size else None)
+            raise CheckNeeded(site or tab.origin, url, self.name, tab.name, zoom=zoom)
         return tab
 
     def _new_tab(self, url: str) -> "Tab":
@@ -335,20 +339,16 @@ class Tab:
                 warned = True
             self.session._sleep(1.0)
 
-    def viewport(self) -> tuple[int, int, float] | None:
-        """The page's width and height in CSS pixels and its visual zoom, or None if the tab can't
-        say (a reload mid-read, a nonsensical answer). A lost tab raises `TabLost`."""
+    def zoom(self) -> float | None:
+        """The page's visual zoom, or None if the tab can't say (a reload mid-read, a nonsensical
+        answer). A lost tab raises `TabLost`."""
         try:
-            size = self.evaluate(_VIEWPORT) or {}
+            zoom = float(self.evaluate(_ZOOM))
         except TabLost:
             raise
-        except BrowserError:
+        except (BrowserError, TypeError, ValueError):
             return None
-        try:
-            width, height, zoom = int(size["width"]), int(size["height"]), float(size.get("zoom", 1))
-        except (KeyError, TypeError, ValueError, AttributeError):
-            return None
-        return (width, height, zoom) if width > 0 and height > 0 and zoom > 0 else None
+        return zoom if zoom > 0 else None
 
     def close(self) -> None:
         if not self.closed:
@@ -408,6 +408,16 @@ def native_cdp() -> str:
                            "debugging turned on: open chrome://inspect/#remote-debugging in Chrome, "
                            "turn it on, then retry (Chrome will ask you to Allow ESUM's connection)") from None
     return f"ws://127.0.0.1:{port}{path}"
+
+
+def attach_help(mode: str, cdp: str | None) -> str:
+    """What the user checks when ESUM can't attach to their Chrome."""
+    if mode == "native":
+        return ("Ask the user to check that their everyday Chrome is running with remote debugging on "
+                "(chrome://inspect/#remote-debugging), and to click Allow when Chrome asks; then rerun")
+    return (f"No Chrome could be attached at {cdp or DEFAULT_CDP}. Ask the user to start one on a dedicated "
+            "profile with `--remote-debugging-port=<port>`, and pass its address as "
+            "`--cdp=http://127.0.0.1:<port>`; then rerun")
 
 
 def _attach_name(cdp: str) -> str:

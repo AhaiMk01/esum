@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Works with patchright-cli 0.16.1; the minimum stays 0.15.1.
+- Works with patchright-cli 0.16.1, and now needs 0.15.2 or newer.
+- `--browser=attach` and `--browser=native` open ESUM's tabs in the background, as the default mode
+  does: your Chrome no longer comes to the front on every call.
+- Fixed: when ESUM couldn't attach to your Chrome (`--browser=attach` or `native`), the help said the
+  site may have changed; it now says what to turn on in Chrome.
+- A browser check's steps no longer have the agent scale the click on a HiDPI screen: a screenshot
+  now has the page's own pixels.
 - Fixed: with patchright-cli 0.16.1, every managed-mode call failed with "The default tab has no page"
   after `tab-close` closed the session's default tab while another call's tab was open.
 - Fixed: with patchright-cli 0.16, opening a URL that turns out to be a file download now says so

@@ -22,7 +22,7 @@ import pytest
 
 from esum.browser import session as session_mod
 from esum.browser.daemon import BrowserError
-from esum.browser.session import _PAGE_STATE, _VIEWPORT, IDENTITY_JS, BrowserSession, TabLost
+from esum.browser.session import _PAGE_STATE, _ZOOM, IDENTITY_JS, BrowserSession, TabLost
 from esum.core.context import Options
 from esum.core.errors import CHECK_NEEDED, CheckNeeded, LoginNeeded
 from esum.core.model import Site, Transport
@@ -31,7 +31,7 @@ from curl_cffi.requests import exceptions as cffi_errors
 from esum.transport import HttpClient, Request, Response, browser_http, in_page
 from esum.transport.in_page import FETCH_JS
 
-KNOWN_FNS = {FETCH_JS: "fetch", _PAGE_STATE: "state", _VIEWPORT: "viewport"}
+KNOWN_FNS = {FETCH_JS: "fetch", _PAGE_STATE: "state", _ZOOM: "zoom"}
 
 
 class FakeTab:
@@ -70,9 +70,9 @@ class FakeDaemon:
         self.delay = delay
         self.eval_delay = 0.0   # time an eval spends "in the page", outside the daemon's mutex
         self.before_eval = None
-        self.viewport = {"width": 1037, "height": 739, "zoom": 1}  # the _VIEWPORT reply
+        self.zoom = 1  # the _ZOOM reply
         self.on_state = None
-        self.on_viewport = None  # called with the tab before the _VIEWPORT read; may raise or move it
+        self.on_zoom = None  # called with the tab before the _ZOOM read; may raise or move it
         self._mutex = threading.Lock()
         self._sessions = {}
         self.sleep = lambda seconds: None
@@ -112,12 +112,12 @@ class FakeDaemon:
         tab = options.get("tab")
         if command == "background-open":
             self.sessions.setdefault(name, {"tabs": {"default": FakeTab("about:blank", "")},
-                                            "options": options})
+                                            "options": dict(options)})
             self.sessions[name]["options"]["background"] = True
             command = "open"
         if command in ("open", "attach") and tab is None:
             self.sessions.setdefault(name, {"tabs": {"default": FakeTab("about:blank", "")},
-                                            "options": options})
+                                            "options": dict(options)})
             return "### Page"
         s = self.sessions.get(name)
         if s is None:
@@ -158,14 +158,14 @@ class FakeDaemon:
         self.fns.append(KNOWN_FNS[fn])
         if fn == _PAGE_STATE and self.on_state:
             self.on_state(tab)
-        if fn == _VIEWPORT and self.on_viewport:
-            self.on_viewport(tab)
+        if fn == _ZOOM and self.on_zoom:
+            self.on_zoom(tab)
         if tab.origin.lower() != origin:
             return {"esum_tab": False}
         if fn == FETCH_JS:
             value = self.responder(tab, arg)
-        elif fn == _VIEWPORT:
-            value = self.viewport
+        elif fn == _ZOOM:
+            value = self.zoom
         else:
             value = {"title": tab.title(), "href": tab.url}
         return {"esum_tab": True, "value": value}
@@ -417,33 +417,31 @@ def test_t3_a_check_that_stays_waits_to_the_deadline_and_hands_over_its_tab(fake
     assert check is not None and fake.named() == [check.tab]  # left open for the agent (D-54)
     assert check.session == "esum" and CHECK_NEEDED in str(check)
     assert f"patchright-cli -s=esum --tab={check.tab} mousemove <x> <y>" in check.help
-    assert check.viewport == (1037, 739)  # mouse coordinates are CSS pixels; a screenshot may not be
-    assert "the page is 1037x739 CSS pixels" in check.help
+    assert check.zoom == 1 and "Mouse coordinates are the screenshot file's pixels" in check.help
 
 
-@pytest.mark.parametrize("reply", [None, {"width": 0, "height": 739}, {"width": "wide"}, {}],
-                         ids=["no answer", "zero width", "not a number", "empty"])
-def test_t3_a_check_whose_size_cant_be_read_is_still_handed_over(fake, clock, reply):
+@pytest.mark.parametrize("reply", [None, 0, "wide", {}])
+def test_t3_a_check_whose_zoom_cant_be_read_is_still_handed_over(fake, clock, reply):
     fake.titles["https://forum.example"] = ["Just a moment..."]
-    fake.viewport = reply
+    fake.zoom = reply
     check = _first_request(make_site(), fake=fake)
-    assert check is not None and check.viewport is None and fake.named() == [check.tab]
-    assert "size couldn't be read" in check.help and "divide x and y by 2" in check.help
+    assert check is not None and check.zoom is None and fake.named() == [check.tab]
+    assert "mousemove" in check.help
 
 
-def test_t3_a_reload_while_reading_the_size_still_hands_the_tab_over(fake, clock):
+def test_t3_a_reload_while_reading_the_zoom_still_hands_the_tab_over(fake, clock):
     fake.titles["https://forum.example"] = ["Just a moment..."]
 
     def reload(tab):
         raise BrowserError("patchright-cli eval: Error: Execution context was destroyed")
 
-    fake.on_viewport = reload
+    fake.on_zoom = reload
     check = _first_request(make_site(), fake=fake)
-    assert check is not None and check.viewport is None and fake.named() == [check.tab]
+    assert check is not None and check.zoom is None and fake.named() == [check.tab]
 
 
 @pytest.mark.parametrize("how", ["closed", "navigated"])
-def test_t3_a_tab_lost_while_reading_the_size_is_not_handed_over(fake, clock, how):
+def test_t3_a_tab_lost_while_reading_the_zoom_is_not_handed_over(fake, clock, how):
     """Found in review: TabLost is a BrowserError, and swallowing it named a tab that was gone."""
     fake.titles["https://forum.example"] = ["Just a moment..."]
 
@@ -452,7 +450,7 @@ def test_t3_a_tab_lost_while_reading_the_size_is_not_handed_over(fake, clock, ho
             raise BrowserError("patchright-cli eval: Tab 'esum-x' is not open", code="tab_not_open")
         tab.url = "https://elsewhere.invalid/"
 
-    fake.on_viewport = lose
+    fake.on_zoom = lose
     backend = in_page.make_backend(make_site(), Options(), session=fake.session(Options()))
     try:
         with pytest.raises(TabLost):
@@ -463,9 +461,9 @@ def test_t3_a_tab_lost_while_reading_the_size_is_not_handed_over(fake, clock, ho
 
 
 def test_t3_a_zoomed_tab_is_not_clicked(fake, clock):
-    """Found in review: at a 1.5 pinch zoom the width ratio is 1 and a click by it misses."""
+    """Found in review: at a 1.5 pinch zoom a click at the screenshot's pixels misses."""
     fake.titles["https://forum.example"] = ["Just a moment..."]
-    fake.viewport = {"width": 800, "height": 600, "zoom": 1.5}
+    fake.zoom = 1.5
     check = _first_request(make_site(), fake=fake)
     assert check.zoom == 1.5 and fake.named() == [check.tab]
     assert "zoomed in (x1.50)" in check.help and "don't click" in check.help

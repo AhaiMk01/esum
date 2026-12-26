@@ -9,7 +9,7 @@ you log in yourself, and ESUM and the agent never handle passwords. This page ha
 
 FlyerTalk, Reddit, LINUX DO, NodeSeek, NGA, Kanxue, 52pojie, 1point3acres, CardCenter, Aligned
 Incentives, Hyatt, Hilton, Marriott and the Discourse bookmarks go through Chrome, which needs
-patchright-cli 0.15.1 or newer (`uv tool install -U patchright-cli`). ESUM rejects an older daemon
+patchright-cli 0.15.2 or newer (`uv tool install -U patchright-cli`). ESUM rejects an older daemon
 before opening Chrome.
 
 ```sh
@@ -55,9 +55,7 @@ approving.
 ## Logging out of a site in ESUM's browser
 
 Ask your agent. It deletes that site's cookies in ESUM's own Chrome profile, never in your
-everyday Chrome. This needs patchright-cli 0.13.0 or newer, whose `cookie-clear` takes `--domain`
-([AhaiMk01/patchright-cli#54](https://github.com/AhaiMk01/patchright-cli/issues/54)); with an older
-one the agent asks you to upgrade.
+everyday Chrome.
 
 ## Why not just copy my Chrome cookies?
 

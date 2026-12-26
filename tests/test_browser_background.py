@@ -64,3 +64,16 @@ def test_named_open_recreates_managed_profile_after_daemon_replacement(isolated,
         **managed_options(isolated), "tab": next(call[3]["tab"] for call in daemon.calls
                                                 if "tab" in call[3])}
     assert not any(call[0] == "open" for call in daemon.calls)
+
+
+@pytest.mark.parametrize("mode, session", [("attach", "esum-attach-127-0-0-1-9222"), ("native", "esum-native")])
+def test_a_tab_in_the_users_chrome_opens_in_the_background(isolated, native_profile, mode, session):
+    """patchright-cli 0.15.2 takes a background open on an attached session; a plain one brings the
+    user's Chrome to the front. ESUM's profile is never named: this is not ESUM's browser."""
+    (native_profile / "DevToolsActivePort").write_text("9222\n/devtools/browser/abc\n", encoding="ascii")
+    daemon = FakeDaemon()
+    BrowserSession(mode, client=daemon).open_tab("https://forum.example/read").close()
+
+    (opened,) = [call for call in daemon.calls if call[0] in ("open", "background-open")]
+    assert opened[0] == "background-open" and opened[2] == session
+    assert set(opened[3]) == {"background", "tab"} and opened[3]["background"] is True

@@ -1,7 +1,7 @@
-"""How ESUM tells failures apart. Every failed daemon reply becomes a `BrowserError` whose `code` is
-the daemon's own (patchright-cli 0.11.1+) or, for a reply without one, the code its message implies
-(`reply_code`). The rest of ESUM reads only codes. The codes and the messages are pinned here: if
-patchright-cli renames a code or rewords a message, update browser/daemon.py and this file."""
+"""How ESUM tells failures apart. Every failed daemon reply becomes a `BrowserError` with the daemon's
+own `code`; only a refused token has none, and is told by its message (`reply_code`). The rest of ESUM
+reads only codes. If patchright-cli renames a code or rewords that message, update browser/daemon.py
+and this file."""
 
 import pytest
 
@@ -13,22 +13,13 @@ def failed(output: str, **extra) -> dict:
     return {"success": False, "output": output, **extra}
 
 
-# Messages of daemons without codes (0.8 to 0.11.0), and the token rejection (no code in any version).
-SESSION_NOT_OPEN = "Session 'esum' is not open. Run 'open' first."
-TAB_NOT_OPEN = "Tab 'esum-1a2b3c4d' is not open in session 'esum'. Run `patchright-cli --tab esum-1a2b3c4d open <url>` first."
 CLOSED = "Error: Target page, context or browser has been closed"
 TOKEN = "Error: the patchright-cli daemon on port 9321 rejected the auth token. Run the client as the same user"
 
 
-@pytest.mark.parametrize("output, code", [
-    (SESSION_NOT_OPEN, "session_not_open"),
-    (TAB_NOT_OPEN, "tab_not_open"),
-    (CLOSED, "target_closed"),
-    (TOKEN, AUTH_REJECTED),
-    ("Error: ReferenceError: x is not defined", None),
-])
-def test_a_reply_without_a_code_gets_the_one_its_message_implies(output, code):
-    assert reply_code(failed(output)) == code
+def test_only_a_refused_token_is_told_by_its_message():
+    assert reply_code(failed(TOKEN)) == AUTH_REJECTED
+    assert reply_code(failed(CLOSED)) is None
 
 
 @pytest.mark.parametrize("output", [
@@ -48,8 +39,8 @@ def test_the_daemons_own_code_wins():
     assert reply_code(gone) == "target_closed"
     # a code ESUM doesn't act on beats text that would imply another
     assert reply_code(failed("No page open; Session 'x' is not open", code="no_page")) == "no_page"
-    assert reply_code(failed(CLOSED, code=7)) == "target_closed"  # a non-string code is ignored
-    assert reply_code({"success": True, "output": CLOSED}) is None  # only failures have codes
+    assert reply_code(failed(TOKEN, code=7)) == AUTH_REJECTED  # a non-string code is ignored
+    assert reply_code({"success": True, "output": TOKEN}) is None  # only failures have codes
 
 
 def test_codes_classify_the_failure():
@@ -66,7 +57,6 @@ def test_codes_classify_the_failure():
 
 @pytest.mark.parametrize("reply, code", [
     (failed("Error: x", code="tab_not_open"), "tab_not_open"),
-    (failed(TAB_NOT_OPEN), "tab_not_open"),
     (failed("Error: x"), None),
 ])
 def test_the_client_raises_with_the_code(reply, code):
@@ -79,6 +69,5 @@ def test_the_client_raises_with_the_code(reply, code):
 
 
 def test_cookie_list_reads_an_empty_jar():
-    assert cookie_jar("0 cookies in this session") == []   # 0.10+
-    assert cookie_jar("[]") == []                          # 0.8, 0.9
+    assert cookie_jar("0 cookies in this session") == []
     assert cookie_jar('[{"name": "a", "value": "b"}]') == [{"name": "a", "value": "b"}]

@@ -18,6 +18,7 @@ from esum.browser import session as session_mod
 from esum.browser.daemon import BrowserError
 from esum.browser.session import BrowserSession, TabLost
 from esum.core.context import Options
+from esum.core.outcomes import failure_outcome
 from esum.transport import Request, browser_http, in_page
 
 from test_browser_transports import FakeDaemon, FakeTab, make_site
@@ -143,6 +144,32 @@ def test_native_attaches_to_the_address_chrome_wrote(fake, native_profile):
 def test_native_without_remote_debugging_says_how_to_turn_it_on(fake, native_profile):
     with pytest.raises(BrowserError, match="chrome://inspect/#remote-debugging"):
         session(fake, "native").cookies()
+
+
+@pytest.mark.parametrize("mode, fix", [
+    ("native", "chrome://inspect/#remote-debugging"),
+    ("attach", "--cdp=http://127.0.0.1:<port>"),
+])
+@pytest.mark.parametrize("port_file", [True, False])
+def test_a_chrome_that_cant_be_attached_says_what_to_turn_on(fake, native_profile, mode, fix, port_file):
+    """Chrome leaves its port file behind when remote debugging goes off, so the connection is refused.
+    The help named the site as the likely cause."""
+    if port_file:
+        (native_profile / "DevToolsActivePort").write_text("9222\n/devtools/browser/old\n", encoding="ascii")
+    refused = "patchright-cli attach: Error: <module>: connect ECONNREFUSED 127.0.0.1"
+
+    class Refusing(ClosingDaemon):
+        def _run(self, command, args, name, options):
+            if command == "attach":
+                raise BrowserError(refused)
+            return super()._run(command, args, name, options)
+
+    with pytest.raises(BrowserError) as info:
+        session(Refusing(), mode, "http://127.0.0.1:9333" if mode == "attach" else None).cookies()
+    shown = failure_outcome(info.value)
+    assert fix in shown.help and "site may have changed" not in shown.help
+    if port_file or mode == "attach":
+        assert refused in shown.message  # the raw error stays (D-52)
 
 
 def test_native_rejects_cdp_and_is_never_the_default():
