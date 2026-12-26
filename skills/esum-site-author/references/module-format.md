@@ -604,8 +604,9 @@ Each call works in its own named tab (patchright-cli ≥ 0.15.1, checked at star
 end; parallel calls on a session never touch each other's pages, and their requests overlap. T3 opens one tab per origin. The tab first loads the
 site's `base_url` (or `extras["browser_home"]`), and ESUM waits up to 20 s for an anti-bot
 interstitial to clear. When an action falls short, the agent can drive the same session with
-plain patchright-cli commands, such as `patchright-cli -s=esum snapshot` (never in native mode,
-where the session is the user's whole browser).
+plain patchright-cli commands in a tab of its own, such as
+`patchright-cli -s=esum --tab=<name> open <url>` (never in native mode, where the session is the
+user's whole browser).
 
 **Site extras the browser transports read:**
 

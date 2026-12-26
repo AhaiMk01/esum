@@ -9,6 +9,13 @@
   instead of "ESUM's tab ... was closed or left the site", and files a page downloads while ESUM
   opens it in the managed browser are deleted instead of piling up in
   `~/.esum/browser/.patchright-cli/`.
+- `esum-site-author` skill: agents follow links with a real `click` and use `goto` for addresses they
+  start from or build. A click that opens a new tab is followed with `adopt`. Exploring a site now
+  needs patchright-cli 0.16.1.
+- `esum-site-author` skill: "observe only" while exploring is now a default you can widen for a site
+  in your own words.
+- Fixed: the skill's logged-in and Markdown-site steps now create their named tab with `open`;
+  `goto` failed there.
 
 ## 0.3.1
 

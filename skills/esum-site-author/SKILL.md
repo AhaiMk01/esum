@@ -31,8 +31,9 @@ meant to ship.
    free: not a site or engine shown by `esum list` (a custom folder named after an engine holds
    engine configs, so a standalone site there is never found), and not `list`, `docs` or `help`.
    Record the user's questions as the dogfood question set, mapped to 2–5 target actions. Include
-   at least one handoff between calls, such as list → thread. Done when the set, URL, free name,
-   and login answer are recorded.
+   at least one handoff between calls, such as list → thread. If the user says what you may click or
+   do on the site beyond observing, record that too, but don't ask for it (discovery.md, "Rules while
+   exploring"). Done when the set, URL, free name, and login answer are recorded.
 
 2. **Probe.** Run `uv run <this skill>/scripts/probe.py <url>`. It reports which transport answers
    (ESUM's own T1 request, T1 with a browser user agent, T2), challenge pages, login walls, the
@@ -43,9 +44,9 @@ meant to ship.
    every target action, find the data source (JSON API, embedded JSON or HTML), its ids, paging,
    and what a logged-out answer looks like. Confirm each source over its transport: public T1/T2
    sources with `probe.py --page <URL>`; login-only and T3 sources with the in-page fetch in
-   discovery.md, since the probe has no cookies and no browser. **Observe only**: clicks that change
-   anything need the user's approval, and the user logs in themselves. Done when every target
-   action has, written down, a confirmed source and transport, its id format, how it pages and
+   discovery.md, since the probe has no cookies and no browser. **Observe only** unless the
+   user allowed more (discovery.md, "Rules while exploring"), and the user logs in themselves. Done
+   when every target action has, written down, a confirmed source and transport, its id format, how it pages and
    what follows its last page, what a guest gets, and ground truth for each output kind
    (discovery.md §2, §4), and every list source is proven whole or its gap is written down
    (discovery.md §4).
