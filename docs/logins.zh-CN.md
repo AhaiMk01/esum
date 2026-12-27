@@ -6,7 +6,7 @@
 
 ## 哪些站点会启动 Chrome
 
-FlyerTalk、Reddit、LINUX DO、NodeSeek、NGA、看雪、吾爱破解、一亩三分地、CardCenter、Aligned Incentives、Hyatt、Hilton、Marriott 和 Discourse 收藏要经过 Chrome，需要 patchright-cli 0.15.2 或更新版本
+FlyerTalk、Reddit、LINUX DO、NodeSeek、NGA、看雪、吾爱破解、一亩三分地、CardCenter、Aligned Incentives、Hyatt、Hilton、Marriott 和 Discourse 收藏要经过 Chrome，需要 patchright-cli 0.16.2 或更新版本
 （`uv tool install -U patchright-cli`）。更旧的 daemon 会在启动 Chrome 前被 ESUM 拒绝。
 
 ```sh

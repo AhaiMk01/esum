@@ -229,7 +229,7 @@ def test_t3_opens_managed_session_and_fetches_in_a_named_tab(fake, isolated):
     (opened,) = fake.session_opens()
     assert opened[2] == "esum"
     assert opened[3] == {"persistent": True, "profile": str(isolated / "browser" / "profile"),
-                         "background": True}
+                         "background": True, "no-snapshot": True}
     tab_open = next(c for c in fake.calls if c[0] in ("open", "background-open") and "tab" in c[3])
     assert tab_open[1] == ("https://forum.example",) and tab_open[3]["tab"].startswith("esum-")
     assert "fetch" in fake.fns

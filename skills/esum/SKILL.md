@@ -78,8 +78,8 @@ network's own message: read it and decide what to do.
   human" box) is still showing in ESUM's tab, and ESUM left that tab open for you. Whenever you
   get it, try the check yourself without asking first. The `help:` line names its session and
   tab. Complete it with patchright-cli on **that tab only**:
-  `patchright-cli -s=<session> --tab=<tab> screenshot` (the viewport: not `--full-page`; run it
-  again if it times out), find the box, then `mousemove <x> <y>`, `mousedown`, `mouseup` on it with
+  `patchright-cli -s=<session> --tab=<tab> screenshot` (the viewport: not
+  `--full-page`), find the box, then `mousemove <x> <y>`, `mousedown`, `mouseup` on it with
   the same `-s`/`--tab` (the check sits in a closed frame, so `snapshot` and `click <ref>` can't
   reach it). Mouse coordinates are the screenshot file's pixels: if your image viewer shrank it,
   scale back up. If the help says the tab is zoomed, don't click: treat it like

@@ -43,9 +43,8 @@ sites answer `<page>.json`.
 
 ## 2. Explore with patchright-cli
 
-ESUM itself runs on patchright-cli 0.15.2 or newer; exploring needs 0.16.1, the first with every step
-below. Check with `patchright-cli --version`, and upgrade with
-`uv tool install -U patchright-cli`, then `patchright-cli kill-all` so a running daemon restarts
+ESUM and the steps below need patchright-cli 0.16.2 or newer. Check with `patchright-cli --version`,
+and upgrade with `uv tool install -U patchright-cli`, then `patchright-cli kill-all` so a running daemon restarts
 on it. If `--version` still shows an older version, another copy
 comes first on the PATH (`where patchright-cli` on Windows, `which -a patchright-cli` elsewhere,
 often a `pip install --user` one): remove it with the tool that installed it.

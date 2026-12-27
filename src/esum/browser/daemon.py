@@ -36,10 +36,11 @@ from typing import Any
 from ..core.errors import EsumError
 
 DEFAULT_PORT = 9321
-MIN_VERSION = (0, 15, 2)  # named tabs (0.8), daemon-info (0.9.1), no CDP Runtime.enable on every page
+MIN_VERSION = (0, 16, 2)  # named tabs (0.8), daemon-info (0.9.1), no CDP Runtime.enable on every page
                           # (0.11): before it, bot checks could tell ESUM's tabs are automated;
                           # in attach and native mode, leaves the user's own tabs alone (0.15.1, D-105)
-                          # and opens ESUM's without taking the focus (0.15.2, D-108)
+                          # and opens ESUM's without taking the focus (0.15.2, D-108); screenshots a
+                          # background tab, and names its version in every reply (0.16.2, D-109)
 COMMAND_TIMEOUT = 120.0  # what patchright-cli's own client allows a command
 START_TIMEOUT = 60.0
 TOKEN_DIR = Path.home() / ".patchright-cli"  # the daemon's default token directory
@@ -50,15 +51,7 @@ SESSION_NOT_OPEN = "session_not_open"
 TAB_NOT_OPEN = "tab_not_open"
 TARGET_CLOSED = "target_closed"  # also a page that closed or crashed outside the daemon
 NO_PAGE = "no_page"
-AUTH_REJECTED = "auth_rejected"  # ESUM's own: patchright-cli rejects a stale token without a code
-
-# The one failure the daemon names in text only. Anchored where the daemon puts it, because `eval`
-# passes a page's own exception text through.
-_TOKEN_REJECTED = re.compile(r"^Error: the patchright-cli daemon on port \d+ rejected the auth token")
-# How a daemon started before an upgrade refuses a background open: before 0.12, and 0.12 to 0.15.1
-# for an attached session.
-_OLD_DAEMON = re.compile(r"^(?:Error: )?(?:Unknown command: background-open|"
-                         r"Session '[^']*' is attached; background opening requires)")
+AUTH_REJECTED = "auth_rejected"
 
 
 # The guard every in-tab evaluation goes through: run `fn(arg)` only on the origin we opened.
@@ -69,12 +62,14 @@ _ON_ORIGIN = """(async (origin, fn, arg) => {
 
 
 def reply_code(reply: dict[str, Any]) -> str | None:
-    """A failed reply's code: the daemon's own, or `AUTH_REJECTED` for a refused token, else None."""
-    if reply.get("success") is not False:
-        return None
-    if isinstance(code := reply.get("code"), str):
-        return code
-    return AUTH_REJECTED if _TOKEN_REJECTED.search(str(reply.get("output", ""))) else None
+    """A failed reply's code, None when the daemon gave none."""
+    code = reply.get("code")
+    return code if reply.get("success") is False and isinstance(code, str) else None
+
+
+def _supported(version: str) -> bool:
+    m = re.search(r"(\d+)\.(\d+)(?:\.(\d+))?", version)
+    return bool(m) and (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)) >= MIN_VERSION
 
 
 class BrowserError(EsumError):
@@ -97,6 +92,7 @@ class DaemonClient:
         self.executable = executable
         self._started = False
         self._version_ok = False
+        self._daemon_ok = False
         self._token_path: Path | None = None  # from daemon-info; None means the default path
 
     def command(self, command: str, args: list[str] | tuple[str, ...] = (), *, session: str,
@@ -110,16 +106,26 @@ class DaemonClient:
         if not isinstance(reply, dict) or not isinstance(reply.get("success"), bool):
             raise BrowserError(f"patchright-cli {command} (session {session!r}): unexpected daemon "
                                f"reply {str(reply)[:200]!r}; is patchright-cli a supported version?")
+        self._check_daemon(reply)
         output = str(reply.get("output", ""))
         if not reply["success"]:
-            help = None
-            if command == "background-open" and _OLD_DAEMON.search(output):
-                help = (f"The patchright-cli daemon on port {self.port} was started by an older version. Restart "
-                        "it (`patchright-cli kill-all`) when its sessions may be closed, and rerun. ESUM has "
-                        "left those sessions running")
             raise BrowserError(f"patchright-cli {command} (session {session!r}): {output}",
-                               help=help, code=reply_code(reply))
+                               code=reply_code(reply))
         return output
+
+    def _check_daemon(self, reply: dict[str, Any]) -> None:
+        """Refuse a daemon still running from before an upgrade, by the version its first reply gives
+        (none before 0.16.2). A session's first command only opens or lists, so no write has run."""
+        if self._daemon_ok:
+            return
+        version = str(reply.get("daemon_version") or "")
+        if not _supported(version):
+            wanted = ".".join(map(str, MIN_VERSION))
+            raise BrowserError(f"the patchright-cli daemon on port {self.port} still runs "
+                               f"{version or 'a version before 0.16.2'}; ESUM needs {wanted} or newer",
+                               help="Restart it (`patchright-cli kill-all`) when its sessions may be closed, "
+                                    "and rerun. ESUM has left those sessions running")
+        self._daemon_ok = True
 
     def evaluate(self, fn: str, arg: Any = None, *, origin: str, session: str, tab: str) -> Any:
         """Evaluate a function behind the origin guard and return its structured reply."""
@@ -200,8 +206,7 @@ class DaemonClient:
 
     def _apply(self, info: dict[str, Any]) -> None:
         version = info.get("version") or ""
-        m = re.search(r"(\d+)\.(\d+)(?:\.(\d+))?", version)
-        if not m or (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)) < MIN_VERSION:
+        if not _supported(version):
             raise BrowserError(f"ESUM needs patchright-cli {'.'.join(map(str, MIN_VERSION))} or newer "
                                f"(older ones let bot checks detect its tabs, and in attach and native "
                                f"mode disturb your own tabs and take the focus); found "

@@ -24,7 +24,8 @@ import io
 
 
 class FakeDaemonServer:
-    """A local TCP server speaking patchright-cli's protocol: 4-byte length + JSON, one per connection."""
+    """A local TCP server speaking patchright-cli's protocol: 4-byte length + JSON, one per connection.
+    A reply that names no `daemon_version` gets the current one."""
 
     def __init__(self, reply=None):
         self.reply = reply or (lambda msg: {"success": True, "output": f"ran {msg['command']}"})
@@ -52,7 +53,7 @@ class FakeDaemonServer:
                     data += conn.recv(length - len(data))
                 msg = json.loads(data)
                 self.messages.append(msg)
-                out = json.dumps(self.reply(msg)).encode()
+                out = json.dumps({"daemon_version": "0.16.2", **self.reply(msg)}).encode()
                 conn.sendall(struct.pack("!I", len(out)) + out)
 
     def close(self):
@@ -162,7 +163,7 @@ def _fake_cli(tmp_path, monkeypatch, version_output, daemon_info=None):
 
 def test_too_old_patchright_cli_fails_clearly(tmp_path, monkeypatch):
     _fake_cli(tmp_path, monkeypatch, "patchright-cli 0.5.0\n")
-    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.2 or newer.*found patchright-cli 0\.5\.0.*uv tool install -U patchright-cli") as e:
+    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.16\.2 or newer.*found patchright-cli 0\.5\.0.*uv tool install -U patchright-cli") as e:
         DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
     # the agent upgrades on its own (skills/esum: keep patchright-cli current), so help gives both steps
     assert "`uv tool install -U patchright-cli`, then `patchright-cli kill-all`" in e.value.help
@@ -172,25 +173,24 @@ def test_patchright_cli_before_0_11_is_refused(tmp_path, monkeypatch):
     """0.10 speaks the protocol but enables CDP Runtime on every page, which bot checks detect."""
     _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.10.0", "protocol": 1, "port": 9321,
                                                  "token_path": None})
-    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.2 or newer.*found 0\.10\.0"):
+    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.16\.2 or newer.*found 0\.10\.0"):
         DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
 
 
-def test_patchright_cli_0_15_1_is_refused_and_0_15_2_accepted(tmp_path, monkeypatch):
-    """0.15.1 and older can't open a tab in the user's Chrome without bringing it to the front
-    (D-108), so the patch level counts."""
-    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.1", "protocol": 1, "port": 9321,
+def test_patchright_cli_0_16_1_is_refused_and_0_16_2_accepted(tmp_path, monkeypatch):
+    """0.16.1 often can't screenshot a background tab (D-109), so the patch level counts."""
+    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.16.1", "protocol": 1, "port": 9321,
                                                  "token_path": None})
-    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.15\.2 or newer.*found 0\.15\.1"):
+    with pytest.raises(BrowserError, match=r"needs patchright-cli 0\.16\.2 or newer.*found 0\.16\.1"):
         DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
-    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.2", "protocol": 1, "port": 9321,
+    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.16.2", "protocol": 1, "port": 9321,
                                                  "token_path": None})
     DaemonClient(_free_port(), cwd=str(tmp_path)).check_version()
 
 
 def test_version_check_is_cached_per_executable(tmp_path, monkeypatch):
     port = _free_port()
-    exe, runs = _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.2", "protocol": 1,
+    exe, runs = _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.16.2", "protocol": 1,
                                                              "port": port, "token_path": None})
     DaemonClient(port, cwd=str(tmp_path)).check_version()
     DaemonClient(port, cwd=str(tmp_path)).check_version()  # a later esum call
@@ -206,7 +206,7 @@ def test_daemon_info_supplies_the_token_path(tmp_path, monkeypatch, server):
     token = tmp_path / "elsewhere" / "daemon.token"
     token.parent.mkdir()
     token.write_text("s3cret\n", encoding="utf-8")
-    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.15.2", "protocol": 1, "port": server.port,
+    _fake_cli(tmp_path, monkeypatch, "unused", {"version": "0.16.2", "protocol": 1, "port": server.port,
                                                  "token_path": str(token)})
     client = DaemonClient(server.port, cwd=str(tmp_path))
     client._started = True
@@ -242,7 +242,7 @@ def test_a_stale_token_is_read_again_once(server, tmp_path, monkeypatch):
     def reply(msg):
         if msg.get("token") == "old":
             path.write_text("new", encoding="utf-8")
-            return {"success": False, "output": "Error: the patchright-cli daemon on port 1 rejected the auth token."}
+            return {"success": False, "output": "refused", "code": "auth_rejected"}
         return {"success": True, "output": "ok"}
 
     server.reply = reply
@@ -252,24 +252,19 @@ def test_a_stale_token_is_read_again_once(server, tmp_path, monkeypatch):
     assert [m["token"] for m in server.messages] == ["old", "new"]
 
 
-@pytest.mark.parametrize("mode, refusal", [
-    ("managed", "Unknown command: background-open"),  # before 0.12
-    ("attach", "Error: Session 'esum-attach-127-0-0-1-9222' is attached; background opening requires "
-               "an owned headed session. Use another session name."),  # 0.12 to 0.15.1
-])
-def test_a_daemon_from_before_an_upgrade_is_named_without_a_foreground_fallback(server, mode, refusal):
-    from esum.browser.session import BrowserSession
-
-    server.reply = lambda msg: ({"success": False, "output": refusal} if msg["command"] == "background-open"
-                                else {"success": True, "output": "[]"})
+@pytest.mark.parametrize("version", [None, "0.16.1"])
+@pytest.mark.parametrize("mode", ["managed", "attach"])
+@pytest.mark.parametrize("success", [True, False])
+def test_a_daemon_from_before_an_upgrade_is_refused_at_the_first_reply(server, mode, version, success):
+    """The daemon keeps running the old version after an upgrade; before 0.16.2 it doesn't say which."""
+    server.reply = lambda msg: {"success": success, "output": "x", "daemon_version": version}
     client = DaemonClient(server.port)
     client._version_ok = True
-    with pytest.raises(BrowserError) as raised:
+    with pytest.raises(BrowserError, match=rf"port {server.port} still runs {version or 'a version before'}") as raised:
         BrowserSession(mode, client=client).open_tab("https://forum.example/")
 
-    assert refusal in str(raised.value)
-    assert "patchright-cli kill-all" in raised.value.help and str(server.port) in raised.value.help
-    assert "open" not in [msg["command"] for msg in server.messages]
+    assert "patchright-cli kill-all" in raised.value.help
+    assert [msg["command"] for msg in server.messages] == ["background-open" if mode == "managed" else "tab-list"]
 
 
 def test_evaluate_encodes_the_origin_guard_at_the_daemon_boundary():

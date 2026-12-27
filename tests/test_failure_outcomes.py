@@ -100,8 +100,8 @@ def test_missing_item_via_action_interface(name, engine_world, capsys, action_ru
 @pytest.mark.parametrize("kind, args, written, digest", [
     ('login', ('demo',), None, '351bea101b82ef91abbb43ed3a533a3375f8b6675a14e4cabb9e8e423df0de6a'),
     ('login', ('demo',), ['first item'], '77cbcd071db0522b448a24c602a05d31a671910efb1372fa47fb3c95fa610e9e'),
-    ('check', ('demo', 'https://demo.invalid/', 'esum', 'tab'), None, 'f16acada5f9ca3b245edf7e84b3be2a1ddc2f410a1de29d22d7f2e1fbc59b401'),
-    ('check', ('demo', 'https://demo.invalid/', 'esum', 'tab'), ['first item'], '2a1e7e126ef1d2ff77bda561e84e169be6c2a93ea9aea66c1ef38f810e36ce53'),
+    ('check', ('demo', 'https://demo.invalid/', 'esum', 'tab'), None, '96f7d7bc0c2dbdf395a14377cee1429024e885d27e44f17eda7b0b4fd7f954bd'),
+    ('check', ('demo', 'https://demo.invalid/', 'esum', 'tab'), ['first item'], '48932583b257148a9ae59123c112143becce9169e6566027f0ff25b3053e013c'),
     ('check', ('demo', 'https://demo.invalid/', 'esum', 'tab', 1.25), None, 'fbd026518c666a23a062ef6cd2a4a9f2361a0d158a0f1b1a03a0ed6e316dd3c1'),
     ('check', ('demo', 'https://demo.invalid/', 'esum', 'tab', 1.25), ['first item'], '58bea6e98fffb4d6738484dc11abdc143c07341750d95b0be82d9b57aeb245e7')])
 def test_fixed_login_and_check_output_bytes(kind, args, written, digest):

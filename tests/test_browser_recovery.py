@@ -35,7 +35,7 @@ class ClosingDaemon(FakeDaemon):
         self.dead: set[str] = set()                  # sessions whose browser was closed
         self.zombies: set[tuple[str, str]] = set()   # (session, named tab) the user closed
         self.bad_urls: set[str] = set()              # a named tab's open fails to navigate
-        self.no_default: set[str] = set()            # sessions whose default tab `tab-close` closed (0.16.1)
+        self.no_default: set[str] = set()            # sessions whose default tab `tab-close` closed
 
     def close_tab_by_user(self, tab: str, session: str = "esum") -> None:
         self.zombies.add((session, tab))
@@ -53,8 +53,9 @@ class ClosingDaemon(FakeDaemon):
                                                      or (command in ("open", "background-open", "close") and tab)):
             raise fail
         if s is not None and name in self.no_default and command == "background-open" and tab is None:
-            raise BrowserError(f"patchright-cli {command} (session {name!r}): The default tab has no page: "
-                               "it closed or crashed.", code="target_closed")
+            if name in self.dead:
+                raise fail
+            return f"Session '{name}' is open. Its default tab has no page."  # 0.16.2
         if s is not None and command == "eval" and (name, tab) in self.zombies:
             raise fail
         if s is not None and command in ("open", "background-open") and tab and args[0] in self.bad_urls:
@@ -93,7 +94,7 @@ def test_closed_browser_is_closed_reopened_and_the_tab_retried(fake):
 
 
 def test_a_session_without_a_default_tab_is_used_as_it_is(fake):
-    """patchright-cli 0.16.1 leaves the session with only named tabs; ESUM needs no other, and closing
+    """`tab-close` can leave a session with only named tabs; ESUM needs no other, and closing
     the session to get a default tab back would close another call's tab."""
     theirs = session(fake).open_tab("https://forum.example/theirs")
     fake.no_default.add("esum")

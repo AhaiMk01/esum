@@ -1,9 +1,9 @@
 """ESUM never wants a file a page downloads.
 
-patchright-cli 0.16 saves such a file in `<cwd>/.patchright-cli/` and names it in the reply to the
-`open`; opening the file's own URL succeeds there and leaves the tab on its blank start page. Before
-0.16 that open fails with "Download is starting" and nothing is saved. The replies below are the
-daemon's own, from 0.16.0 and 0.15.2.
+In the managed browser patchright-cli saves such a file in `<cwd>/.patchright-cli/` and names it in
+the reply to the `open`; opening the file's own URL succeeds and leaves the tab on its blank start
+page. In an attached Chrome that open fails with "Download is starting" and the file goes to that
+Chrome's own folder. The replies below are the daemon's own, from 0.16.0 and 0.16.2.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from __future__ import annotations
 import pytest
 
 from esum.browser.daemon import BrowserError
-from esum.browser.session import BrowserSession, TabLost
+from esum.browser.session import BrowserSession, TabLost, session_name
 from esum.transport import Request, in_page
 
 from test_browser_transports import FakeDaemon, make_site
@@ -56,6 +56,21 @@ def test_a_url_that_is_a_file_says_so(saved, line):
         BrowserSession(client=fake).open_tab(FILE)
     assert not isinstance(e.value, TabLost) and FILE in str(e.value) and e.value.help
     assert fake.named() == []
+
+
+def test_a_url_that_is_a_file_says_so_in_an_attached_chrome(saved):
+    class AttachedDaemon(FakeDaemon):
+        def _run(self, command, args, name, options):
+            output = super()._run(command, args, name, options)
+            if args and args[0] == FILE:
+                raise BrowserError(f"patchright-cli {command} (session {name!r}): Error: <module>: Download is starting")
+            return output
+
+    fake = AttachedDaemon()
+    with pytest.raises(BrowserError, match="is a file download, not a page") as e:
+        BrowserSession("attach", client=fake).open_tab(FILE)
+    assert FILE in str(e.value) and e.value.help
+    assert fake.named(session_name("attach", None)) == []
 
 
 def test_a_t3_entry_page_that_is_a_file_says_so(saved):

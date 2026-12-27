@@ -1,35 +1,31 @@
 """How ESUM tells failures apart. Every failed daemon reply becomes a `BrowserError` with the daemon's
-own `code`; only a refused token has none, and is told by its message (`reply_code`). The rest of ESUM
-reads only codes. If patchright-cli renames a code or rewords that message, update browser/daemon.py
-and this file."""
+own `code` (`reply_code`), and the rest of ESUM reads only codes. If patchright-cli renames a code,
+update browser/daemon.py and this file."""
 
 import pytest
 
-from esum.browser.daemon import AUTH_REJECTED, BrowserError, DaemonClient, reply_code
+from esum.browser.daemon import BrowserError, DaemonClient, reply_code
 from esum.browser.session import cookie_jar, is_closed, is_not_open, is_tab_gone
 
 
 def failed(output: str, **extra) -> dict:
-    return {"success": False, "output": output, **extra}
+    return {"success": False, "output": output, "daemon_version": "0.16.2", **extra}
 
 
 CLOSED = "Error: Target page, context or browser has been closed"
 TOKEN = "Error: the patchright-cli daemon on port 9321 rejected the auth token. Run the client as the same user"
 
 
-def test_only_a_refused_token_is_told_by_its_message():
-    assert reply_code(failed(TOKEN)) == AUTH_REJECTED
-    assert reply_code(failed(CLOSED)) is None
-
-
 @pytest.mark.parametrize("output", [
+    CLOSED,
+    TOKEN,
     "Error: Error: The stream has been closed",                      # a page's own exception
     "Error: page.evaluate: Error: Session 'chat' is not open",       # page text, not the daemon's
     "Error: page.evaluate: Error: Tab 'news' is not open yet",
     "Error: page.evaluate: Error: server rejected the auth token",
 ])
-def test_page_errors_that_sound_alike_get_no_code(output):
-    """eval passes a page's exception through; only the daemon's own messages imply a code."""
+def test_a_message_implies_no_code(output):
+    """eval passes a page's exception through, so text is no evidence."""
     assert reply_code(failed(output)) is None
 
 
@@ -39,8 +35,8 @@ def test_the_daemons_own_code_wins():
     assert reply_code(gone) == "target_closed"
     # a code ESUM doesn't act on beats text that would imply another
     assert reply_code(failed("No page open; Session 'x' is not open", code="no_page")) == "no_page"
-    assert reply_code(failed(TOKEN, code=7)) == AUTH_REJECTED  # a non-string code is ignored
-    assert reply_code({"success": True, "output": TOKEN}) is None  # only failures have codes
+    assert reply_code(failed(TOKEN, code=7)) is None  # a non-string code is ignored
+    assert reply_code({"success": True, "output": TOKEN, "code": "x"}) is None  # only failures have codes
 
 
 def test_codes_classify_the_failure():

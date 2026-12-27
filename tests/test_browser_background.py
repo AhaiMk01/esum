@@ -6,7 +6,7 @@ from esum.browser.session import BrowserSession
 
 def managed_options(isolated):
     return {"persistent": True, "profile": str(isolated / "browser" / "profile"),
-            "background": True}
+            "background": True, "no-snapshot": True}
 
 
 def test_managed_ensure_promotes_an_existing_session_without_replacing_tabs(isolated):
@@ -68,12 +68,11 @@ def test_named_open_recreates_managed_profile_after_daemon_replacement(isolated,
 
 @pytest.mark.parametrize("mode, session", [("attach", "esum-attach-127-0-0-1-9222"), ("native", "esum-native")])
 def test_a_tab_in_the_users_chrome_opens_in_the_background(isolated, native_profile, mode, session):
-    """patchright-cli 0.15.2 takes a background open on an attached session; a plain one brings the
-    user's Chrome to the front. ESUM's profile is never named: this is not ESUM's browser."""
+    """A plain open brings the user's Chrome to the front. ESUM's profile is never named: this is not ESUM's browser."""
     (native_profile / "DevToolsActivePort").write_text("9222\n/devtools/browser/abc\n", encoding="ascii")
     daemon = FakeDaemon()
     BrowserSession(mode, client=daemon).open_tab("https://forum.example/read").close()
 
     (opened,) = [call for call in daemon.calls if call[0] in ("open", "background-open")]
     assert opened[0] == "background-open" and opened[2] == session
-    assert set(opened[3]) == {"background", "tab"} and opened[3]["background"] is True
+    assert set(opened[3]) == {"background", "no-snapshot", "tab"} and opened[3]["background"] is True

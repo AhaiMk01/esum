@@ -77,7 +77,7 @@ class CheckNeeded(EsumError):
                      f"that ESUM's tab is zoomed and shows a check, then `{pc} close`")
         else:
             steps = (f"Complete the check in that tab: `{pc} screenshot` (the viewport, not "
-                     f"--full-page; run it again if it times out), find the check box, then "
+                     f"--full-page), find the check box, then "
                      f"`{pc} mousemove <x> <y>`, `{pc} mousedown`, `{pc} mouseup` on it (a snapshot "
                      f"can't see inside the check's frame). Mouse coordinates are the screenshot "
                      f"file's pixels. Rerun this command a few seconds later, and `{pc} close` when "

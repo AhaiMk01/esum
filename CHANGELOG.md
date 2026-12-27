@@ -2,22 +2,21 @@
 
 ## Unreleased
 
-- Works with patchright-cli 0.16.1, and now needs 0.15.2 or newer.
+- Now needs patchright-cli 0.16.2 or newer: run `uv tool install -U patchright-cli`, then
+  `patchright-cli kill-all`. If the old daemon is still running after an upgrade, ESUM says so.
 - `--browser=attach` and `--browser=native` open ESUM's tabs in the background, as the default mode
   does: your Chrome no longer comes to the front on every call.
 - Fixed: when ESUM couldn't attach to your Chrome (`--browser=attach` or `native`), the help said the
   site may have changed; it now says what to turn on in Chrome.
 - A browser check's steps no longer have the agent scale the click on a HiDPI screen: a screenshot
   now has the page's own pixels.
-- Fixed: with patchright-cli 0.16.1, every managed-mode call failed with "The default tab has no page"
-  after `tab-close` closed the session's default tab while another call's tab was open.
-- Fixed: with patchright-cli 0.16, opening a URL that turns out to be a file download now says so
+- Fixed: opening a URL that turns out to be a file download now says so
   instead of "ESUM's tab ... was closed or left the site", and files a page downloads while ESUM
   opens it in the managed browser are deleted instead of piling up in
   `~/.esum/browser/.patchright-cli/`.
+- A page that starts a download as it loads now opens instead of timing out after 30 seconds.
 - `esum-site-author` skill: agents follow links with a real `click` and use `goto` for addresses they
-  start from or build. A click that opens a new tab is followed with `adopt`. Exploring a site now
-  needs patchright-cli 0.16.1.
+  start from or build. A click that opens a new tab is followed with `adopt`.
 - `esum-site-author` skill: "observe only" while exploring is now a default you can widen for a site
   in your own words.
 - Fixed: the skill's logged-in and Markdown-site steps now create their named tab with `open`;
