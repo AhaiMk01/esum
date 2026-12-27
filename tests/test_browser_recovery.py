@@ -127,6 +127,39 @@ def test_a_restarted_chrome_is_attached_again_never_replaced(fake, native_profil
     assert fake.replaced == [] and fake.names().count("attach") == 2
 
 
+@pytest.mark.parametrize("mode", ["attach", "native"])
+@pytest.mark.parametrize("new_call", [True, False])
+@pytest.mark.parametrize("step", ["open_tab", "cookies", "identity"])
+def test_a_session_the_daemon_forgot_is_attached_again(fake, native_profile, mode, new_call, step):
+    """The daemon exits after 30 idle minutes, and the next one doesn't know the session: `open` there
+    starts a browser without the user's logins, also on 0.16.5."""
+    (native_profile / "DevToolsActivePort").write_text("9222\n/devtools/browser/abc\n", encoding="ascii")
+    s = BrowserSession(mode, client=fake)
+    s.open_tab("https://forum.example/a").close()
+    fake.sessions.clear()
+    if new_call:
+        s = BrowserSession(mode, client=fake)
+    s.open_tab("https://forum.example/b") if step == "open_tab" else getattr(s, step)()
+    assert fake.names().count("attach") == 2
+    assert "context" in fake.sessions[s.name]["options"]     # the attached session, not one `open` started
+
+
+def test_a_chrome_that_restarts_after_the_check_is_attached_again(fake):
+    """0.16.5: `open` fails with `target_closed` on a session whose attached Chrome has gone."""
+    s = session(fake, "attach", "http://127.0.0.1:9222")
+    s.cookies()
+    run = fake._run
+
+    def restarting(command, args, name, options):
+        if command == "background-open" and fake.names().count("background-open") == 1:
+            raise BrowserError(f"The browser of session '{name}' has ended.", code="target_closed")
+        return run(command, args, name, options)
+
+    fake._run = restarting
+    s.open_tab("https://forum.example/b")
+    assert fake.names().count("background-open") == 2
+
+
 def test_a_chrome_that_stays_closed_is_an_error(fake):
     s = session(fake, "attach", "http://127.0.0.1:9222")
     s.cookies()

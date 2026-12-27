@@ -134,9 +134,10 @@ class BrowserSession:
 
     def ensure_open(self) -> None:
         """Open or attach the session, also again after its browser was closed; the lock keeps
-        parallel calls from doing it twice. An attached Chrome is checked before every step: in a
-        session whose Chrome has gone, `open` starts another browser, without the user's logins,
-        and says it succeeded."""
+        parallel calls from doing it twice. An attached Chrome is checked before every step: once
+        the daemon has exited (idle for 30 minutes, `kill-all`) it no longer knows the session, and
+        `open` starts another browser, without the user's logins, and says it succeeded.
+        patchright-cli 0.16.4 does so too when only that Chrome has gone (0.16.5 refuses)."""
         if self._open and self.mode == "managed":
             return
         with self.lock():
