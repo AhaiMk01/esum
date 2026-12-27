@@ -169,6 +169,7 @@ def test_search_action_body_and_hints(action_runner, fake_http, matrix):
     assert sent["name"] == "specificDatesSlice"
     inputs = sent["inputs"]
     assert inputs["cabin"] == "PREMIUM-COACH" and inputs["maxStopCount"] == 0
+    assert "internalUser" not in inputs    # Matrix answers HTTP 400 to it (seen 2026-12-26)
     assert [(s["origins"], s["destinations"], s["date"]) for s in inputs["slices"]] == [
         (["JFK"], ["NRT"], "2027-02-16"), (["NRT"], ["JFK"], "2027-02-23")]
     assert inputs["slices"][1]["routeLanguage"] == "AA+"

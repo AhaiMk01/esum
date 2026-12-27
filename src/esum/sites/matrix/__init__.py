@@ -84,7 +84,7 @@ def _inputs(slices: list[dict], *, cabin: str, stops: int | None, adults: int, c
         raise ArgumentError(f"--stops {stops}: Matrix takes 0 (nonstop), 1 or 2; leave it out for any number")
     inputs = {"filter": {}, "page": {"current": 1, "size": limit}, "slices": slices,
               "pax": {"adults": adults, **({"children": children} if children else {})},
-              "firstDayOfWeek": "SUNDAY", "internalUser": False, "sliceIndex": 0, "sorts": SORTS[sort],
+              "firstDayOfWeek": "SUNDAY", "sliceIndex": 0, "sorts": SORTS[sort],
               "cabin": CABINS[cabin], "changeOfAirport": True, "checkAvailability": True}
     if stops is not None:
         inputs["maxStopCount"] = stops
