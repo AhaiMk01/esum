@@ -229,6 +229,103 @@ def test_layout_change_is_reported():
         airlines("<html></html>")
 
 
+# --- entries the parsers can't read ---------------------------------------------------------------
+
+def edited(name: str, old: str, new: str) -> str:
+    """A fixture with every `old` in its payload replaced; both as they read in the payload's JSON."""
+    html, old, new = text(name), old.replace('"', '\\"'), new.replace('"', '\\"')
+    assert old in html
+    return html.replace(old, new)
+
+
+SCHEDULE, TYPE, ROUTES = "schedule_LON-NYC.html", "type_boeing-787-9.html", "routes_ua_boeing-777-200.html"
+ACTIONS = {   # fixture: the action that reads it, its arguments, its page
+    SCHEDULE: ("schedule", {"route": "LON-NYC"}, "/super-schedule/LON-NYC"),
+    TYPE: ("fleet", {"type": "boeing-787-9"}, "/aircraft/boeing-787-9"),
+    ROUTES: ("routes", {"airline": "ua", "type": "boeing-777-200"}, "/routes/ua/boeing-777-200"),
+    "fleet_ua.html": ("fleet", {"airline": "ua"}, "/ua"),
+}
+
+
+@pytest.fixture
+def listed(action_runner, fake_http, aerolopa):
+    """Run the action that reads a fixture on this version of its page; its JSON data."""
+    def go(name: str, html: str, **more) -> dict:
+        action, args, path = ACTIONS[name]
+        fake_http.routes[f"{BASE}/aircraft"] = page("/aircraft", "aircraft.html")
+        fake_http.routes[BASE + path] = Response(200, BASE + path, {"content-type": "text/html"}, html.encode())
+        return json.loads(run(action_runner, aerolopa, action, {**args, **more}, json_out=True))["data"]
+    return go
+
+
+@pytest.mark.parametrize("name, old, new, total, unreadable", [
+    (SCHEDULE, '"rows":[{"optionKey"', '"rows":["$L1f",{"optionKey"', 30, "1 entry"),
+    (SCHEDULE, '"flightNo":"BA 115"', '"flightNo":null', 29, "1 entry"),
+    (TYPE, '"variants":[{', '"variants":["$L1f",null,{', 91, "2 entries"),
+    (TYPE, '"aircraft_code":"ac-789"', '"aircraft_code":""', 90, "1 entry"),
+    ("fleet_ua.html", '"aircraft_code":"ua-77m"', '"aircraft_code":null', 37, "1 entry"),
+    (ROUTES, '"routes":[{', '"routes":["$L1f",{', 9, "1 entry"),
+    (ROUTES, '"flights":[{', '"flights":["$L1f",{', 9, "9 entries"),
+    (ROUTES, '"flight_no":"384"', '"flight_no":null', 8, "1 entry"),
+])
+def test_an_entry_that_cant_be_read_is_counted_not_dropped_silently(listed, name, old, new, total, unreadable):
+    intact = listed(name, text(name))
+    assert "unreadable" not in intact
+    data = listed(name, edited(name, old, new))
+    assert data["total"] == total and data["unreadable"].startswith(f"{unreadable} left out")
+
+
+def test_a_filter_that_matches_nothing_still_says_what_was_left_out(listed):
+    data = listed(SCHEDULE, edited(SCHEDULE, '"flightNo":"BA 115"', '"flightNo":null'), flight="BA115")
+    assert data["total"] == 0 and data["unreadable"].startswith("1 entry left out")
+
+
+@pytest.mark.parametrize("name, key", [(SCHEDULE, "publicRows"), (ROUTES, "layouts")])
+def test_a_flight_with_an_unreadable_part_is_left_out_not_shown_as_if_it_had_none(listed, name, key):
+    """Its layout came out blank, or as `not seen yet`."""
+    html = text(name)
+    first = f'\\"{key}\\":[{{\\"' + ("icon" if name == SCHEDULE else "aircraft_code")
+    assert first in html
+    data = listed(name, html.replace(first, first.replace("[", '[\\"$L1f\\",'), 1))
+    assert data["unreadable"].startswith("1 entry left out")
+    assert data["total"] == listed(name, html)["total"] - 1
+
+
+@pytest.mark.parametrize("name, key", [(SCHEDULE, "flightNo"), (TYPE, "aircraft_code"), (ROUTES, "flight_no"),
+                                       ("fleet_ua.html", "aircraft_code")])
+def test_a_page_with_no_readable_entry_is_a_layout_change_not_an_empty_list(listed, name, key):
+    """A renamed key gave rows of blanks, or `no business flights listed`."""
+    with pytest.raises(PageChanged):
+        listed(name, edited(name, f'"{key}":"', f'"{key}":null,"was_{key}":"'))
+
+
+def test_a_route_page_that_lists_no_flight_is_an_empty_list(listed):
+    html = text(SCHEDULE)
+    start = html.index('\\"rows\\":[{\\"optionKey') + len('\\"rows\\":[')
+    data = listed(SCHEDULE, html[:start] + html[html.index('],\\"cabinKey\\"', start):])
+    assert data["total"] == 0 and "unreadable" not in data
+
+
+def test_a_seat_map_says_which_facts_it_could_not_read(action_runner, fake_http, aerolopa):
+    def shown(html):
+        fake_http.routes[f"{BASE}/ua-77m"] = Response(200, f"{BASE}/ua-77m", {"content-type": "text/html"}, html.encode())
+        return run(action_runner, aerolopa, "seatmap", {"code": "ua-77m"})
+
+    name = "seatmap_ua-77m.html"
+    assert "left out" not in shown(text(name))
+    out = shown(edited(name, '"cabins":[{', '"cabins":["$L1f",{'))
+    assert "1 entry left out" in out and "J Business seats: 28, rows 1 to 4" in out
+    with pytest.raises(PageChanged):
+        shown(edited(name, '"cabins":[{', '"cabins":"$L1f","was_cabins":[{'))
+
+
+def test_an_undefined_value_is_an_absent_one():
+    # ba-781 on 2026-12-27: `"seat_products":"$undefined"`, how the payload writes a missing value
+    m = seatmap(edited("seatmap_ua-77m.html", '"seat_products":[', '"seat_products":"$undefined","was":['))
+    assert m["products"] == [] and m["unreadable"] == 0
+    assert seatmap(edited("seatmap_ua-77m.html", '"notes":""', '"notes":"$undefined"'))["notes"] == ""
+
+
 # --- whole actions -----------------------------------------------------------------------------
 
 def test_fleet_by_airline_name(action_runner, fake_http, aerolopa):
