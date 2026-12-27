@@ -262,18 +262,23 @@ def seat_row(seat_id: str, s: dict) -> dict:
 
 
 def seats(html: str) -> tuple[dict, list[dict]]:
-    """A configuration page's seats, in seat-map order (row, then letter)."""
+    """A configuration page's seats, in seat-map order (row, then letter). `rated` says whether the page
+    carries AeroLOPA's ratings at all."""
     _, a = _config_page(html)
     raw = a.get("seats")
     if not isinstance(raw, dict) or not raw:
         raise PageChanged("the seat map page has no seats")
     rows = [seat_row(k, v) for k, v in raw.items() if isinstance(v, dict)]
     rows.sort(key=lambda r: (r["row"], r["seat"]))
-    return {"code": _text(a.get("aircraft_code")), "title": title(html).removesuffix(" Seat Map")}, rows
+    return {"code": _text(a.get("aircraft_code")), "title": title(html).removesuffix(" Seat Map"),
+            "rated": any("rating" in v for v in raw.values() if isinstance(v, dict))}, rows
 
 
-def rating_counts(a: dict) -> dict:
+def rating_counts(a: dict) -> dict | None:
+    """Seats per rating, or None when the page carries no ratings (the site keeps them for sign-in)."""
     meta = a.get("seats_meta") or {}
+    if not any(f"{color}_count" in meta for color in RATINGS):
+        return None
     rated = {name: meta.get(f"{color}_count") or 0 for color, name in RATINGS.items()}
     total = meta.get("seat_count") or a.get("total_seats") or 0
     return {**rated, "unrated": max(total - sum(rated.values()), 0)}
@@ -344,7 +349,8 @@ def _product(p: dict) -> str:
 def schedule(html: str) -> dict:
     """A Super Schedule page: the route, its cabin, the date (if any) and one row per flight."""
     objects = rsc_objects(html)
-    table = first(objects, "rows", "cabinKey", where="the route schedule page")
+    # `mode` tells it from the departure board, which has a cabinKey too but no codes or layouts
+    table = first(objects, "rows", "cabinKey", "mode", where="the route schedule page")
     header = next(find(objects, "rows", "originCode", "dated"), {})
     rows = []
     for r in table["rows"]:

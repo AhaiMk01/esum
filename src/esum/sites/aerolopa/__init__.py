@@ -2,9 +2,9 @@
 flies a route or a flight number, and how one cabin compares across the airlines on a route.
 
 Read-only and logged out. Every action reads a public page (robots.txt allows them) and decodes the
-data the page embeds for its own rendering (D-92). That data includes each seat's rating and
-notes, which the site shows only after its free sign-in; at the user's request ESUM returns them
-(`seats`). Not used: `/api/`, the partner API, and the flight-number lookup (it calls `/api/` with
+data the page embeds for its own rendering (D-92). That data used to include each seat's rating and
+notes, which the site shows only after its free sign-in; since 2026-12-26 at the latest it doesn't,
+and `seats` says so. Not used: `/api/`, the partner API, and the flight-number lookup (it calls `/api/` with
 `lookup=` parameters, which robots.txt disallows). Not in the page data, so not returned: seat
 width, bed length, per-cabin pitch, AeroLOPA's recommendation lists, and the Super Schedule's
 locked columns.
@@ -16,7 +16,7 @@ import re
 from datetime import date
 from typing import Literal
 
-from esum import ArgumentError, Listing, Next, NoSuchItem, Result, Tier, Transport, action, command_line, site
+from esum import ArgumentError, Listing, Next, NoSuchItem, Result, SiteRefused, Tier, Transport, action, command_line, site
 
 from .parse import airlines, fleet as parse_fleet, routes as parse_routes, schedule as parse_schedule
 from .parse import match_type, seatmap as parse_seatmap, seats as parse_seats, type_fleet, type_slugs
@@ -32,11 +32,9 @@ aerolopa = site(
     base_url="https://www.aerolopa.com",
     transport=Transport.DIRECT,
     label={"en": "AeroLOPA: aircraft seat maps by airline and configuration (cabins, rows, seat counts, "
-                 "Wi-Fi), the best and worst seats with AeroLOPA's rating and notes (windows, exits, "
-                 "bassinets, lavatories), which configuration flies a route or flight, and business or "
+                 "Wi-Fi), which configuration flies a route or flight, and business or "
                  "other cabins compared across airlines on a route",
-           "zh": "AeroLOPA：按航司和机型配置查座位图（舱位、排号、座位数、Wi-Fi），最好和最差的座位"
-                 "（评级与说明：窗户、出口、婴儿摇篮、洗手间），某航线或航班飞哪种配置，以及同一航线上"
+           "zh": "AeroLOPA：按航司和机型配置查座位图（舱位、排号、座位数、Wi-Fi），某航线或航班飞哪种配置，以及同一航线上"
                  "各航司的公务舱等舱位对比"},
 )
 
@@ -168,13 +166,12 @@ def _config(ctx, code: str) -> tuple[str, str]:
 
 @action(aerolopa, tier=Tier.READ)
 def seatmap(ctx, code: str):
-    """One configuration's seat map: its cabins with row ranges and seat counts, how many seats
-    AeroLOPA rates good, be-aware and avoid, direct aisle access per cabin, any extra-legroom seat
-    product with its pitch, entertainment, Wi-Fi, fleet size, the routes it flies most, and a link
-    to the seat-map picture.
+    """One configuration's seat map: its cabins with row ranges and seat counts, direct aisle access
+    per cabin, any extra-legroom seat product with its pitch, entertainment, Wi-Fi, fleet size, the
+    routes it flies most, and a link to the seat-map picture.
 
-    Each seat's rating and notes are one call away: `seats`. The picture shows every seat, exit,
-    galley, lavatory, bassinet position and window.
+    The picture shows every seat, exit, galley, lavatory, bassinet position and window. How many
+    seats AeroLOPA rates good, be-aware and avoid is there only when the public page carries it.
 
     Args:
         code: Configuration code from `fleet`, e.g. `ua-77m`, or its page URL.
@@ -194,7 +191,8 @@ def seatmap(ctx, code: str):
     lines.append("cabins:")
     lines += [f"  {c['cabin']} {c['name']}: {c['seats']}, rows {c['rows']}" for c in m["cabins"]]
     r = m["ratings"]
-    lines.append(f"seat ratings: {r['good']} good, {r['aware']} be aware, {r['avoid']} avoid, {r['unrated']} unrated")
+    lines.append(f"seat ratings: {r['good']} good, {r['aware']} be aware, {r['avoid']} avoid, {r['unrated']} unrated"
+                 if r else "seat ratings: AeroLOPA shows them only after sign-in")
     if m["aisle_access"]:
         lines.append("direct aisle access: " + ", ".join(f"{k.replace('_', ' ')} {v}%" for k, v in m["aisle_access"].items()))
     for p in m["products"]:
@@ -213,7 +211,7 @@ def seatmap(ctx, code: str):
         lines.append(f"seat-map picture: {m['image']}")
     lines.append(f"not in the data: {NOT_IN_DATA}")
     steps = [Next("seats", {"code": wanted, "rating": "good", "sort": "best"}, "list the best seats with AeroLOPA's notes"),
-             Next("seats", {"code": wanted, "rating": "avoid", "sort": "worst"}, "list the seats to avoid and why")]
+             Next("seats", {"code": wanted, "rating": "avoid", "sort": "worst"}, "list the seats to avoid and why")] if r else []
     routed = next((t["schedule"] for t in m["top_routes"] if t["schedule"]), None)
     if routed:
         steps.append(Next("schedule", {"route": routed}, "compare every flight's cabin on its top route"))
@@ -241,7 +239,10 @@ def _view(row: dict) -> str:
 @action(aerolopa, tier=Tier.READ)
 def seats(ctx, code: str, cabin: SeatCabin | None = None, rating: SeatRating = "rated", note: str | None = None,
           window: SeatView | None = None, sort: SeatSort = "row", offset: int = 0, limit: int = 50):
-    """Each seat of a configuration with AeroLOPA's rating and notes: the best and worst seats.
+    """Each seat of a configuration, with AeroLOPA's rating and notes when the public page carries them.
+
+    On 2026-12-26 it didn't: ratings, notes and window views were only for signed-in visitors. Then
+    this fails and says so, except `--rating all`, which lists the seats with cabin and product.
 
     `rating` is AeroLOPA's colour: good (green: above average, a great choice), aware (yellow: some
     trade-offs), avoid (red: below average, known issues); unrated seats are ordinary ones. `notes`
@@ -255,8 +256,7 @@ def seats(ctx, code: str, cabin: SeatCabin | None = None, rating: SeatRating = "
     keeps one view rating (`--window none` for no usable view). `--note` keeps seats whose notes
     contain some text (`bassinet`, `exit`, `lavatory`, `wing`; `window` also matches good notes
     such as "Faces the windows"). `--fields` adds row, product (e.g. Economy Plus), lieflat and
-    bookable. The site shows ratings and notes only after sign-in; its page data carries them for
-    everyone.
+    bookable.
 
     Args:
         code: Configuration code from `fleet`, e.g. `ua-77m`, or its page URL.
@@ -270,6 +270,12 @@ def seats(ctx, code: str, cabin: SeatCabin | None = None, rating: SeatRating = "
     """
     wanted, page = _config(ctx, code)
     info, rows = parse_seats(page)
+    if not info["rated"] and (rating != "all" or note or window or sort != "row"):
+        refused = SiteRefused("AeroLOPA shows seat ratings, notes and window views only after sign-in, "
+                              "and ESUM reads it signed out")
+        refused.help = (f"`esum aerolopa seats --code {wanted} --rating all` lists the seats without "
+                        f"them; tell the user the rest is at https://www.aerolopa.com/{wanted} once signed in")
+        raise refused
     if cabin:
         rows = [r for r in rows if r["cabin"] == cabin]
     if rating == "rated":
@@ -295,7 +301,8 @@ def seats(ctx, code: str, cabin: SeatCabin | None = None, rating: SeatRating = "
     if window:
         about["window"] = window
     filtered = bool(cabin or note or window) or rating not in ("rated", "all")
-    return Listing(name="seats", rows=shown, fields=("seat", "cabin", "rating", "window", "notes"), about=about,
+    return Listing(name="seats", rows=shown, fields=("seat", "cabin", "rating", "window", "notes") if info["rated"]
+                   else ("seat", "cabin", "product", "lieflat"), about=about,
                    total=len(rows), more=more,
                    empty=_empty(rows, offset, "no seat matches" if filtered else "AeroLOPA rates no seat on this map"),
                    next=[Next("seatmap", {"code": wanted}, "read the cabins, rows and rating counts"),
@@ -372,9 +379,6 @@ def schedule(ctx, route: str, cabin: Cabin = "business", date_: str | None = Non
                    about=about, total=len(rows), more=more,
                    empty=_empty(rows, offset, "no flight matches" if (airline or flight) else f"no {cabin} flights listed"),
                    next=[Next("seatmap", {"code": "<code>"}, "read a configuration's cabins, rows and top routes"),
-                         Next("seats", {"code": (shown[0].get("code") if shown else None) or "<code>", "cabin": cabin,
-                                       "sort": "best"},
-                              f"list the configuration's best {cabin} seats with AeroLOPA's notes"),
                          *([Next("schedule", {"airline": None, "flight": None, "offset": 0},
                                  "list every flight on the route", when_empty=True)] if (airline or flight) else [])])
 

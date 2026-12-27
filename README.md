@@ -142,7 +142,7 @@ and [module-format.md](skills/esum-site-author/references/module-format.md) is t
 | [Miles Earn and Burn](https://milesearnandburn.com) | `meb` | Manufactured spending and gift cards; near-daily roundups | T1 |
 | [FlyerTalk](https://www.flyertalk.com) | `flyertalk` | Airline, hotel and card program forums | T3 |
 | [Offer.love](https://offer.love) | `offerlove` | Card-linked offers (Amex, Chase, Citi…) by merchant or bank, and your own | T1→T3 |
-| [Savewise](https://getsavewise.com) | `savewise` | Shopping portal rates, card-linked offers and gift card discounts at a store | T1 |
+| [Savewise](https://getsavewise.com) | `savewise` | Shopping portal rates and card-linked offers at a store | T1 |
 | [Wings of the Points](https://uscreditcardguide.github.io/Wings-of-the-Points/) | `wotp` | Which card points transfer to which airlines, and at what ratio | T1 |
 | [CardCenter](https://cardcenter.cc) | `cardcenter` | Gift card buyer: current buy rates and deals (login; read-only) | T2 |
 | [Aligned Incentives](https://alignedincentiv.es) | `alignedincentives` | Gift card buyer: current deals and the profit per card (login; read-only) | T2 |
@@ -150,7 +150,7 @@ and [module-format.md](skills/esum-site-author/references/module-format.md) is t
 | [ITA Matrix](https://matrix.itasoftware.com) | `matrix` | Airfare search: fare calendars, routing language, fare rules | T1 |
 | [Google Flights](https://www.google.com/travel/flights) | `gflights` | Flights, prices, cheapest dates and fare brands | T2 |
 | [FlightConnections](https://www.flightconnections.com) | `flightconnections` | Who flies a route, how often and on what; timetables; airport and airline networks | T2→T3 |
-| [AeroLOPA](https://www.aerolopa.com) | `aerolopa` | Seat maps, the best and worst seats, and which layout flies a route | T1 |
+| [AeroLOPA](https://www.aerolopa.com) | `aerolopa` | Seat maps and which layout flies a route | T1 |
 | **Hotels** | | | |
 | [IHG One Rewards](https://www.ihg.com) | `ihg` | Award and cash rates by city or hotel, rooms left, open dates | T2 |
 | [World of Hyatt](https://www.hyatt.com) | `hyatt` | Award and cash rates by city or hotel, award categories, a points calendar of up to 92 days | T3 |

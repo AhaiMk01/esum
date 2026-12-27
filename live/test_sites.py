@@ -116,7 +116,8 @@ def test_savewise_rates_cards_top_stack_giftcards(esum):
     assert all(r["bank"] and r["rate"] for r in have(esum("savewise", "cards", "--merchant", "walmart.com")["cards"]))
     assert all(r["merchant"] and r["rate"] for r in have(esum("savewise", "top", "--by", "miles", "--limit", "3")["top"]))
     assert all(r["card"] and r["portal"] for r in have(esum("savewise", "stack", "--limit", "3")["stack"]))
-    assert all(r["discount"].endswith("%") for r in have(esum("savewise", "giftcards", "--limit", "3")["giftcards"]))
+    gifts = esum("savewise", "giftcards", "--limit", "3", refused="only after sign-in")
+    assert gifts is None or all(r["discount"] or r["miles"] for r in have(gifts["giftcards"]))
 
 
 def test_offerlove_latest_offer_search_merchant(esum):
@@ -145,15 +146,18 @@ def test_matrix_airports_search_detail(esum):
     assert detail["fares"] and detail["fares"][0]["basis"] and detail["price"]
 
 def test_aerolopa_fleet_seatmap_schedule_routes(esum):
-    """AeroLOPA has no threads: fleet → seat map → its best seats and top route's schedule, plus an airline's routes."""
+    """AeroLOPA has no threads: fleet → seat map and seats → a route's schedule, plus an airline's routes."""
     configs = esum("aerolopa", "fleet", "--airline", "ua")["configs"]
     first = next((r for r in configs if r["code"] == "ua-77m"), configs[0])
     assert first["code"].startswith("ua-") and first["seats"] > 0
     m = esum("aerolopa", "seatmap", "--code", first["code"])
     assert m["cabins"] and all(c["rows"] and c["seats"] for c in m["cabins"])
-    assert m["image"].startswith("https://") and "not_in_data" in m and sum(m["ratings"].values()) == m["seats"]
-    best = esum("aerolopa", "seats", "--code", first["code"], "--rating", "good", "--sort", "best")["seats"]
-    assert best and all(s["rating"] == "good" and s["seat"] and s["cabin"] for s in best)
+    assert m["image"].startswith("https://") and "not_in_data" in m
+    seats = esum("aerolopa", "seats", "--code", first["code"], "--rating", "all")["seats"]
+    assert seats and all(s["seat"] and s["cabin"] for s in seats)
+    best = esum("aerolopa", "seats", "--code", first["code"], "--rating", "good", "--sort", "best",
+                refused="only after sign-in")
+    assert best is None or all(s["rating"] == "good" for s in best["seats"])
     flights = esum("aerolopa", "schedule", "--route", "LON-NYC")["flights"]
     assert flights and all(f["code"] and f["tier"] for f in flights)
     found = esum("aerolopa", "routes", "--airline", "ua", "--type", "777-200")["flights"]

@@ -126,7 +126,7 @@ ESUM 按 `~/.esum/sites/` 下的文件夹发现站点，自定义代码只在你
 | [Miles Earn and Burn](https://milesearnandburn.com) | `meb` | 制造消费（MS）、礼品卡；几乎每天一篇快讯 | T1 |
 | [FlyerTalk](https://www.flyertalk.com) | `flyertalk` | 航空、酒店和信用卡计划论坛 | T3 |
 | [Offer.love](https://offer.love) | `offerlove` | 信用卡商家 offer（Amex、Chase、Citi 等），按商家或银行查，也能读你自己的 | T1→T3 |
-| [Savewise](https://getsavewise.com) | `savewise` | 某商家的返利站返现率、卡 offer 和礼品卡折扣 | T1 |
+| [Savewise](https://getsavewise.com) | `savewise` | 某商家的返利站返现率和卡 offer | T1 |
 | [Wings of the Points](https://uscreditcardguide.github.io/Wings-of-the-Points/) | `wotp` | 哪些信用卡积分能转到哪些航司、比例多少 | T1 |
 | [CardCenter](https://cardcenter.cc) | `cardcenter` | 礼品卡回收：当前收购价和 deal（需登录，只读） | T2 |
 | [Aligned Incentives](https://alignedincentiv.es) | `alignedincentives` | 礼品卡回收：当前 deal 和每张卡的利润（需登录，只读） | T2 |
@@ -134,7 +134,7 @@ ESUM 按 `~/.esum/sites/` 下的文件夹发现站点，自定义代码只在你
 | [ITA Matrix](https://matrix.itasoftware.com) | `matrix` | 机票搜索：低价日历、路由语言、票价规则 | T1 |
 | [Google Flights](https://www.google.com/travel/flights) | `gflights` | 航班、价格、最低价日期和各档票价 | T2 |
 | [FlightConnections](https://www.flightconnections.com) | `flightconnections` | 航线由谁飞、班次与机型；时刻表；机场和航司的航线网络 | T2→T3 |
-| [AeroLOPA](https://www.aerolopa.com) | `aerolopa` | 座位图、最好和最差的座位、某航线用哪种客舱布局 | T1 |
+| [AeroLOPA](https://www.aerolopa.com) | `aerolopa` | 座位图、某航线用哪种客舱布局 | T1 |
 | **酒店与积分房** | | | |
 | [IHG One Rewards](https://www.ihg.com) | `ihg` | 按城市或酒店查积分价、现金价、余房和可订日期 | T2 |
 | [World of Hyatt](https://www.hyatt.com) | `hyatt` | 按城市或酒店查积分价和现金价、酒店等级、最长 92 天的积分日历 | T3 |

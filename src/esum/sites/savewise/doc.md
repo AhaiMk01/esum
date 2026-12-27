@@ -45,6 +45,7 @@ Gift cards Savewise lists: CardDepot's at a discount and Rove's that earn Rove m
 In stock first, then biggest discount, then most miles. Columns: brand, seller, discount (off
 face value, CardDepot), miles (Rove miles per dollar, Rove) and stock; `--fields` adds url (the
 seller's page, which has the denominations and today's price). A discount is the best one seen.
+Fails when Savewise shows the list only after sign-in, as it did on 2026-12-26.
 
 ```
 esum savewise giftcards [--brand <str>] [--seller carddepot|rove] [--offset <int>] [--limit <int>]
@@ -149,6 +150,8 @@ esum savewise top [--by cashback|miles|points|multipliers] [--portal <str>] [--m
   `--merchant` rather than paging through.
 - `cashback` mixes per-sign-up payouts (finance, VPN, software) with purchase cash back; the
   stores at the top are rarely shopping stores.
+- `giftcards` failed on 2026-12-26: the public page then said how many offers there are and showed
+  them only after sign-in. The rest is for when the page lists them.
 - `giftcards` lists two sellers: CardDepot sells at a discount (the best one seen), Rove at face
   value with Rove miles per dollar. A brand can appear once for each (`Lowe's`). Today's price and
   denominations are on the seller's page (`--fields url`).

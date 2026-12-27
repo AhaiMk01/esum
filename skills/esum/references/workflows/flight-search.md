@@ -127,12 +127,12 @@ carriers Matrix sells.
 
 ```
 esum aerolopa schedule --route HNL-MNL --cabin economy --date 2026-11-17 --flight PR101
-esum aerolopa seats --code pr-333-1 --cabin economy --sort best
+esum aerolopa seatmap --code pr-333-1
 ```
 
 `schedule` says which configuration flies the flight (within 120 days) and its seat type;
-`seats` lists AeroLOPA's rated seats, best or worst first, with the reasons (`--json` for notes
-over 300 characters). Matrix `detail` prints the `schedule` command for its long flights. To
+`seatmap` gives its cabins, aisle access, any extra-legroom product and a link to the picture.
+AeroLOPA shows its rating of each seat only after sign-in; the user can see it on the site. Matrix `detail` prints the `schedule` command for its long flights. To
 compare cabins across airlines on a route, `esum aerolopa schedule --route <A-B> --cabin business`.
 
 ## 5. Report

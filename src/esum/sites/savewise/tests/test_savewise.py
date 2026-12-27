@@ -189,6 +189,16 @@ def test_top_stack_and_giftcards_filter_and_page(action_runner, fake_http, savew
     assert all(r.credential is None for r in fake_http.requests)    # pages never get the token
 
 
+def test_giftcards_behind_sign_in_is_not_an_empty_list(action_runner, fake_http, savewise, capsys):
+    # what the page's data held on 2026-12-26, signed out: "Sign in to see 821 discount gift card offers"
+    data = {"props": {"pageProps": {"giftCardOffers": [], "giftCardCount": 821}}}
+    html = f'<script id="__NEXT_DATA__" type="application/json">{json.dumps(data)}</script>'
+    fake_http.routes[SITE + "/gift-cards"] = Response(200, SITE + "/gift-cards", {"content-type": "text/html"}, html.encode())
+    assert action_runner.cli(["savewise", "giftcards"], registry=Registry.discover()) == 1
+    out = capsys.readouterr().out
+    assert "821 gift card offers only after sign-in" in out and "help: Tell the user" in out
+
+
 def test_per_dollar_awards_rank_per_one_dollar():
     def item(portal, rate, unit):
         return {"merchant": {}, "portal": {"name": portal},

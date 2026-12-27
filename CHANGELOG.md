@@ -15,6 +15,13 @@
   opens it in the managed browser are deleted instead of piling up in
   `~/.esum/browser/.patchright-cli/`.
 - A page that starts a download as it loads now opens instead of timing out after 30 seconds.
+- Fixed: every `matrix search` failed with "Unknown name internalUser".
+- Fixed: the first `marriott` call in a new browser profile often failed with "Execution context was
+  destroyed".
+- Fixed: `aerolopa schedule` had lost each flight's configuration, layout, aisle access, Wi-Fi and days.
+- `aerolopa seats` and `savewise giftcards` now say when the site shows that data only after sign-in,
+  as both now do, instead of answering "0 found". `aerolopa seats --rating all` still
+  lists the seats.
 - `esum-site-author` skill: agents follow links with a real `click` and use `goto` for addresses they
   start from or build. A click that opens a new tab is followed with `adopt`.
 - `esum-site-author` skill: "observe only" while exploring is now a default you can widen for a site

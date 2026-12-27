@@ -18,7 +18,7 @@ from __future__ import annotations
 from typing import Literal
 from urllib.parse import quote
 
-from esum import ArgumentError, Credential, Listing, Next, NoSuchItem, Tier, Transport, action, site
+from esum import ArgumentError, Credential, Listing, Next, NoSuchItem, SiteRefused, Tier, Transport, action, site
 
 from .parse import PageChanged, card_rows, gift_rows, merchant_of, merchant_offers, page_props, stack_rows, top_rows
 
@@ -245,6 +245,7 @@ def giftcards(ctx, brand: str | None = None, seller: Literal["carddepot", "rove"
     In stock first, then biggest discount, then most miles. Columns: brand, seller, discount (off
     face value, CardDepot), miles (Rove miles per dollar, Rove) and stock; `--fields` adds url (the
     seller's page, which has the denominations and today's price). A discount is the best one seen.
+    Fails when Savewise shows the list only after sign-in, as it did on 2026-12-26.
 
     Args:
         brand: Only brands whose name contains this, e.g. `home depot`.
@@ -252,7 +253,13 @@ def giftcards(ctx, brand: str | None = None, seller: Literal["carddepot", "rove"
         offset: Rows to skip.
         limit: Rows to show.
     """
-    rows = gift_rows(_page(ctx, "/gift-cards"))
+    page = _page(ctx, "/gift-cards")
+    rows = gift_rows(page)
+    if not rows and page.get("giftCardCount"):
+        refused = SiteRefused(f"Savewise shows its {page['giftCardCount']} gift card offers only after sign-in, "
+                              "and ESUM reads Savewise signed out")
+        refused.help = "Tell the user they can see them at https://getsavewise.com/gift-cards once signed in"
+        raise refused
     about: dict = {}
     if brand:
         about["brand"] = brand

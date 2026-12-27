@@ -2,9 +2,9 @@
 
 # aerolopa
 
-AeroLOPA: aircraft seat maps by airline and configuration (cabins, rows, seat counts, Wi-Fi), the best and worst seats with AeroLOPA's rating and notes (windows, exits, bassinets, lavatories), which configuration flies a route or flight, and business or other cabins compared across airlines on a route
+AeroLOPA: aircraft seat maps by airline and configuration (cabins, rows, seat counts, Wi-Fi), which configuration flies a route or flight, and business or other cabins compared across airlines on a route
 
-AeroLOPA：按航司和机型配置查座位图（舱位、排号、座位数、Wi-Fi），最好和最差的座位（评级与说明：窗户、出口、婴儿摇篮、洗手间），某航线或航班飞哪种配置，以及同一航线上各航司的公务舱等舱位对比 (zh)
+AeroLOPA：按航司和机型配置查座位图（舱位、排号、座位数、Wi-Fi），某航线或航班飞哪种配置，以及同一航线上各航司的公务舱等舱位对比 (zh)
 
 - **Engine:** standalone module
 - **Base URL:** https://www.aerolopa.com
@@ -102,10 +102,10 @@ esum aerolopa schedule --route <str> [--cabin first|business|premium-economy|eco
 
 Tier 0 (read) · from the site
 
-One configuration's seat map: its cabins with row ranges and seat counts, how many seats AeroLOPA rates good, be-aware and avoid, direct aisle access per cabin, any extra-legroom seat product with its pitch, entertainment, Wi-Fi, fleet size, the routes it flies most, and a link to the seat-map picture.
+One configuration's seat map: its cabins with row ranges and seat counts, direct aisle access per cabin, any extra-legroom seat product with its pitch, entertainment, Wi-Fi, fleet size, the routes it flies most, and a link to the seat-map picture.
 
-Each seat's rating and notes are one call away: `seats`. The picture shows every seat, exit,
-galley, lavatory, bassinet position and window.
+The picture shows every seat, exit, galley, lavatory, bassinet position and window. How many
+seats AeroLOPA rates good, be-aware and avoid is there only when the public page carries it.
 
 ```
 esum aerolopa seatmap --code <str>
@@ -119,7 +119,10 @@ esum aerolopa seatmap --code <str>
 
 Tier 0 (read) · from the site
 
-Each seat of a configuration with AeroLOPA's rating and notes: the best and worst seats.
+Each seat of a configuration, with AeroLOPA's rating and notes when the public page carries them.
+
+On 2026-12-26 it didn't: ratings, notes and window views were only for signed-in visitors. Then
+this fails and says so, except `--rating all`, which lists the seats with cabin and product.
 
 `rating` is AeroLOPA's colour: good (green: above average, a great choice), aware (yellow: some
 trade-offs), avoid (red: below average, known issues); unrated seats are ordinary ones. `notes`
@@ -133,8 +136,7 @@ with the window count, empty for seats away from the windows; a rating can rest 
 keeps one view rating (`--window none` for no usable view). `--note` keeps seats whose notes
 contain some text (`bassinet`, `exit`, `lavatory`, `wing`; `window` also matches good notes
 such as "Faces the windows"). `--fields` adds row, product (e.g. Economy Plus), lieflat and
-bookable. The site shows ratings and notes only after sign-in; its page data carries them for
-everyone.
+bookable.
 
 ```
 esum aerolopa seats --code <str> [--cabin first|business|premium-economy|economy] [--rating rated|good|aware|avoid|unrated|all] [--note <str>] [--window great|average|poor|none] [--sort row|best|worst] [--offset <int>] [--limit <int>]
@@ -154,14 +156,14 @@ esum aerolopa seats --code <str> [--cabin first|business|premium-economy|economy
 ## Quirks
 
 - Read logged out, over plain HTTP, from the public pages robots.txt allows. On the site, seat
-  ratings, seat notes and measurements show only after its free sign-in, but the public page data
-  carries each seat's rating, notes, window view and seat product, so `seats` and `seatmap`
-  return them (the user approved reading them, D-92). Still absent, because the data doesn't carry
-  them: seat width, bed length, per-cabin pitch (only extra-legroom products give a pitch) and
+  ratings, seat notes and measurements show only after its free sign-in. The public page data
+  used to carry each seat's rating, notes and window view (D-92); on 2026-12-26 none
+  of ten configurations across five airlines had them, so `seats` fails unless `--rating all`, and
+  `seatmap` gives no rating counts. Never in the data: seat width, bed length, per-cabin pitch (only extra-legroom products give a pitch) and
   AeroLOPA's seat recommendation lists. `schedule` lists its locked columns under
   `needs_sign_in`. The seat-map picture (`seatmap`'s link) shows exits, galleys, lavatories,
   bassinets and windows for every seat.
-- A seat's rating can rest on its window alone: BA 787-10 `5A` is "be aware" with only good notes
+- When ratings are there, a seat's rating can rest on its window alone: BA 787-10 `5A` is "be aware" with only good notes
   and a `poor (2)` window. Unrated seats are ordinary seats; they can still carry a note (an
   over-wing seat). `seats` counts and filters by rating; its default leaves unrated seats out.
 - The site's flight-number lookup ("Tell us the flight") calls `/api/`, which robots.txt

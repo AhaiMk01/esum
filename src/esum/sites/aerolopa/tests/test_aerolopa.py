@@ -118,7 +118,8 @@ def test_seatmap():
 
 def test_seats_ratings_and_notes():
     info, rows = seats(text("seatmap_ba-781.html"))
-    assert info == {"code": "ba-781", "title": "British Airways Boeing 787-10 (781) (2020 cabin iteration)"}
+    assert info == {"code": "ba-781", "title": "British Airways Boeing 787-10 (781) (2020 cabin iteration)",
+                    "rated": True}
     by = {r["seat"]: r for r in rows}
     assert [r["seat"] for r in rows] == ["1A", "2A", "5A", "7A", "16A", "20A", "23K", "24A", "30A", "41A", "45A"]
     assert {k: by["1A"][k] for k in ("row", "cabin", "rating", "window", "lieflat")} == \
@@ -151,6 +152,15 @@ def test_schedule_business_route():
          "season": "Nov 12 to Mar 12"}
     assert "Seat width" in first["_gated"] and "Bed length" in first["_gated"]
     assert [r["tier"] for r in s["rows"]][-1] == "Bottom"
+
+
+def test_schedule_is_not_read_from_the_departure_board():
+    # seen 2026-12-26: the board above the table swapped its classWord for a cabinKey, and every row
+    # then came out without code, layout, Wi-Fi and days
+    old = text("schedule_LON-NYC.html")
+    new = old.replace('\\"classWord\\":\\"business class\\"', '\\"cabinKey\\":\\"business\\"')
+    assert new != old
+    assert schedule(new)["rows"] == schedule(old)["rows"]
 
 
 def test_schedule_dated_economy():
@@ -313,6 +323,24 @@ def test_seats_cli_exits(action_runner, fake_http, aerolopa, capsys):
     assert action_runner.cli(["aerolopa", "seats", "--code", "ba-781", "--sort", "nicest"], registry=reg) == 2
 
 
+def test_a_map_without_ratings_says_so_instead_of_finding_no_seat(action_runner, fake_http, aerolopa, capsys):
+    # since 2026-12-26 at the latest the public pages carry no rating, comments, window or rating counts
+    html = text("seatmap_ba-781.html")
+    for key in ("rating", "comments", "window", "green_count", "yellow_count", "red_count"):
+        assert f'\\"{key}\\":' in html
+        html = html.replace(f'\\"{key}\\":', f'\\"was_{key}\\":')
+    fake_http.routes[f"{BASE}/ba-781"] = Response(200, f"{BASE}/ba-781", {"content-type": "text/html"}, html.encode())
+    reg = Registry.discover()
+    for args in ([], ["--rating", "good"], ["--rating", "all", "--sort", "best"], ["--rating", "all", "--window", "none"]):
+        assert action_runner.cli(["aerolopa", "seats", "--code", "ba-781", *args], registry=reg) == 1
+        out = capsys.readouterr().out
+        assert "only after sign-in" in out and "esum aerolopa seats --code ba-781 --rating all" in out
+    out = run(action_runner, aerolopa, "seats", {"code": "ba-781", "rating": "all"})
+    assert "seats[11]{seat,cabin,product,lieflat}:" in out
+    out = run(action_runner, aerolopa, "seatmap", {"code": "ba-781"})
+    assert "seat ratings: AeroLOPA shows them only after sign-in" in out and "aerolopa seats" not in out
+
+
 def test_seatmap_without_type_slug_still_offers_routes_and_fleet(action_runner, fake_http, aerolopa):
     # dogfood round 1: ua-77e/ua-77o pages carry "typeSlug":null and printed no routes/fleet step
     html = text("seatmap_ua-77m.html").replace('\\"typeSlug\\":\\"boeing-777-200\\"', '\\"typeSlug\\":null')
@@ -340,7 +368,7 @@ def test_schedule_action_paths_and_filters(action_runner, fake_http, aerolopa):
     assert "LH 458" not in out
     assert 'date: 2026-12-01 (Tue, Dec 1)' in out or 'date: "2026-12-01 (Tue, Dec 1)"' in out
     assert "needs_sign_in:" in out and "Row pitch" in out
-    assert "esum aerolopa seats --code ua-77e --cabin economy --sort best` to list the configuration's best economy" in out
+    assert "esum aerolopa seatmap --code" in out
 
 
 def test_schedule_date_outside_window_is_usage_error(action_runner, fake_http, aerolopa, capsys):
