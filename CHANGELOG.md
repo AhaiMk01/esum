@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Now needs patchright-cli 0.16.2 or newer: run `uv tool install -U patchright-cli`, then
   `patchright-cli kill-all`. If the old daemon is still running after an upgrade, ESUM says so.
