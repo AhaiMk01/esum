@@ -40,7 +40,7 @@ def rsc_objects(html: str) -> list[Any]:
         try:
             item = json.loads(raw)
         except ValueError:
-            continue
+            raise PageChanged("the page payload has a chunk that is not JSON") from None
         if len(item) > 1 and isinstance(item[1], str):
             chunks.append(item[1])
     stream = "".join(chunks).encode("utf-8")
@@ -60,13 +60,13 @@ def rsc_objects(html: str) -> list[Any]:
             continue
         end = stream.find(b"\n", colon)
         end = len(stream) if end < 0 else end
-        body = stream[colon + 1:end]
+        body = stream[colon + 1:end].replace(b'"$undefined"', b"null")     # how it writes a missing value
         pos = end + 1
         if body[:1] in (b"[", b"{"):
             try:
                 objects.append(json.loads(body))
             except ValueError:
-                continue
+                raise PageChanged("the page payload has a row that is not JSON") from None
     return objects
 
 
@@ -87,6 +87,16 @@ def first(objects: Iterable[Any], *keys: str, where: str) -> dict:
     for found in find(objects, *keys):
         return found
     raise PageChanged(f"{where} has no object with {', '.join(keys)}")
+
+
+def _readable(entries: Any, key: str = "", lists: tuple[str, ...] = ()) -> tuple[list[dict], int]:
+    """The entries of a page's list that can be read, and how many can't. One can when it is an object
+    with a value under `key`, and so are the entries of its own `lists`."""
+    if not isinstance(entries, list):
+        return [], 1
+    good = [e for e in entries if isinstance(e, dict) and (not key or e.get(key))
+            and not any(_readable(e.get(name) or [])[1] for name in lists)]
+    return good, len(entries) - len(good)
 
 
 def title(html: str) -> str:
@@ -182,27 +192,31 @@ def config_row(item: dict, airline: str = "") -> dict:
     return row
 
 
-def fleet(html: str) -> tuple[str, list[dict]]:
-    """An airline's fleet page: the airline's name and one row per seat-map configuration."""
+def fleet(html: str) -> tuple[str, list[dict], int]:
+    """An airline's fleet page: the airline's name, one row per seat-map configuration, and how many
+    configurations could not be read."""
     name = title(html).removesuffix(" Seat Maps")
+    tiles, unreadable = _readable([item for item in find(rsc_objects(html), "aircraft_code", "seat_counts", "fleet_count")
+                                   if "seats" not in item], "aircraft_code")
     rows, seen = [], set()
-    for item in find(rsc_objects(html), "aircraft_code", "seat_counts", "fleet_count"):
-        if "seats" in item or item["aircraft_code"] in seen:
+    for item in tiles:
+        if item["aircraft_code"] in seen:
             continue
         seen.add(item["aircraft_code"])
         rows.append(config_row(item, name))
     if not rows:
         raise PageChanged("the airline page lists no aircraft")
-    return name, rows
+    return name, rows, unreadable
 
 
-def type_fleet(html: str) -> tuple[str, list[dict]]:
-    """An aircraft-type page: the type's name and one row per airline configuration."""
+def type_fleet(html: str) -> tuple[str, list[dict], int]:
+    """An aircraft-type page: the type's name, one row per airline configuration, and how many
+    configurations could not be read."""
     found = first(rsc_objects(html), "variants", where="the aircraft type page")
-    rows = [config_row(v) for v in found["variants"] if isinstance(v, dict) and v.get("aircraft_code")]
-    if not rows:
+    variants, unreadable = _readable(found["variants"], "aircraft_code")
+    if not variants:
         raise PageChanged("the aircraft type page lists no configuration")
-    return title(html).removesuffix(" Seat Maps"), rows
+    return title(html).removesuffix(" Seat Maps"), [config_row(v) for v in variants], unreadable
 
 
 # --- seat map ---------------------------------------------------------------------------------
@@ -286,16 +300,20 @@ def rating_counts(a: dict) -> dict | None:
 
 def seatmap(html: str) -> dict:
     """One configuration's page: the facts beside the seat-map picture, seat-rating counts, aisle
-    access per cabin and any extra-legroom seat product (its pitch and recline)."""
+    access per cabin and any extra-legroom seat product (its pitch and recline). `unreadable` counts the
+    cabins, Wi-Fi systems, routes and seat products that could not be read."""
     page, a = _config_page(html)
-    wifi = [w for w in (a.get("wifi") or []) if isinstance(w, dict)]
+    cabin_list, no_cabin = _readable(a["cabins"] or [])
+    if no_cabin and not cabin_list:
+        raise PageChanged("the seat map page has no cabin that can be read")
+    wifi, no_wifi = _readable(a.get("wifi") or [])
+    top_routes, no_route = _readable(page["topRoutes"] or [])
+    products, no_product = _readable(a.get("seat_products") or [])
     cabins = [{"cabin": {"M": "Y"}.get(_text(c.get("cabin_type")), _text(c.get("cabin_type"))), "name": _text(c.get("cabin_class")),
                "seats": c.get("num_seats"), "rows": _text(c.get("rows"))}
-              for c in a.get("cabins") or [] if isinstance(c, dict)]
+              for c in cabin_list]
     routes = []
-    for r in page.get("topRoutes") or []:
-        if not isinstance(r, dict):
-            continue
+    for r in top_routes:
         share = r.get("observed_share")
         routes.append({"route": f"{_text(r.get('origin'))}-{_text(r.get('destination'))}",
                        "from": _text(r.get("origin_name")), "to": _text(r.get("destination_name")),
@@ -327,7 +345,8 @@ def seatmap(html: str) -> dict:
             "aisle_access": {_text(k): v.get("direct_pct") for k, v in
                              ((a.get("seats_meta") or {}).get("aisle_access") or {}).items()
                              if isinstance(v, dict) and v.get("direct_pct") is not None},
-            "products": [_product(p) for p in a.get("seat_products") or [] if isinstance(p, dict)],
+            "products": [_product(p) for p in products],
+            "unreadable": no_cabin + no_wifi + no_route + no_product,
             "image": _text(a.get("image_url_cdn")),
             "url": f"{BASE}/{code}"}
 
@@ -347,19 +366,19 @@ def _product(p: dict) -> str:
 # --- super schedule (one route, one cabin) ----------------------------------------------------
 
 def schedule(html: str) -> dict:
-    """A Super Schedule page: the route, its cabin, the date (if any) and one row per flight."""
+    """A Super Schedule page: the route, its cabin, the date (if any), one row per flight, and how many
+    flights could not be read."""
     objects = rsc_objects(html)
     # `mode` tells it from the departure board, which has a cabinKey too but no codes or layouts
     table = first(objects, "rows", "cabinKey", "mode", where="the route schedule page")
     header = next(find(objects, "rows", "originCode", "dated"), {})
+    flights, unreadable = _readable(table["rows"], "flightNo", ("publicRows",))
+    if unreadable and not flights:
+        raise PageChanged("the route schedule page has no flight that can be read")
     rows = []
-    for r in table["rows"]:
-        if not isinstance(r, dict):
-            continue
+    for r in flights:
         shown, gated = {}, []
         for cell in r.get("publicRows") or []:
-            if not isinstance(cell, dict):
-                continue
             if cell.get("gated"):
                 gated.append(_text(cell.get("label")))
             else:
@@ -387,6 +406,7 @@ def schedule(html: str) -> dict:
             "date": _text(header.get("dateLabel")) if header.get("dated") else "",
             "places": places,
             "heading": heading,
+            "unreadable": unreadable,
             "rows": rows}
 
 
@@ -397,7 +417,7 @@ def _layouts(flight: dict) -> list[tuple[str, int, int, int]]:
     found = []
     total = flight.get("observed_total") or 0
     for lay in flight.get("layouts") or []:
-        if isinstance(lay, dict) and lay.get("aircraft_code"):
+        if lay.get("aircraft_code"):
             share = lay.get("share")
             pct = round(share * 100) if isinstance(share, (int, float)) else 0
             found.append((_text(lay["aircraft_code"]), pct, lay.get("observed") or 0, total))
@@ -410,7 +430,7 @@ def _flew_instead(flight: dict) -> list[tuple[str, int, int, int]]:
     found = []
     total = flight.get("observed_total") or 0
     for t in flight.get("other_types") or []:
-        if isinstance(t, dict) and (t.get("type_name") or t.get("type")):
+        if t.get("type_name") or t.get("type"):
             share = t.get("share")
             pct = round(share * 100) if isinstance(share, (int, float)) else 0
             found.append((_text(t.get("type_name") or t.get("type")), pct, t.get("observed") or 0, total))
@@ -422,7 +442,7 @@ def _scheduled(flight: dict) -> str:
     parts = []
     filed = set(flight.get("filed_as") or [])
     for t in flight.get("scheduled_types") or []:
-        if not isinstance(t, dict) or t.get("type") in filed:
+        if t.get("type") in filed:
             continue
         name = _text(t.get("type_name") or t.get("type"))
         start, end = _text(t.get("first_date")), _text(t.get("last_date"))
@@ -435,18 +455,18 @@ def _scheduled(flight: dict) -> str:
 
 
 def routes(html: str) -> dict:
-    """A `/routes/<airline>/<type>` page: the window and one row per flight number."""
+    """A `/routes/<airline>/<type>` page: the window, one row per flight number, and how many flights
+    or whole routes could not be read."""
     page = first(rsc_objects(html), "routes", "carrier", "layouts", where="the routes page")
     carrier = _text(page.get("carrier")).upper()
+    found, unreadable = _readable(page["routes"])
     rows = []
-    for route in page["routes"]:
-        if not isinstance(route, dict):
-            continue
+    for route in found:
         pair = f"{_text(route.get('origin'))}-{_text(route.get('destination'))}"
         places = f"{_text(route.get('origin_name'))} to {_text(route.get('destination_name'))}"
-        for f in route.get("flights") or []:
-            if not isinstance(f, dict):
-                continue
+        flights, bad = _readable(route.get("flights") or [], "flight_no", ("layouts", "other_types", "scheduled_types"))
+        unreadable += bad
+        for f in flights:
             lays = _layouts(f)
             seen = lays + [(f"{name} (other type)", p, n, t) for name, p, n, t in _flew_instead(f)]
             arr = _hhmm(f.get("arr_time"))
@@ -466,8 +486,11 @@ def routes(html: str) -> dict:
                                  or f"{f.get('observed_total') or 0} sighted dates",
                          "code": lays[0][0] if lays else "",
                          "also": _scheduled(f)})
+    if unreadable and not rows:
+        raise PageChanged("the routes page has no flight that can be read")
     window = page.get("window") or {}
     return {"carrier": carrier, "title": title(html).removesuffix(" routes"),
             "from": _text(window.get("from")), "to": _text(window.get("to")),
             "layouts": [_text(x.get("aircraft_code")) for x in page.get("layouts") or [] if isinstance(x, dict)],
+            "unreadable": unreadable,
             "rows": rows}

@@ -163,6 +163,9 @@ esum aerolopa seats --code <str> [--cabin first|business|premium-economy|economy
   AeroLOPA's seat recommendation lists. `schedule` lists its locked columns under
   `needs_sign_in`. The seat-map picture (`seatmap`'s link) shows exits, galleys, lavatories,
   bassinets and windows for every seat.
+- `unreadable` above a list (a line in `seatmap`) counts the page's entries ESUM couldn't read and left
+  out: a configuration, a flight, or on a `routes` page a whole route. Every entry was readable on eight
+  pages read on 2026-12-27. A page with no readable entry is an error, never an empty list.
 - When ratings are there, a seat's rating can rest on its window alone: BA 787-10 `5A` is "be aware" with only good notes
   and a `poor (2)` window. Unrated seats are ordinary seats; they can still carry a note (an
   over-wing seat). `seats` counts and filters by rating; its default leaves unrated seats out.

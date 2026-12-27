@@ -61,6 +61,14 @@ def _empty(rows: list[dict], offset: int, why: str) -> str:
     return f"no rows past offset {offset}; {len(rows)} in all" if rows and offset >= len(rows) else why
 
 
+def _left_out(unreadable: int) -> dict:
+    """The line that says how many of the page's entries are missing from the output, if any."""
+    if not unreadable:
+        return {}
+    return {"unreadable": f"{unreadable} {'entry' if unreadable == 1 else 'entries'} left out: AeroLOPA's page has "
+                          f"{'it' if unreadable == 1 else 'them'} in a form ESUM can't read"}
+
+
 def _squash(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.casefold())
 
@@ -127,8 +135,8 @@ def fleet(ctx, airline: str | None = None, type: str | None = None, offset: int 
             missing = NoSuchItem(f"AeroLOPA has no airline with code {code!r}")
             missing.help = "Pass the airline's name instead, e.g. `--airline \"Air France\"`"
             raise missing
-        name, rows = parse_fleet(page)
-        about = {"airline": f"{name} ({code})"}
+        name, rows, unreadable = parse_fleet(page)
+        about = {"airline": f"{name} ({code})", **_left_out(unreadable)}
         if type:
             wanted = _squash(re.sub(r"^(boeing|airbus|embraer|b(?=\d)|a(?=\d))[-\s]*", "", type.strip(), flags=re.I))
             rows = [r for r in rows if wanted in _squash(r["type"])]
@@ -138,8 +146,8 @@ def fleet(ctx, airline: str | None = None, type: str | None = None, offset: int 
         page = _page(ctx, f"/aircraft/{slug}")
         if page is None:
             raise NoSuchItem(f"AeroLOPA has no page for aircraft type {slug!r}")
-        name, rows = type_fleet(page)
-        about = {"type": f"{name} ({slug})"}
+        name, rows, unreadable = type_fleet(page)
+        about = {"type": f"{name} ({slug})", **_left_out(unreadable)}
     shown, more = _window(rows, offset, limit)
     fields = ("code", "type", "variant", "F", "J", "W", "Y", "seats", "fleet") if airline else \
              ("code", "airline", "variant", "F", "J", "W", "Y", "seats", "fleet")
@@ -209,6 +217,7 @@ def seatmap(ctx, code: str):
             lines.append(f"  {t['route']} {t['from']} to {t['to']}: {t['share']}%" + (f" ({where})" if where else ""))
     if m["image"]:
         lines.append(f"seat-map picture: {m['image']}")
+    lines += _left_out(m["unreadable"]).values()
     lines.append(f"not in the data: {NOT_IN_DATA}")
     steps = [Next("seats", {"code": wanted, "rating": "good", "sort": "best"}, "list the best seats with AeroLOPA's notes"),
              Next("seats", {"code": wanted, "rating": "avoid", "sort": "worst"}, "list the seats to avoid and why")] if r else []
@@ -371,7 +380,8 @@ def schedule(ctx, route: str, cabin: Cabin = "business", date_: str | None = Non
     shown, more = _window(rows, offset, limit)
     about = {"route": f"{pair} ({s['places']})" if s["places"] else pair, "cabin": s["class"] or cabin,
              "date": f"{day.isoformat()} ({s['date']})" if date_ and s["date"] else
-                     s["date"] or "any day in the next 120 days"}
+                     s["date"] or "any day in the next 120 days",
+             **_left_out(s["unreadable"])}
     if gated:
         about["needs_sign_in"] = ", ".join(gated)
     return Listing(name="flights", rows=shown,
@@ -429,7 +439,8 @@ def routes(ctx, airline: str, type: str, flight: str | None = None, airport: str
     about = {"aircraft": f"{r['title']} ({code}, {slug})",
              "flying": f"days scheduled, {r['from']} to {r['to']}",
              "layouts": "what operated on seen dates in the last 30 days",
-             "configurations": ", ".join(r["layouts"])}
+             "configurations": ", ".join(r["layouts"]),
+             **_left_out(r["unreadable"])}
     return Listing(name="flights", rows=shown,
                    fields=("flight", "route", "departs", "days", "flying", "layouts", "code"),
                    about=about, total=len(rows), more=more,

@@ -71,7 +71,7 @@ def test_type_index():
 
 
 def test_airline_fleet():
-    name, rows = fleet(text("fleet_ua.html"))
+    name, rows, _ = fleet(text("fleet_ua.html"))
     assert name == "United Airlines"
     assert len(rows) == 38
     assert len({r["code"] for r in rows}) == 38
@@ -85,7 +85,7 @@ def test_airline_fleet():
 
 
 def test_type_across_airlines():
-    name, rows = type_fleet(text("type_boeing-787-9.html"))
+    name, rows, _ = type_fleet(text("type_boeing-787-9.html"))
     assert name == "Boeing 787-9"
     row = next(r for r in rows if r["code"] == "ac-789")
     # the comparison table: "Air Canada · 298 · 30 21 247 · Better · 32 · 2026-01-28"
@@ -297,6 +297,13 @@ def test_a_page_with_no_readable_entry_is_a_layout_change_not_an_empty_list(list
     """A renamed key gave rows of blanks, or `no business flights listed`."""
     with pytest.raises(PageChanged):
         listed(name, edited(name, f'"{key}":"', f'"{key}":null,"was_{key}":"'))
+
+
+@pytest.mark.parametrize("old, new", [('"aircraft_code":"ua-77m"', '"aircraft_code":'), ('"aircraft_code":"ua-77m"', "\\x")])
+def test_a_payload_that_cant_be_decoded_is_a_layout_change(listed, old, new):
+    """The configurations in it were missing from the list, without a word."""
+    with pytest.raises(PageChanged):
+        listed("fleet_ua.html", edited("fleet_ua.html", old, new))
 
 
 def test_a_route_page_that_lists_no_flight_is_an_empty_list(listed):
