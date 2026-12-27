@@ -239,11 +239,13 @@ def edited(name: str, old: str, new: str) -> str:
 
 
 SCHEDULE, TYPE, ROUTES = "schedule_LON-NYC.html", "type_boeing-787-9.html", "routes_ua_boeing-777-200.html"
+SEATS = "seatmap_ba-781.html"
 ACTIONS = {   # fixture: the action that reads it, its arguments, its page
     SCHEDULE: ("schedule", {"route": "LON-NYC"}, "/super-schedule/LON-NYC"),
     TYPE: ("fleet", {"type": "boeing-787-9"}, "/aircraft/boeing-787-9"),
     ROUTES: ("routes", {"airline": "ua", "type": "boeing-777-200"}, "/routes/ua/boeing-777-200"),
     "fleet_ua.html": ("fleet", {"airline": "ua"}, "/ua"),
+    SEATS: ("seats", {"code": "ba-781", "rating": "all"}, "/ba-781"),
 }
 
 
@@ -267,6 +269,7 @@ def listed(action_runner, fake_http, aerolopa):
     (ROUTES, '"routes":[{', '"routes":["$L1f",{', 9, "1 entry"),
     (ROUTES, '"flights":[{', '"flights":["$L1f",{', 9, "9 entries"),
     (ROUTES, '"flight_no":"384"', '"flight_no":null', 8, "1 entry"),
+    (SEATS, '"seats":{', '"seats":{"46A":"$L1f","46B":null,', 11, "2 entries"),
 ])
 def test_an_entry_that_cant_be_read_is_counted_not_dropped_silently(listed, name, old, new, total, unreadable):
     intact = listed(name, text(name))
@@ -289,6 +292,18 @@ def test_a_flight_with_an_unreadable_part_is_left_out_not_shown_as_if_it_had_non
     data = listed(name, html.replace(first, first.replace("[", '[\\"$L1f\\",'), 1))
     assert data["unreadable"].startswith("1 entry left out")
     assert data["total"] == listed(name, html)["total"] - 1
+
+
+def test_a_seat_with_an_unreadable_note_is_left_out_not_shown_without_it(listed):
+    """Its notes decide its rating's reasons and its place under `--sort`."""
+    html = text(SEATS)
+    data = listed(SEATS, html.replace('\\"comments\\":[{', '\\"comments\\":[\\"$L1f\\",{', 1))
+    assert data["total"] == 10 and data["unreadable"].startswith("1 entry left out")
+
+
+def test_a_seat_map_with_no_readable_seat_is_a_layout_change(listed):
+    with pytest.raises(PageChanged):
+        listed(SEATS, edited(SEATS, '"seats":{', '"seats":{"1A":"$L1f","1B":null},"was_seats":{'))
 
 
 @pytest.mark.parametrize("name, key", [(SCHEDULE, "flightNo"), (TYPE, "aircraft_code"), (ROUTES, "flight_no"),
