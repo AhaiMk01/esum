@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: `aerolopa` passed over configurations, flights and seats it couldn't read without saying so, and
+  could answer "no flights listed" when AeroLOPA had changed its page. `fleet`, `schedule`, `routes`,
+  `seatmap` and `seats` now say how many entries they left out (`unreadable`), and a page with no readable
+  entry is an error.
+- Works with patchright-cli 0.16.5; 0.16.4 is still enough. With 0.16.5, `--browser=attach` and
+  `--browser=native` also keep your logins when that Chrome restarts just as ESUM opens its tab.
+
 ## 0.4.1
 
 - Fixed: with `--browser=attach` or `--browser=native`, the first call after you closed or restarted that

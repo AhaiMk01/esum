@@ -248,7 +248,7 @@ def seat_row(seat_id: str, s: dict) -> dict:
     reasons a seat is rated down."""
     notes, good, bad = [], 0, 0
     for c in s.get("comments") or []:
-        if not isinstance(c, dict) or not c.get("comment"):
+        if not c.get("comment"):
             continue
         sentiment = c.get("sentiment")
         severity = c.get("severity")
@@ -277,15 +277,18 @@ def seat_row(seat_id: str, s: dict) -> dict:
 
 def seats(html: str) -> tuple[dict, list[dict]]:
     """A configuration page's seats, in seat-map order (row, then letter). `rated` says whether the page
-    carries AeroLOPA's ratings at all."""
+    carries AeroLOPA's ratings at all, `unreadable` how many seats could not be read."""
     _, a = _config_page(html)
     raw = a.get("seats")
     if not isinstance(raw, dict) or not raw:
         raise PageChanged("the seat map page has no seats")
-    rows = [seat_row(k, v) for k, v in raw.items() if isinstance(v, dict)]
+    good = {k: v for k, v in raw.items() if _readable([v], lists=("comments",))[0]}
+    if not good:
+        raise PageChanged("the seat map page has no seat that can be read")
+    rows = [seat_row(k, v) for k, v in good.items()]
     rows.sort(key=lambda r: (r["row"], r["seat"]))
     return {"code": _text(a.get("aircraft_code")), "title": title(html).removesuffix(" Seat Map"),
-            "rated": any("rating" in v for v in raw.values() if isinstance(v, dict))}, rows
+            "rated": any("rating" in v for v in good.values()), "unreadable": len(raw) - len(good)}, rows
 
 
 def rating_counts(a: dict) -> dict | None:

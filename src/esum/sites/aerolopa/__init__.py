@@ -304,7 +304,8 @@ def seats(ctx, code: str, cabin: SeatCabin | None = None, rating: SeatRating = "
         rows = sorted(rows, key=lambda r: (-_RANK[r["rating"]], r["_good"] - r["_bad"], -_VIEW.get(_view(r), 1),
                                            r["row"]))
     shown, more = _window(rows, offset, limit)
-    about = {"config": f"{info['title']} ({wanted})", "cabin": cabin or "all", "rating": rating, "sort": sort}
+    about = {"config": f"{info['title']} ({wanted})", "cabin": cabin or "all", "rating": rating, "sort": sort,
+             **_left_out(info["unreadable"])}
     if note:
         about["note"] = note
     if window:

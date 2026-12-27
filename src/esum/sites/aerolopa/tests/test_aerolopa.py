@@ -119,7 +119,7 @@ def test_seatmap():
 def test_seats_ratings_and_notes():
     info, rows = seats(text("seatmap_ba-781.html"))
     assert info == {"code": "ba-781", "title": "British Airways Boeing 787-10 (781) (2020 cabin iteration)",
-                    "rated": True}
+                    "rated": True, "unreadable": 0}
     by = {r["seat"]: r for r in rows}
     assert [r["seat"] for r in rows] == ["1A", "2A", "5A", "7A", "16A", "20A", "23K", "24A", "30A", "41A", "45A"]
     assert {k: by["1A"][k] for k in ("row", "cabin", "rating", "window", "lieflat")} == \
