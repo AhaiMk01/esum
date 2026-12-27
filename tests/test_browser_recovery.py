@@ -1,10 +1,10 @@
 """The browser session recovers from what the user closes, and cleans up the tabs it opened.
 
 These tests drive `BrowserSession` against `FakeDaemon` (test_browser_transports) extended with
-what patchright-cli 0.11.1 does when the user closes things: a named tab the user closed fails
-`eval` with code `target_closed`, and so does every command of a
-session whose window or attached Chrome was closed; a named tab whose navigation failed stays open
-on an error page.
+what patchright-cli 0.16.4 does when the user closes things: a named tab the user closed fails
+`eval` with code `target_closed`; a session whose window or attached Chrome was closed fails
+`cookie-list` with it, but `tab-list` succeeds, and `open` starts a browser of its own, also for a
+session that was attached; a named tab whose navigation failed stays open on an error page.
 """
 
 from __future__ import annotations
@@ -36,6 +36,7 @@ class ClosingDaemon(FakeDaemon):
         self.zombies: set[tuple[str, str]] = set()   # (session, named tab) the user closed
         self.bad_urls: set[str] = set()              # a named tab's open fails to navigate
         self.no_default: set[str] = set()            # sessions whose default tab `tab-close` closed
+        self.replaced: list[str] = []                # dead sessions that `open` started again
 
     def close_tab_by_user(self, tab: str, session: str = "esum") -> None:
         self.zombies.add((session, tab))
@@ -49,12 +50,19 @@ class ClosingDaemon(FakeDaemon):
             self.dead.discard(name)
             return f"Session '{name}' {command}ed."
         s = self.sessions.get(name)
-        if s is not None and name in self.dead and (command in ("cookie-list", "eval")
-                                                     or (command in ("open", "background-open", "close") and tab)):
-            raise fail
-        if s is not None and name in self.no_default and command == "background-open" and tab is None:
-            if name in self.dead:
+        if s is not None and name in self.dead:
+            if command in ("open", "background-open", "attach"):
+                if command != "attach":
+                    self.replaced.append(name)
+                self.dead.discard(name)
+                self.sessions[name] = s = {"tabs": {"default": FakeTab("about:blank", "")}, "options": dict(options)}
+            elif command == "cookie-list":
                 raise fail
+            elif command == "eval":
+                raise self._not_open(name, tab)
+            elif command == "tab-list":
+                return "### Tabs\n  0 tabs in this session"
+        if s is not None and name in self.no_default and command == "background-open" and tab is None:
             return f"Session '{name}' is open. Its default tab has no page."  # 0.16.2
         if s is not None and command == "eval" and (name, tab) in self.zombies:
             raise fail
@@ -76,7 +84,7 @@ def session(fake, mode="managed", cdp=None) -> BrowserSession:
 
 # --- 3. a closed ESUM window / attached Chrome is reopened once (review-r2 #2) ---------------------
 
-def test_closed_browser_is_closed_reopened_and_the_tab_retried(fake):
+def test_a_closed_esum_window_is_opened_again(fake):
     backend = in_page.make_backend(make_site(), Options(), session=fake.session(Options()))
     try:
         backend.send(Request("GET", "https://forum.example/a"))
@@ -89,8 +97,7 @@ def test_closed_browser_is_closed_reopened_and_the_tab_retried(fake):
     finally:
         backend.close()
     assert resp.status == 200
-    session_closes = [c for c in fake.calls if c[0] == "close" and "tab" not in c[3]]
-    assert len(session_closes) == 1 and len(fake.session_opens()) == 2
+    assert fake.replaced == ["esum"]
 
 
 def test_a_session_without_a_default_tab_is_used_as_it_is(fake):
@@ -104,23 +111,37 @@ def test_a_session_without_a_default_tab_is_used_as_it_is(fake):
     assert fake.named() == [theirs.name]
 
 
-def test_a_closed_browser_that_open_reports_still_fails(fake):
-    session(fake).cookies()
-    fake.no_default.add("esum")
-    fake.dead.add("esum")
-    with pytest.raises(BrowserError) as info:
-        BrowserSession(client=fake).cookies()
-    assert info.value.code == "target_closed"
-
-
-def test_closed_attached_chrome_is_reattached_for_cookies(fake):
-    s = session(fake, "attach", "http://127.0.0.1:9222")
-    assert s.cookies() == []
+@pytest.mark.parametrize("mode", ["attach", "native"])
+@pytest.mark.parametrize("new_call", [True, False])
+@pytest.mark.parametrize("step", ["open_tab", "cookies", "identity"])
+def test_a_restarted_chrome_is_attached_again_never_replaced(fake, native_profile, mode, new_call, step):
+    """`open` on a session whose attached Chrome has gone starts another browser, without the user's
+    logins, and succeeds: ESUM read sites there as a guest and reported success."""
+    (native_profile / "DevToolsActivePort").write_text("9222\n/devtools/browser/abc\n", encoding="ascii")
+    s = BrowserSession(mode, client=fake)
+    s.open_tab("https://forum.example/a").close()
     fake.dead.add(s.name)
-    assert s.cookies() == []
-    # an attached Chrome is the user's: the stale session is detached, never closed
-    assert fake.names().count("attach") == 2 and fake.names().count("detach") == 1
-    assert "close" not in fake.names()
+    if new_call:
+        s = BrowserSession(mode, client=fake)
+    s.open_tab("https://forum.example/b") if step == "open_tab" else getattr(s, step)()
+    assert fake.replaced == [] and fake.names().count("attach") == 2
+
+
+def test_a_chrome_that_stays_closed_is_an_error(fake):
+    s = session(fake, "attach", "http://127.0.0.1:9222")
+    s.cookies()
+    fake.dead.add(s.name)
+    run = fake._run
+
+    def refusing(command, args, name, options):
+        if command == "attach":
+            raise BrowserError("patchright-cli attach: Error: <module>: connect ECONNREFUSED 127.0.0.1:9222")
+        return run(command, args, name, options)
+
+    fake._run = refusing
+    with pytest.raises(BrowserError, match="ECONNREFUSED") as info:
+        s.open_tab("https://forum.example/b")
+    assert "--remote-debugging-port" in info.value.help and fake.replaced == []
 
 
 # --- native mode: the user's everyday Chrome via consented remote debugging -------------------------
@@ -131,15 +152,16 @@ def test_native_attaches_to_the_address_chrome_wrote(fake, native_profile):
     assert s.cookies() == []
     attach = next(c for c in fake.calls if c[0] == "attach")
     assert attach[2] == "esum-native"
-    assert attach[3] == {"cdp": "ws://127.0.0.1:9222/devtools/browser/abc", "context": "host"}
+    assert attach[3] == {"cdp": "ws://127.0.0.1:9222/devtools/browser/abc", "context": "host",
+                         "no-snapshot": True}
     assert s.where == "your everyday Chrome (native mode)"
-    # Chrome restarted with a new port and id: the stale session is detached and re-attached there
+    # Chrome restarted with a new port and id: the session is attached again there
     (native_profile / "DevToolsActivePort").write_text("9333\n/devtools/browser/def\n", encoding="ascii")
     fake.dead.add("esum-native")
     s.cookies()
     attaches = [c[3]["cdp"] for c in fake.calls if c[0] == "attach"]
     assert attaches[-1] == "ws://127.0.0.1:9333/devtools/browser/def"
-    assert "detach" in fake.names() and "close" not in fake.names()
+    assert "close" not in fake.names()
 
 
 def test_native_without_remote_debugging_says_how_to_turn_it_on(fake, native_profile):

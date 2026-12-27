@@ -36,11 +36,12 @@ from typing import Any
 from ..core.errors import EsumError
 
 DEFAULT_PORT = 9321
-MIN_VERSION = (0, 16, 2)  # named tabs (0.8), daemon-info (0.9.1), no CDP Runtime.enable on every page
+MIN_VERSION = (0, 16, 4)  # named tabs (0.8), daemon-info (0.9.1), no CDP Runtime.enable on every page
                           # (0.11): before it, bot checks could tell ESUM's tabs are automated;
                           # in attach and native mode, leaves the user's own tabs alone (0.15.1, D-105)
                           # and opens ESUM's without taking the focus (0.15.2, D-108); screenshots a
-                          # background tab, and names its version in every reply (0.16.2, D-109)
+                          # background tab, and names its version in every reply (0.16.2, D-109);
+                          # can refuse a page's downloads and attach without a file (0.16.4, D-110)
 COMMAND_TIMEOUT = 120.0  # what patchright-cli's own client allows a command
 START_TIMEOUT = 60.0
 TOKEN_DIR = Path.home() / ".patchright-cli"  # the daemon's default token directory
@@ -88,7 +89,7 @@ class DaemonClient:
     def __init__(self, port: int = DEFAULT_PORT, *, cwd: str | None = None,
                  executable: str = "patchright-cli"):
         self.port = port
-        self.cwd = cwd  # patchright-cli writes snapshot files to <cwd>/.patchright-cli/
+        self.cwd = cwd  # the folder patchright-cli resolves relative paths in
         self.executable = executable
         self._started = False
         self._version_ok = False

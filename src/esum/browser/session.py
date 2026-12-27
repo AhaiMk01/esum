@@ -34,7 +34,6 @@ DEFAULT_CDP = "http://127.0.0.1:9222"
 LOCK_TIMEOUT = 300.0     # a stuck holder fails the waiting call instead of hanging it forever
 CHALLENGE_WAIT = 20.0    # seconds to let the browser clear an anti-bot interstitial on tab open
 CHALLENGE_ASK_EVERY = 3.0  # seconds between `cleared` asks: each is one more request to a wary site
-SNAPSHOT_MAX_AGE = 3600  # `attach` always writes a snapshot file (patchright-cli#92)
 
 # Interstitial titles (Cloudflare and similar). Generic: no site's logic, only the vendor pages.
 CHALLENGE_TITLE = re.compile(r"just a moment|attention required|checking your browser|"
@@ -46,13 +45,6 @@ _ZOOM = "async () => (window.visualViewport ? visualViewport.scale : 1)"
 
 # An empty cookie jar is a success reply, so it has no code: "0 cookies in this session".
 NO_COOKIES = "0 cookies"
-# How a reply names the files its tab's page downloaded, after everything else: only in text, and an
-# open can't refuse them (patchright-cli#95).
-DOWNLOADS = "\n### Downloads\n"
-SAVED = "- Saved to "
-# Opening a file's URL in an attached Chrome fails with only this text: patchright-cli can't see that
-# Chrome's downloads, so it has no reply to list them in (patchright-cli#94).
-FILE_URL = "Download is starting"
 # what T2 copies so its requests read as the browser's own (clearance cookies are bound to the UA)
 IDENTITY_JS = "({userAgent: navigator.userAgent, languages: navigator.languages})"
 
@@ -133,7 +125,7 @@ class BrowserSession:
             if self.mode == "managed":
                 profile = self.dir / "profile"
                 profile.mkdir(parents=True, exist_ok=True)
-                options.update(persistent=True, profile=str(profile))
+                options.update({"persistent": True, "profile": str(profile), "no-downloads": True})
         return self.client.command(command, args, session=self.name, **options)
 
     def lock(self) -> FileLock:
@@ -141,49 +133,32 @@ class BrowserSession:
         return self._lock
 
     def ensure_open(self) -> None:
-        """Open or attach the session once; the lock keeps parallel calls from doing it twice."""
-        if self._open:
+        """Open or attach the session, also again after its browser was closed; the lock keeps
+        parallel calls from doing it twice. An attached Chrome is checked before every step: in a
+        session whose Chrome has gone, `open` starts another browser, without the user's logins,
+        and says it succeeded."""
+        if self._open and self.mode == "managed":
             return
         with self.lock():
             if self.mode == "managed":
                 self.run("open")  # fine without a default tab too: ESUM works in named ones
             else:
                 try:
-                    self.run("tab-list")
+                    self.run("cookie-list")  # `tab-list` succeeds even when that Chrome has gone
                 except BrowserError as e:
-                    if not is_not_open(e):
+                    if not (is_closed(e) or is_not_open(e)):
                         raise
                     self._attach()
-            self._prune_snapshots()
         self._open = True
 
     def _attach(self) -> None:
         try:
             cdp = native_cdp() if self.mode == "native" else self.cdp
-            self.run("attach", cdp=cdp, context="host")  # that Chrome's own cookies and logins
+            # in that Chrome's own context: its cookies and logins
+            self.run("attach", **{"cdp": cdp, "context": "host", "no-snapshot": True})
         except BrowserError as e:
             e.help = e.help or attach_help(self.mode, self.cdp)
             raise
-
-    def reopen_if_closed(self, error: BrowserError) -> None:
-        """Re-raise `error` unless the browser behind the session was closed (the user closed the
-        ESUM window or quit the attached Chrome). Then drop the stale session and open or attach
-        it again, so the caller can retry its step once."""
-        if not is_closed(error):
-            raise error
-        with self.lock():
-            try:
-                self.run("cookie-list")  # another esum call may have reopened it meanwhile
-            except BrowserError as e:
-                if not (is_closed(e) or is_not_open(e)):
-                    raise
-                try:
-                    # An attached Chrome belongs to the user: detach, never close it.
-                    self.run("close" if self.mode == "managed" else "detach")
-                except BrowserError:
-                    pass
-            self._open = False
-            self.ensure_open()
 
     def _retrying(self, step: Callable[[], Any]) -> Any:
         self.ensure_open()
@@ -192,7 +167,10 @@ class BrowserSession:
         except TabLost:
             raise
         except BrowserError as e:
-            self.reopen_if_closed(e)
+            if not is_closed(e):
+                raise
+            self._open = False  # the user closed the ESUM window or quit the attached Chrome
+            self.ensure_open()
             return step()
 
     def cookies(self) -> list[dict[str, Any]]:
@@ -241,39 +219,16 @@ class BrowserSession:
     def _new_tab(self, url: str) -> "Tab":
         name = _tab_name()
         try:
-            _, downloaded, files = self.run("open", url, tab=name).rpartition(DOWNLOADS)
-            if downloaded:
-                self._delete_downloads(files)
+            self.run("open", url, tab=name)
             href = json.loads(self.run("eval", "location.href", tab=name))
-            if downloaded and href.startswith("about:blank"):  # no page loaded: the tab never left its start page
-                raise _is_a_file(url)
-        except BaseException as e:
+            if href.startswith("about:blank"):  # opening a file succeeds, but the tab never leaves its start page
+                raise BrowserError(f"{url} is a file download, not a page, so ESUM can't open it in a tab",
+                                   help="Check the URL. If it is a site's entry page, point the site's "
+                                        "`browser_home` at a page of the site")
+        except BaseException:
             _close_quietly(self, name)  # a failed navigation leaves the tab on an error page
-            if isinstance(e, BrowserError) and str(e).endswith(FILE_URL):
-                raise _is_a_file(url) from e
             raise
         return Tab(self, name, origin_of(href or url))
-
-    def _delete_downloads(self, files: str) -> None:
-        """Delete what the page in ESUM's new tab downloaded, which ESUM never wants: only files that
-        tab's own reply names, and only in the folder patchright-cli saves to for ESUM. Any other
-        file there may be one an agent or the user asked for."""
-        for line in files.splitlines():
-            path = Path(line.removeprefix(SAVED))
-            if line.startswith(SAVED) and path.parent == self.dir / ".patchright-cli":
-                try:
-                    path.unlink()
-                except OSError:
-                    pass
-
-    def _prune_snapshots(self) -> None:
-        cutoff = time.time() - SNAPSHOT_MAX_AGE
-        for path in (self.dir / ".patchright-cli").glob("page-*.yml"):
-            try:
-                if path.stat().st_mtime < cutoff:
-                    path.unlink()
-            except OSError:
-                pass
 
 
 class Tab:
@@ -351,12 +306,6 @@ class Tab:
         if not self.closed:
             self.closed = True
             _close_quietly(self.session, self.name)
-
-
-def _is_a_file(url: str) -> BrowserError:
-    return BrowserError(f"{url} is a file download, not a page, so ESUM can't open it in a tab",
-                        help="Check the URL. If it is a site's entry page, point the site's "
-                             "`browser_home` at a page of the site")
 
 
 def _tab_name() -> str:

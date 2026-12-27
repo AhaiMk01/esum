@@ -229,7 +229,7 @@ def test_t3_opens_managed_session_and_fetches_in_a_named_tab(fake, isolated):
     (opened,) = fake.session_opens()
     assert opened[2] == "esum"
     assert opened[3] == {"persistent": True, "profile": str(isolated / "browser" / "profile"),
-                         "background": True, "no-snapshot": True}
+                         "background": True, "no-snapshot": True, "no-downloads": True}
     tab_open = next(c for c in fake.calls if c[0] in ("open", "background-open") and "tab" in c[3])
     assert tab_open[1] == ("https://forum.example",) and tab_open[3]["tab"].startswith("esum-")
     assert "fetch" in fake.fns
@@ -632,7 +632,7 @@ def test_attach_mode_uses_its_own_session_and_never_touches_the_users_tabs(fake)
     attach = next(c for c in fake.calls if c[0] == "attach")
     assert attach[2] == "esum-attach-localhost-9333"
     # host context: the attached Chrome's own cookies and logins, not a fresh empty context
-    assert attach[3] == {"cdp": "http://localhost:9333", "context": "host"}
+    assert attach[3] == {"cdp": "http://localhost:9333", "context": "host", "no-snapshot": True}
     # the default tab is the user's: no eval or close ever goes to it
     assert all(c[3].get("tab") for c in fake.calls if c[0] in ("eval", "close"))
     assert list(fake.tabs("esum-attach-localhost-9333")) == ["default"]

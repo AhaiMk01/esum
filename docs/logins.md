@@ -9,7 +9,7 @@ you log in yourself, and ESUM and the agent never handle passwords. This page ha
 
 FlyerTalk, Reddit, LINUX DO, NodeSeek, NGA, Kanxue, 52pojie, 1point3acres, CardCenter, Aligned
 Incentives, Hyatt, Hilton, Marriott and the Discourse bookmarks go through Chrome, which needs
-patchright-cli 0.16.2 or newer (`uv tool install -U patchright-cli`). ESUM rejects an older daemon
+patchright-cli 0.16.4 or newer (`uv tool install -U patchright-cli`). ESUM rejects an older daemon
 before opening Chrome.
 
 ```sh

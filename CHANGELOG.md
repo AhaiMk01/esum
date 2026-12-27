@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: with `--browser=attach` or `--browser=native`, the first call after you closed or restarted that
+  Chrome ran in a separate browser without your logins and reported success. ESUM now attaches again, or
+  says that it can't.
+- Now needs patchright-cli 0.16.4 or newer: run `uv tool install -U patchright-cli`, then
+  `patchright-cli kill-all`.
+- Files a page downloads in the managed browser are no longer saved at all, and a URL that is a file
+  fails at once in an attached Chrome too, instead of after 5 seconds.
+
 ## 0.4.0
 
 - Now needs patchright-cli 0.16.2 or newer: run `uv tool install -U patchright-cli`, then

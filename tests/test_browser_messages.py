@@ -9,7 +9,7 @@ from esum.browser.session import cookie_jar, is_closed, is_not_open, is_tab_gone
 
 
 def failed(output: str, **extra) -> dict:
-    return {"success": False, "output": output, "daemon_version": "0.16.2", **extra}
+    return {"success": False, "output": output, "daemon_version": "0.16.4", **extra}
 
 
 CLOSED = "Error: Target page, context or browser has been closed"

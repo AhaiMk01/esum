@@ -43,7 +43,7 @@ sites answer `<page>.json`.
 
 ## 2. Explore with patchright-cli
 
-ESUM and the steps below need patchright-cli 0.16.2 or newer. Check with `patchright-cli --version`,
+ESUM and the steps below need patchright-cli 0.16.4 or newer. Check with `patchright-cli --version`,
 and upgrade with `uv tool install -U patchright-cli`, then `patchright-cli kill-all` so a running daemon restarts
 on it. If `--version` still shows an older version, another copy
 comes first on the PATH (`where patchright-cli` on Windows, `which -a patchright-cli` elsewhere,
@@ -106,9 +106,8 @@ patchright-cli <s> eval "<expression>"   # read state the page already holds
 address you start from or build yourself (the home page, a search URL, page 2 by its parameter),
 and when a link is covered or its click times out; a full `snapshot` shows each link's `/url`.
 
-- **The click opened a new tab.** A link's reply says so under `### New tab`, with the tab's number.
-  A button's popup isn't in the reply, so when a click seems to do nothing, look for it in
-  `tab-list`. `network` has the new tab's requests from its first one.
+- **The click opened a new tab.** The reply says so under `### New tab`, with the tab's number.
+  `network` has the new tab's requests from its first one.
   - With `--tab=explore`: name the new tab at once with `--tab=explore-2 adopt <n>` (it isn't loaded
     again), since numbers shift when any tab closes. Work in it under that name, and close it with
     `--tab=explore-2 close`.
