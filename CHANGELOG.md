@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.2
 
 - Fixed: `aerolopa` passed over configurations, flights and seats it couldn't read without saying so, and
   could answer "no flights listed" when AeroLOPA had changed its page. `fleet`, `schedule`, `routes`,
