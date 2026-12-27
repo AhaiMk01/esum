@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 
 - Fixed: with `--browser=attach` or `--browser=native`, the first call after you closed or restarted that
   Chrome ran in a separate browser without your logins and reported success. ESUM now attaches again, or
