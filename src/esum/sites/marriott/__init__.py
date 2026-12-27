@@ -63,7 +63,10 @@ marriott = site(
     },
     headers={"Accept": "*/*"},
     extras={
-        "browser_home": "/search/availabilityCalendar.mi?propertyCode=TYOLC&isRateCalendar=true",
+        # A missing page on purpose. A real one gives a new browser profile Akamai's check first, which
+        # reloads the tab a second or two later and cuts off the call's requests. The "not found" page
+        # isn't reloaded, and runs the script whose cookies the price requests need (robots.txt doesn't).
+        "browser_home": "/no-such-page",
         "min_interval": 1.2,
     },
 )
